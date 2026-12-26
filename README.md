@@ -13,7 +13,7 @@ These are the characters so far, all as they appear in book 1. More characters w
 [From the book to the picture](characters/AF-001-artemis-fowl-ii/README.md): the descriptions that went into making him, with short quotes and what we chose ourselves · [Everything the books say about Artemis](characters/AF-001-artemis-fowl-ii/description.md)
 
 ## Captain Holly Short
-[![Holly reference sheet](characters/AF-002-holly-short/references/debut/holly-debut-reference-sheet-v2-preview.jpg)](characters/AF-002-holly-short/references/debut/holly-debut-reference-sheet-v2.png)
+[![Holly reference sheet](characters/AF-002-holly-short/references/debut/holly-debut-reference-sheet-v3-preview.jpg)](characters/AF-002-holly-short/references/debut/holly-debut-reference-sheet-v3.png)
 
 Her equipment from every side: [helmet](characters/AF-002-holly-short/references/debut/holly-debut-v3-helmet-turnaround.png) · [Dragonfly wings](characters/AF-002-holly-short/references/debut/holly-debut-v4-dragonfly-turnaround.png) · [Hummingbird wings](characters/AF-002-holly-short/references/debut/holly-debut-v4-hummingbird-turnaround.png) · [Neutrino 2000](characters/AF-002-holly-short/references/debut/holly-debut-v2-neutrino-turnaround.png)
 
@@ -39,7 +39,7 @@ Her equipment from every side: [helmet](characters/AF-002-holly-short/references
 ## Side by side
 [![Height comparison sheet](characters/line-ups/references/height-comparison-sheet-v1-preview.jpg)](characters/line-ups/references/height-comparison-sheet-v1.png)
 
-Holly's height is from the books. Artemis's at twelve is our estimate. The others are our choice, guided by the books where they say something.
+This sheet still shows Holly with her earlier face; a new one is coming. Holly's height is from the books. Artemis's at twelve is our estimate. The others are our choice, guided by the books where they say something.
 
 ## Make them yourself
 [The recipe guide](recipes/README.md) has the prompts, seeds, settings and starting pictures, and a tool that checks your result against ours. It also says plainly which steps still need handwork.

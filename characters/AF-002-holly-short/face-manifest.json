@@ -1,48 +1,33 @@
 {
   "character_id": "AF-002",
   "variant": "debut",
-  "decision": "D-074",
+  "decision": "D-127",
   "identity_locked": true,
-  "reopened": "Reopened by the owner in D-072; new face locked in D-074.",
+  "reopened": "Reopened by the owner in D-124; new face locked in D-127.",
   "locked_face": {
-    "label": "blend half-2, skin shade 3, freckles 3c",
-    "image_sha256": "85524982a25141955e8eee370ec37b2892a97b57da265e59b6c478c6ce2e292b",
-    "file": "references/debut/holly-debut-v4-face-front.png",
-    "local_path": "local-assets/AF-002/debut/concepts-1/references/locked-face-v4-front.png",
+    "label": "light blend 2",
+    "image_sha256": "352f2475cbd8b385df9076a2cb43976b929e3dfdc77a226badac7bda2e9ddd35",
+    "file": "references/debut/holly-debut-v5-face.png",
+    "file_sha256": "cb4a7f753f71df4c84b0fa45b84def691effdc32f1def97c748e546aa6294bc2",
+    "local_path": "local-assets/AF-002/debut/concepts-1/references/locked-face-v5.png",
     "size": [
       1024,
       1024
     ],
-    "view": "front",
+    "view": "three-quarter right, slight turn",
     "parent": {
-      "file": "references/debut/holly-debut-v3-face-front.png",
-      "sha256": "30bf938e8ee71c1a51e29b16a67efc3c5ccb691112b14979769f94fce366770c"
+      "sha256": "85524982a25141955e8eee370ec37b2892a97b57da265e59b6c478c6ce2e292b",
+      "decision": "D-074"
     },
-    "made_by": "One image-model blend of the former face and a design sheet supplied by the owner (style guide, not canon), then skin shade and freckles in code",
+    "made_by": "One image-model blend of the former face (D-074) with a picture supplied by the owner (style guide, not canon; not included)",
     "blend": {
-      "job": "bl1-half-2",
-      "seed": 99872,
-      "script": "local-assets/night-2026-12-26/jj_hollyblend.py",
-      "output_sha256": "88fa5bf26f1388b0cf8f8129ee7a4634315685f8f028c27c3630c24dfa5f484c",
-      "prompt_id": "f91bdb69-36ef-4716-801a-2d320224cf12"
-    },
-    "skin": {
-      "shade": 3,
-      "target_rgb_lit_cheek": [
-        120,
-        79,
-        53
-      ],
-      "script": "trial/shades.py",
-      "sha256": "70197daf9bbbc73bffebf0ea1078ff37cc84dbb9a54cb3b3cd96a3d4866ff8fd"
-    },
-    "freckles": {
-      "strength": "3c",
-      "script": "trial/freckles.py",
-      "random_seed": 3
+      "job": "hb-light-2",
+      "seed": 101302,
+      "prompt_id": "fa3583d7-b27a-4f45-9844-710488e08564",
+      "workflow_sha256": "6932fce218c5dea6ae16b842a66f3a6526643a3561b729d60dd8fcab023d2429"
     },
     "canon_basis": "nut-brown skin, cropped auburn hair, hazel eyes (AF-B1 11/2); crew cut (AF-B2 10/13)",
-    "artistic_choices": "freckles, exact skin shade, curl"
+    "artistic_choices": "freckles, exact skin shade, curl, shaved sides"
   },
   "owner_notes": [
     "Nose, ears and skin tone called perfect on 2026-12-25; do not change them",
@@ -788,6 +773,58 @@
       ],
       "superseded_by": "D-074",
       "decision": "D-051"
+    },
+    {
+      "label": "blend half-2, skin shade 3, freckles 3c",
+      "image_sha256": "85524982a25141955e8eee370ec37b2892a97b57da265e59b6c478c6ce2e292b",
+      "file": "references/debut/holly-debut-v4-face-front.png",
+      "local_path": "local-assets/AF-002/debut/concepts-1/references/locked-face-v4-front.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "view": "front",
+      "parent": {
+        "file": "references/debut/holly-debut-v3-face-front.png",
+        "sha256": "30bf938e8ee71c1a51e29b16a67efc3c5ccb691112b14979769f94fce366770c"
+      },
+      "made_by": "One image-model blend of the former face and a design sheet supplied by the owner (style guide, not canon), then skin shade and freckles in code",
+      "blend": {
+        "job": "bl1-half-2",
+        "seed": 99872,
+        "script": "local-assets/night-2026-12-26/jj_hollyblend.py",
+        "output_sha256": "88fa5bf26f1388b0cf8f8129ee7a4634315685f8f028c27c3630c24dfa5f484c",
+        "prompt_id": "f91bdb69-36ef-4716-801a-2d320224cf12"
+      },
+      "skin": {
+        "shade": 3,
+        "target_rgb_lit_cheek": [
+          120,
+          79,
+          53
+        ],
+        "script": "trial/shades.py",
+        "sha256": "70197daf9bbbc73bffebf0ea1078ff37cc84dbb9a54cb3b3cd96a3d4866ff8fd"
+      },
+      "freckles": {
+        "strength": "3c",
+        "script": "trial/freckles.py",
+        "random_seed": 3
+      },
+      "canon_basis": "nut-brown skin, cropped auburn hair, hazel eyes (AF-B1 11/2); crew cut (AF-B2 10/13)",
+      "artistic_choices": "freckles, exact skin shade, curl",
+      "superseded_by": "D-127",
+      "decision": "D-074"
     }
-  ]
+  ],
+  "approved_reference_sheet": {
+    "decision": "D-140",
+    "file": "references/debut/holly-debut-reference-sheet-v3.png",
+    "sha256": "95395304d9d101e68840c750a899232c36027ad17dd2138ebbbdc2dd5027f7f4",
+    "size": [
+      6144,
+      4096
+    ],
+    "note": "The former face sheet and reference sheet v2 show the D-074 face and are replaced."
+  }
 }

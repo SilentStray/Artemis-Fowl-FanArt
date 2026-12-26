@@ -1,6 +1,6 @@
 # How to remake our pictures
 
-The recipes behind the current approved Artemis, Holly, Butler and Foaly pictures: the exact prompt, seed, settings, models and starting pictures. Drafts, rejected options and replaced versions are not here (D-057).
+The recipes behind our Artemis, Holly, Butler and Foaly pictures (Holly's newest face is not in here yet, see below): the exact prompt, seed, settings, models and starting pictures. Drafts, rejected options and replaced versions are not here (D-057).
 
 | File | What it is |
 |---|---|
@@ -24,7 +24,7 @@ The recipes behind the current approved Artemis, Holly, Butler and Foaly picture
 3. `py -3 recipes/recipe.py check` compares your model files with ours.
 4. `py -3 recipes/recipe.py show AF-002/ex4-wry` prints the prompt, the settings and every step it needs.
 5. `py -3 recipes/recipe.py make AF-002/ex4-wry` makes it, plus any earlier steps, and says IDENTICAL or DIFFERENT. With only `AF-002` it makes all of Holly's.
-6. `py -3 recipes/recipe.py assemble AF-002` (or `AF-004`) then does the cutting, pasting and layout, and compares the result with the approved pictures. For Holly this covers her locked face only; for Foaly his face and face sheet.
+6. `py -3 recipes/recipe.py assemble AF-002` (or `AF-004`) then does the cutting, pasting and layout, and compares the result with the approved pictures. For Holly this makes her earlier face, with nothing left to compare it to; for Foaly his face and face sheet.
 
 Results go in `local-assets/recipe-kit/remade/` and `work/`. Nothing approved is overwritten.
 
@@ -38,8 +38,10 @@ Nobody has tried this on another computer yet.
 
 A different graphics card, driver, PyTorch or start-up options can change small details. That is normal, and the same seed does not promise the same face: compare against the approved picture.
 
-## Holly's newest face (D-074)
-Recipe `AF-002/bl1-half-2`, then `scripts/AF-002/shades.py jobs/bl1-half-2/01.png` (shade 3) and `freckles.py` (3c). `assemble` runs both. One starting picture is a crop of a design sheet the owner made with ChatGPT.
+## Holly's face
+Her newest face (D-127) and the views made from it are not in the recipes yet. It is one light blend of the earlier face below (D-074) with a style picture the owner supplied, which we do not include. The face, expression and body-view recipes in `AF-002.json` still belong to the earlier face. Her uniform, helmet, wings, gun and locator have not changed.
+
+The earlier face: Recipe `AF-002/bl1-half-2`, then `scripts/AF-002/shades.py jobs/bl1-half-2/01.png` (shade 3) and `freckles.py` (3c). `assemble` runs both. One starting picture is a crop of a design sheet the owner made with ChatGPT.
 
 ## What is not one click
 - **Gnommish letters.** The badge, name tag and fuel tank use letter shapes from the alphabet printed in the books. We do not include that page. `scripts/AF-002/hgnom.py` shows which part of the page each letter comes from; you need a scan of your own copy at `%TEMP%/af/gnom/b1-0.jpg`. Without it, copy the finished lettering from the approved pictures.
