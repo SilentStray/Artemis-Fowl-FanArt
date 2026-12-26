@@ -34,14 +34,26 @@ DATA["foaly"]=dict(world="fairy",name="Foaly",sub="book 1",height="about 130 cm 
  palette=[("Coat","dark bay",b,(2600,1050,200,80)),("Mane and tail","very dark brown",b,(4830,520,60,60)),("Shirt","light blue",b,(400,780,100,50)),("Horns","ridged grey-brown",F.replace("v1-","v3-")+"face.png",(300,110,50,50))],
  choices=["Height, coat, skin and mane colour","Horse ears, no human ones: the books do not describe them","How horse-like his face is","Size and shape of the horns: only said to be curled"])
 
-h="characters/AF-002-holly-short/references/debut/holly-debut-"; a=h+"v3-face-sheet.png"; b="local-assets/reference-sheets/build/holly-body.png"
-up=lambda k:(a,(61+471*k,231,451,555)); lo=lambda k:(a,(61+471*k,896,451,555))
-DATA["holly"]=dict(world="fairy",name="Holly Short",sub="book 1",height="91.44 cm / 36 inches, exactly three feet",meta=[("Species","Elf"),("Rank","Captain"),("Role","LEPrecon officer"),("Reports to","Commander Root")],
- portrait=(h+"v4-face-front.png",None),pos="50% 50%",body=(b,None),ruler=(0,0,2770,28.434,91.44,10,60),labels=[("Front",14.5),("3/4 front",35.4),("Left",53.4),("Right",69.5),("Back",88.5)],heads=[T(l,up(k)) for l,k in(("Front",0),("3/4 left",1),("Left",3),("Right",4),("Back",6),("3/4 back",5))],
- expr=[T(l,lo(k)) for k,l in enumerate(("Determined","Wry smile","Annoyed","Surprised","Worried","Angry","Thinking"))],
+h="characters/AF-002-holly-short/references/debut/holly-debut-"; b="local-assets/reference-sheets/build/holly-strip.png"
+hc="local-assets/AF-002/debut/concepts-1/"; hf=hc+"references/locked-face-v5.png"; hv=lambda n:(hc+f"jobs/{n}/01.png",(185,0,660,812))
+DATA["holly"]=dict(v="v3",world="fairy",name="Holly Short",sub="book 1",height="91.44 cm / 36 inches, exactly three feet",meta=[("Species","Elf"),("Rank","Captain"),("Role","LEPrecon officer"),("Reports to","Commander Root")],
+ portrait=(hf,(110,0,815,1024)),pos="50% 50%",body=(b,None),ruler=(0,0,2770,28.434,91.44,10,60),labels=[("Front",14.6),("3/4 front",35.4),("Left",53.4),("Right",69.5),("Back",88.4)],heads=[T(l,hv("hv5-"+k)) for l,k in(("Front","front-2"),("3/4 left","tql-1"),("Left","left-1"),("Right","right-1"),("Back","back-1"),("3/4 back","tqb-1"))],
+ expr=[(l,hc+f"jobs/hx5-{k}/01.png",(x-310,0,620,1000)) for l,k,x in(("Determined","determined",523),("Wry smile","wry",557),("Annoyed","annoyed",519),("Surprised","surprised",515),("Worried","worried",526),("Angry","angry",521),("Thinking","thinking",534))],
  canon=[("Height","exactly three","Book 1, chapter 3"),("Skin","nut-brown skin","Book 1, chapter 3"),("Hair","cropped auburn hair","Book 1, chapter 3"),("Eyes","round hazel eyes","Book 3, chapter 2"),("Nose","Her nose had a hook","Book 1, chapter 3"),("Chin","pointed chin","Book 2, chapter 9"),("Build","slim frame","Book 1, chapter 3")],
  quotes=[("dull-green jumpsuit up to her chin","Book 1, chapter 3"),("long tapered fingers","Book 1, chapter 3"),("platinum handgun","Book 1, chapter 3")],
  itemtitle="Helmet and equipment, not to scale",itemw=[1.05,1.75,1.75,1.25,1],itemct=True,items=[("Helmet",h+"v3-helmet-front.png",(140,60,1050,1170)),("Dragonfly wings",h+"v4-dragonfly.png",None),("Hummingbird wings",h+"v4-hummingbird.png",None),("Neutrino 2000",h+"v2-neutrino-three-quarter.png",(20,40,984,944)),("Locator",h+"v2-locator.png",(500,420,920,1080))],
- details=[("Arm badge",b,(3775,570,215,290)),("Tag and gun",b,(785,640,290,400)),("Knee pad",b,(525,1740,260,360))],
- palette=[("Uniform","dull green",b,(705,1590,40,60)),("Panels","black",b,(640,1880,30,60)),("Skin","nut brown",a,(228,545,30,25)),("Hair","auburn",a,(265,335,50,30))],
- choices=["Cut of the uniform, its copper coils and net pattern","Triple acorn for captain, and the arm badge","Freckles and short curls","Design of helmet, wings, gun and locator"])
+ details=[("Arm badge",b,(3785,600,215,240)),("Tag and gun",b,(795,640,290,400)),("Knee pad",b,(530,1770,260,360))],
+ palette=[("Uniform","dull green",b,(705,1590,40,60)),("Panels","black",b,(640,1880,30,60)),("Skin","nut brown",hf,(430,590,60,40)),("Hair","auburn",hf,(684,99,8,8))],
+ choices=["Cut of the uniform, its copper coils and net pattern","Triple acorn for captain, and the arm badge","Freckles, short curls and shaved sides","Design of helmet, wings, gun and locator"])
+
+r="local-assets/AF-006/debut/concepts-1/"; s=r+"sheet/rs-head-"; c=r+"trial/root-command-v1.png"; f="characters/AF-006-julius-root/references/debut/root-debut-v1-field-uniform.png"; b="local-assets/reference-sheets/build/root-strip.png"; j=r+"jobs/rs-head-"
+DATA["root"]=dict(world="fairy",ink="#f1ead8",name="Julius Root",sub="book 1",height="about 97 cm / 38 inches (our choice)",meta=[("Species","Elf"),("Rank","Commander"),("Role","Head of LEPrecon"),("Nickname","Beetroot")],
+ portrait=(c,(580,70,660,830)),pos="50% 50%",body=(b,None),ruler=(0,0,2770,26.804,97,10,240),labels=[("Front",13.7),("3/4 front",34.5),("Left",53.9),("Right",71.1),("Back",90.8)],
+ heads=[("Front",s+"front-4.png",(400,80,1240,1330)),("3/4 left",c,(620,90,440,472)),("Left",s+"left-4.png",(300,80,1240,1330)),("Right",r+"sheet/rs-body-right-4.png",(710,90,430,461)),("Back",s+"back-3.png",(430,120,1240,1330)),("3/4 back",s+"tqback-3.png",(330,130,1240,1330))],
+ expr=[("Beetroot",s+"angry-3.png",(400,60,1250,1540)),("Shouting",j+"shout-2/01.png",(235,44,580,715)),("Half smile",s+"smile-3.png",(400,60,1250,1540)),("Suspicious",j+"suspicious-3/01.png",(190,20,610,725)),("Surprised",j+"surprised-3/01.png",(200,30,625,770)),("Worried",j+"worried-3/01.png",(200,30,625,770)),("Weary",j+"tired-3/01.png",(200,30,625,770))],
+ canon=[("Height","just topping three feet","Book 1, chapter 5"),("Hair","Buzz-cut gray hair","Book 2, chapter 2"),("Skin","ruddy hue","Book 1, chapter 3"),("Jaw","square jaw","Book 2, chapter 4"),("Hands","huge hand","Book 4, chapter 3"),("Voice","gravelly tones","Book 1, chapter 5"),("On his wrist","moonometer","Book 1, chapter 3")],
+ quotes=[("noxious fungus cigar","Book 1, chapter 5"),("belly wobbling ever so slightly","Book 1, chapter 5"),("huge cloud of green smoke","Book 1, chapter 6")],
+ itemtitle="Two uniforms and close studies",itemw=[.8,.8,1.7,.95,1.05],items=[("Command",c,(500,60,820,1500)),("Field",f,(480,60,820,1500)),("Eyes",s+"front-4.png",(650,530,640,400)),("Ear",s+"left-4.png",(1040,480,440,500)),("Fungus cigar",s+"smile-3.png",(440,1080,500,460))],
+ details=[("Gold acorns",s+"front-4.png",(1300,1450,480,560)),("Moonometer",c,(980,1200,200,240)),("Arm badge",b,(4090,500,270,310))],
+ palette=[("Uniform","dull green",s+"front-4.png",(1360,1950,60,80)),("Panels","black",c,(1220,640,40,40)),("Skin","ruddy tan",s+"front-4.png",(860,480,120,60)),("Badges","gold",s+"front-4.png",(1480,1630,30,20))],
+ choices=["Exact height: the books say just over three feet","Cut of the coat, its trim and stripes","Face and skin tone, apart from the ruddiness","Gold triple acorn for commander","Design of moonometer and arm badge"])

@@ -1,17 +1,4 @@
 {
- "AF-002": {
-  "files": {},
-  "scripts": [
-   [
-    "shades.py",
-    "jobs/bl1-half-2/01.png"
-   ],
-   [
-    "freckles.py"
-   ]
-  ],
-  "approved": []
- },
  "AF-004": {
   "files": {
    "references/locked-face-v1-K2.png": "recipes/kit/70a610ddbeb6720b4ba3fb0f.png",
