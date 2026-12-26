@@ -50,7 +50,7 @@ The items are not shown to scale with each other.
 - **Skin tone, eyebrows, jaw and ears:** we did not find them described.
 - **Clothes:** white shirt, plain black tie, black leather boots, a plain steel watch and the cut of the suit. The books give him boots and a watch but do not describe them.
 
-[![Height comparison sheet](../line-ups/references/height-comparison-sheet-v2-preview.jpg)](../line-ups/references/height-comparison-sheet-v2.png)
+[![Height comparison sheet](../line-ups/references/height-comparison-sheet-v3-preview.jpg)](../line-ups/references/height-comparison-sheet-v3.png)
 
 ## How the pictures were made
 The locked face's fingerprint, seeds and steps are in [face-manifest.json](face-manifest.json). Every prompt, seed and setting is in [the recipes](../../recipes/README.md).

@@ -42,9 +42,9 @@ Her equipment from every side: [helmet](characters/AF-002-holly-short/references
 [From the book to the picture](characters/AF-007-juliet-butler/README.md): the descriptions that went into making her, with short quotes and what we chose ourselves · [Everything the books say about Juliet](characters/AF-007-juliet-butler/description.md)
 
 ## Side by side
-[![Height comparison sheet](characters/line-ups/references/height-comparison-sheet-v2-preview.jpg)](characters/line-ups/references/height-comparison-sheet-v2.png)
+[![Height comparison sheet](characters/line-ups/references/height-comparison-sheet-v3-preview.jpg)](characters/line-ups/references/height-comparison-sheet-v3.png)
 
-This sheet still shows Artemis's earlier face and suit; a new one will follow. Holly's height is from the books. Artemis's at twelve is our estimate. The others are our choice, guided by the books where they say something.
+Foaly has his newest face here; his own sheet above will be updated to match. Mulch Diggums will get his own page later. Holly's height is from the books. Artemis's at twelve is our estimate. The others are our choice, guided by the books where they say something.
 
 ## Make them yourself
 [The recipe guide](recipes/README.md) has the prompts, seeds, settings and starting pictures, and a tool that checks your result against ours. It also says plainly which steps still need handwork.
