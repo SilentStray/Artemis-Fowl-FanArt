@@ -5,7 +5,7 @@
 
 We are working out how the characters look from the words of the original novels, not from the film. The pictures are computer-made. Where the books are silent, the look is our own choice, and each character's page says so.
 
-This is the first set, all as they appear in book 1. More characters will follow. Click a sheet to see it full size.
+These are the characters so far, all as they appear in book 1. More characters will follow. Click a sheet to see it full size.
 
 ## Artemis Fowl, age twelve
 [![Artemis reference sheet](characters/AF-001-artemis-fowl-ii/references/age-12/artemis-age12-reference-sheet-v1-preview.jpg)](characters/AF-001-artemis-fowl-ii/references/age-12/artemis-age12-reference-sheet-v1.png)
@@ -31,10 +31,15 @@ Her equipment from every side: [helmet](characters/AF-002-holly-short/references
 
 [From the book to the picture](characters/AF-004-foaly/README.md): the descriptions that went into making him, with short quotes and what we chose ourselves · [Everything the books say about Foaly](characters/AF-004-foaly/description.md)
 
+## Commander Julius Root
+[![Root reference sheet](characters/AF-006-julius-root/references/debut/root-debut-reference-sheet-v1-preview.jpg)](characters/AF-006-julius-root/references/debut/root-debut-reference-sheet-v1.png)
+
+[From the book to the picture](characters/AF-006-julius-root/README.md): the descriptions that went into making him, with short quotes and what we chose ourselves · [Everything the books say about Root](characters/AF-006-julius-root/description.md)
+
 ## Side by side
 [![Height comparison sheet](characters/line-ups/references/height-comparison-sheet-v1-preview.jpg)](characters/line-ups/references/height-comparison-sheet-v1.png)
 
-Holly's height is from the books. Artemis's at twelve is our estimate. The others are our choice, guided by the books where they say something. Commander Root's own page will come later.
+Holly's height is from the books. Artemis's at twelve is our estimate. The others are our choice, guided by the books where they say something.
 
 ## Make them yourself
 [The recipe guide](recipes/README.md) has the prompts, seeds, settings and starting pictures, and a tool that checks your result against ours. It also says plainly which steps still need handwork.
