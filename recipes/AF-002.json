@@ -724,6 +724,168 @@
    }
   }
  },
+ "hb-light-2": {
+  "seeds": [
+   101302
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "85524982a25141955e8eee370ec37b2892a97b57da265e59b6c478c6ce2e292b",
+   "fa17cbf9647e65af3343cb26f7b94371bd7cdf422b49ce187b665cf8b4053ef5"
+  ],
+  "outputs": [
+   {
+    "sha256": "352f2475cbd8b385df9076a2cb43976b929e3dfdc77a226badac7bda2e9ddd35",
+    "pixels": "8ce37cd6e59184cce3a64d54d9923bb9a6f07454c2c5ae5316a9d7f15dff985a"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/85524982a25141955e8eee37.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/fa17cbf9647e65af3343cb26.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph, changing only the woman's face and the hair on top of her head. Her face moves about a third of the way towards the woman of the second picture: fuller, wider lips with a soft clear outline, softly rounded cheeks and high cheekbones, a slightly broader rounded nose tip with a very slight crook at the bridge, almond-shaped hazel eyes with dark lashes, strong softly arched dark eyebrows, and many small dark freckles scattered over nose, cheeks, forehead and chin. She is a grown woman with a calm, confident, determined look. Her skin keeps exactly the rich dark brown tone of the first picture on face, ears and neck. Her hair: the sides and the back above the ears stay shaved very short in a clean fade, exactly as in the first picture; on top the auburn curls are clearly longer and fuller than in the first picture, about a finger's length, loose, springy and tousled, with a few curls falling onto the forehead. Long pointed ears, bare of jewellery. The straight front view, head position, size in the picture, olive green collar, soft light and plain light grey background stay exactly as in the first picture. Realistic photograph, sharp fine detail, natural skin with pores, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1024,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101302,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/hb-light-2"
+    }
+   }
+  }
+ },
  "hm3-faint-2": {
   "seeds": [
    97112

@@ -19,7 +19,7 @@
       "sha256": "85524982a25141955e8eee370ec37b2892a97b57da265e59b6c478c6ce2e292b",
       "decision": "D-074"
     },
-    "made_by": "One image-model blend of the former face (D-074) with a picture supplied by the owner (style guide, not canon; not included)",
+    "made_by": "One image-model blend of the former face (D-074) with a picture the owner made with ChatGPT (style guide, not canon; in recipes/kit)",
     "blend": {
       "job": "hb-light-2",
       "seed": 101302,

@@ -4,10 +4,10 @@ The recipes behind the current approved Artemis, Holly, Butler and Foaly picture
 
 | File | What it is |
 |---|---|
-| `AF-001.json` to `AF-004.json` | Recipes for Artemis (38), Holly (88), Butler (27) and Foaly (34) |
+| `AF-001.json` to `AF-004.json` | Recipes for Artemis (38), Holly (89), Butler (27) and Foaly (34) |
 | `layout.json` | For Foaly: where each starting picture goes and which scripts to run, in order |
 | `models.json` | Each model file, its fingerprint (SHA-256), where to download it and its licence |
-| `kit/`, `kit.txt` | The 81 starting pictures and their fingerprints |
+| `kit/`, `kit.txt` | The 82 starting pictures and their fingerprints |
 | `recipe.py` | Lists, checks and remakes recipes |
 | `scripts/` | Our own cut, paste, tidy-up and sheet-layout scripts |
 
@@ -15,7 +15,7 @@ The recipes behind the current approved Artemis, Holly, Butler and Foaly picture
 - An NVIDIA card with 16 GB of memory (we used an RTX 4060 Ti) and Python 3.11 or newer.
 - ComfyUI 0.43.0. Our copy uses PyTorch 2.14.1+cu130 and starts with `--fast fp16_accumulation --use-sage-attention --reserve-vram 1`. One custom node is needed, for the sharpening steps only: [SeedVR2](https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler).
 - The model files in `models.json`, in ComfyUI's usual folders. All final pictures are made with the three Qwen-Image-2.1 files (about 17 GB): the diffusion model, the `qwen3vl_8b` text encoder and the VAE. The sharpening steps use the two SeedVR2 files. The other five, from Civitai, only gave design ideas for Holly's uniform, helmet and wings. Their pages have their own terms, and some of that site is for adults only.
-- The 81 starting pictures in `kit/`, which are included. They come from our own computer-made pictures and simple 3D guides, except for a few style guides for Holly's suit and wings: those are crops from design sheets the owner made with ChatGPT.
+- The 82 starting pictures in `kit/`, which are included. They come from our own computer-made pictures and simple 3D guides, except for a few style guides for Holly's face, suit and wings: those are pictures, or crops from design sheets, the owner made with ChatGPT.
 - For `assemble`: the Python packages `opencv-python`, `numpy`, `scipy` and `Pillow`, and Windows' Arial font.
 
 ## Steps
@@ -39,9 +39,7 @@ Nobody has tried this on another computer yet.
 A different graphics card, driver, PyTorch or start-up options can change small details. That is normal, and the same seed does not promise the same face: compare against the approved picture.
 
 ## Holly's face (D-127)
-Her locked face is included as a starting picture, so every head view and expression (`hv5-*`, `hx5-*`) can be remade from it. The face itself cannot be remade from this kit: it was one blend of her earlier face with a style picture the owner supplied, and we do not include that picture because we do not know who made it. For the record, the blend used seed 101302, the same three Qwen-Image-2.1 files and this prompt:
-
-> Edit the first photograph, changing only the woman's face and the hair on top of her head. Her face moves about a third of the way towards the woman of the second picture: fuller, wider lips with a soft clear outline, softly rounded cheeks and high cheekbones, a slightly broader rounded nose tip with a very slight crook at the bridge, almond-shaped hazel eyes with dark lashes, strong softly arched dark eyebrows, and many small dark freckles scattered over nose, cheeks, forehead and chin. She is a grown woman with a calm, confident, determined look. Her skin keeps exactly the rich dark brown tone of the first picture on face, ears and neck. Her hair: the sides and the back above the ears stay shaved very short in a clean fade, exactly as in the first picture; on top the auburn curls are clearly longer and fuller than in the first picture, about a finger's length, loose, springy and tousled, with a few curls falling onto the forehead. Long pointed ears, bare of jewellery. The straight front view, head position, size in the picture, olive green collar, soft light and plain light grey background stay exactly as in the first picture. Realistic photograph, sharp fine detail, natural skin with pores, no lettering.
+Recipe `AF-002/hb-light-2` makes it in one step, from two starting pictures: her earlier face and a style picture the owner made with ChatGPT. The head views (`hv5-*`) and expressions (`hx5-*`) are then made from her face. The approved picture to compare with is `holly-debut-v5-face.png` in her folder.
 
 ## What is not one click
 - **Gnommish letters.** The badge, name tag and fuel tank use letter shapes from the alphabet printed in the books. We do not include that page. `scripts/AF-002/hgnom.py` shows which part of the page each letter comes from; you need a scan of your own copy at `%TEMP%/af/gnom/b1-0.jpg`. Without it, copy the finished lettering from the approved pictures.
