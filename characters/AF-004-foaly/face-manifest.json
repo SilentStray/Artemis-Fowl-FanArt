@@ -1,0 +1,529 @@
+{
+  "character_id": "AF-004",
+  "variant": "debut",
+  "decision": "D-045",
+  "identity_locked": true,
+  "locked_face": {
+    "label": "H3 horns, hat 6 open at the front",
+    "image_sha256": "cc6acdc7d59db7ec1e5f1e2bdf74f04ff95e3df4ac10debe12f1948cdb9ceb40",
+    "file": "references/debut/foaly-debut-v3-face.png",
+    "local_path": "local-assets/AF-004/debut/concepts-1/references/locked-face-v3.png",
+    "size": [
+      1024,
+      1312
+    ],
+    "made_by": "The D-043 picture with horns, ears and hair top from job h1-b-2, then the crumpled foil hat from job d1-messy-2 placed between the horns and behind them. All joins are pixel mixes. The face is unchanged.",
+    "steps": [
+      {
+        "file": "trial/h3-join1.png",
+        "sha256": "523652f3918210a64e1c147e5d20907f31d25396c844b1a87277d8dba2176206"
+      },
+      {
+        "file": "trial/hook-6.png",
+        "sha256": "bb4268608183d333d5cd6c7a2af148069ccc18d1c04bae1995f8fb2c26c2f037"
+      }
+    ],
+    "jobs": [
+      {
+        "job": "h1-b-2",
+        "prompt_id": "24629733-8fa8-4a3a-83de-58c5f327e3fc",
+        "workflow_sha256": "62193c647364ac5e88605e9962ad05d3a9a0539fd21fbfbc40c6e7fc4e2effc0",
+        "seeds": [
+          88912
+        ],
+        "models": [
+          {
+            "name": "qwen3vl_8b_int8_convrot.safetensors",
+            "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_int8_convrot.safetensors",
+            "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_vae_bf16.safetensors",
+            "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+            "note": null
+          }
+        ],
+        "image": "01.png",
+        "image_sha256": "a0cc8df986091740bed3dc75804089fea89733cd3ca64f77cca08ba1c4149063"
+      },
+      {
+        "job": "d1-messy-2",
+        "prompt_id": "0d127754-5c90-404d-8cec-bc2afa7614cf",
+        "workflow_sha256": "1b055456bc6f5eac3f3c2359cd4822ba0872975ce76d8317fe8f4beb22bac0f9",
+        "seeds": [
+          89352
+        ],
+        "models": [
+          {
+            "name": "qwen3vl_8b_int8_convrot.safetensors",
+            "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_int8_convrot.safetensors",
+            "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_vae_bf16.safetensors",
+            "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+            "note": null
+          }
+        ],
+        "image": "01.png",
+        "image_sha256": "4dc5be92353363abc187c3cfd963cb4bb0f7ebdfc8a109037aa5efd8feca9ff6"
+      }
+    ],
+    "scripts": [
+      {
+        "file": "trial/horns.py",
+        "sha256": "7fb1bd7e726324df7f5cb07f0af8f0a360ffe86a10d347a04a6839a3322cab00"
+      },
+      {
+        "file": "trial/h3join.py",
+        "sha256": "49d418299e726b406871291fa81aaa62a77b1724773f008d1305cefe2b612fb4"
+      },
+      {
+        "file": "trial/hook.py",
+        "sha256": "53355c90c833e6511356c8aa8588ed0677d85cb11e877e92adf60a4c9cbba474"
+      },
+      {
+        "file": "trial/hookjoin.py",
+        "sha256": "7f8e93a905d1796be529d76d9c341b58888ac3d6222a76b014890488c9714578"
+      },
+      {
+        "file": "trial/openjoin.py",
+        "sha256": "238fbd4b8013dae390f8c37bc0c066edc94632ce7432b9852c9cb53d235eb42c"
+      }
+    ],
+    "script_arguments": {
+      "trial/h3join.py": "trial/h3-join1.png"
+    }
+  },
+  "owner_notes": [
+    "More horse features",
+    "K with a slightly smaller nose",
+    "K2, no human ears, smaller tighter horns",
+    "Lock him in, hat touching both horns, fix the horse ears",
+    "Horns like a photo the owner showed, but more curled, and horse ears at the sides of the head",
+    "Full curl",
+    "H3 horns, with the hat hooked to them",
+    "Hat 6, open at the front of his horns",
+    "Lock him in"
+  ],
+  "note": "The owner's photo guided the horn shape and ear position in words only. It was not given to the picture model and is not stored in this repository. For D-043 and D-044 the finished picture was sent to the owner after the decision; for D-045 the owner saw the finished picture first.",
+  "artistic_choices": [
+    "skin, hair and mane colour",
+    "ear shape and position",
+    "size and colour of the horns",
+    "how horse-like the face is",
+    "clean-shaven",
+    "light blue shirt, borrowed from book 7",
+    "apparent age"
+  ],
+  "not_approved": [
+    "body",
+    "dataset",
+    "3D model",
+    "release"
+  ],
+  "superseded_faces": [
+    {
+      "label": "H2",
+      "image_sha256": "69cec55e5ff84a51fffa7b29687427fbcbd2ac2b043e456af79dcb2ffc955ac5",
+      "file": "references/debut/foaly-debut-v2-face.png",
+      "local_path": "local-assets/AF-004/debut/concepts-1/references/locked-face-v2-H2.png",
+      "size": [
+        1024,
+        1312
+      ],
+      "made_by": "The D-043 picture with new horns, ears, hat and hair top from job h1-a-1, joined on by a pixel mix. The face is unchanged.",
+      "jobs": [
+        {
+          "job": "h1-a-1",
+          "prompt_id": "03de3876-32e8-41c4-a8b1-e85eb85fda8e",
+          "workflow_sha256": "0a11544c4d2e96a6be105aa51b33ff5ac6d818be34115d5218483886ed77c500",
+          "seeds": [
+            88901
+          ],
+          "models": [
+            {
+              "name": "qwen3vl_8b_int8_convrot.safetensors",
+              "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_int8_convrot.safetensors",
+              "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_vae_bf16.safetensors",
+              "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+              "note": null
+            }
+          ],
+          "image": "01.png",
+          "image_sha256": "4072d417647929aa2df95d74063d955b3dd29aae4949052eb404c18ed2749b9f"
+        }
+      ],
+      "scripts": [
+        {
+          "file": "trial/horns.py",
+          "sha256": "7fb1bd7e726324df7f5cb07f0af8f0a360ffe86a10d347a04a6839a3322cab00"
+        },
+        {
+          "file": "trial/h2join.py",
+          "sha256": "2c0d7ec85e43e0252e99f40ff0aeb38e4b02e509a9e1fa7d5ec8797765824da6"
+        }
+      ],
+      "script_arguments": {
+        "trial/h2join.py": "trial/h2-join1.png"
+      },
+      "decision": "D-044"
+    },
+    {
+      "label": "K2",
+      "image_sha256": "70a610ddbeb6720b4ba3fb0f74352c4f6f97e2be80325d4c771280afcc6b2629",
+      "file": "references/debut/foaly-debut-v1-face.png",
+      "local_path": "local-assets/AF-004/debut/concepts-1/references/locked-face-v1-K2.png",
+      "size": [
+        1024,
+        1312
+      ],
+      "made_by": "Face K (job m1-2-1) from the owner's pick A (f2-7) and f3-6-2; nose made slightly smaller by a direct pixel edit; small horns and mane over the human ear from job k2-4, then matching horse ears and a wider foil hat from job k3-4, both joined on by pixel mixes. The face itself is unchanged since the nose edit.",
+      "steps": [
+        {
+          "file": "trial/nose-t2.png",
+          "sha256": "02a410f38dfa073229fc767fc361a88c96b9cf8563338b6cbb3fab225938c0bc"
+        },
+        {
+          "file": "sheets/foaly-k2-final-v1.png",
+          "sha256": "52be6cb2317f6360cac3f3ed14f7eed3cb0197321a557a8655440df0702a193c"
+        }
+      ],
+      "jobs": [
+        {
+          "job": "f2-7",
+          "prompt_id": "b76ad19e-37ee-479b-ab2e-c4397f1601aa",
+          "workflow_sha256": "80edb62de23297e14576e95a2a7b192ac4bd4c9f76673bf0736a6f586220a9ad",
+          "seeds": [
+            86070
+          ],
+          "models": [
+            {
+              "name": "qwen3vl_8b_int8_convrot.safetensors",
+              "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_int8_convrot.safetensors",
+              "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_vae_bf16.safetensors",
+              "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+              "note": null
+            }
+          ],
+          "image": "01.png",
+          "image_sha256": "e5dbeae97d7c85b88d8e7b5075bf8125cf477d6856bf0a20317baa6dddf2edbb"
+        },
+        {
+          "job": "f3-6-2",
+          "prompt_id": "15355b6c-9c87-4a47-b008-e8472192e24a",
+          "workflow_sha256": "70e044b58cbd3dd6627763bffe07b00345af6ae033a49f151ae523331d3ed18b",
+          "seeds": [
+            87062
+          ],
+          "models": [
+            {
+              "name": "qwen3vl_8b_int8_convrot.safetensors",
+              "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_int8_convrot.safetensors",
+              "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_vae_bf16.safetensors",
+              "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+              "note": null
+            }
+          ],
+          "image": "01.png",
+          "image_sha256": "4b31c52646a66db65d2186a2befcacb604ea903dd7e1598e939223e44327af94"
+        },
+        {
+          "job": "f1-7",
+          "prompt_id": "3c311973-93a9-4752-86c1-0e19e31513b9",
+          "workflow_sha256": "ee03e86e672714e80c1b0cc609dc2feb37402f6fbabc6b7a9ee6a09e33005543",
+          "seeds": [
+            85070
+          ],
+          "models": [
+            {
+              "name": "qwen3vl_8b_int8_convrot.safetensors",
+              "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_int8_convrot.safetensors",
+              "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_vae_bf16.safetensors",
+              "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+              "note": null
+            }
+          ],
+          "image": "02.png",
+          "image_sha256": "970d80b2117065d22e6bac75b14a77207dcd995e85e1df07b6af228e15663a70"
+        },
+        {
+          "job": "m1-2-1",
+          "prompt_id": "1260ff60-2823-427f-9ced-c5437aef05ae",
+          "workflow_sha256": "70f430ba91942b71d0c708fced01a7582eab6ded3b42a78c1daf6465932116a9",
+          "seeds": [
+            88021
+          ],
+          "models": [
+            {
+              "name": "qwen3vl_8b_int8_convrot.safetensors",
+              "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_int8_convrot.safetensors",
+              "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_vae_bf16.safetensors",
+              "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+              "note": null
+            }
+          ],
+          "image": "01.png",
+          "image_sha256": "b159770df50c29ab8bbe9903d7223283d73c53908bed5bf2fb3f0b9462704797"
+        },
+        {
+          "job": "m1-3-1",
+          "prompt_id": "2dddbd72-aafd-41f2-bcc5-2eaa03d8b6f8",
+          "workflow_sha256": "1b697af027459ac5faa7644ed0c7e56f2b9aecc6631b8b6b031e2cf757e322f8",
+          "seeds": [
+            88031
+          ],
+          "models": [
+            {
+              "name": "qwen3vl_8b_int8_convrot.safetensors",
+              "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_int8_convrot.safetensors",
+              "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_vae_bf16.safetensors",
+              "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+              "note": null
+            }
+          ],
+          "image": "01.png",
+          "image_sha256": "58cc6394281a4ef61c71a819e80c09e48ed0114bc693d21bd386fcd3b40bf23e"
+        },
+        {
+          "job": "k2-4",
+          "prompt_id": "0574343a-db8a-41b3-aa7b-327669d1cf97",
+          "workflow_sha256": "ecf3a896c75f03cd7f2b83ca1ca43ea606832915172e8af892de8e45b42bd149",
+          "seeds": [
+            88504
+          ],
+          "models": [
+            {
+              "name": "qwen3vl_8b_int8_convrot.safetensors",
+              "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_int8_convrot.safetensors",
+              "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_vae_bf16.safetensors",
+              "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+              "note": null
+            }
+          ],
+          "image": "01.png",
+          "image_sha256": "7bd175e72b565bf511ca92cf3bf0bb1e3d864d48c86cfd2673eef13b264a21d6"
+        },
+        {
+          "job": "k3-4",
+          "prompt_id": "2643b3d8-7099-4914-b17b-34148cae8ed9",
+          "workflow_sha256": "d6552996e3baaa12594f9293b366531536eeb274d0ff0168f2715a564ca0e728",
+          "seeds": [
+            88604
+          ],
+          "models": [
+            {
+              "name": "qwen3vl_8b_int8_convrot.safetensors",
+              "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_int8_convrot.safetensors",
+              "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_vae_bf16.safetensors",
+              "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+              "note": null
+            }
+          ],
+          "image": "01.png",
+          "image_sha256": "89933beacecac4f386cc546cd36583133ca71290b2a105a89208cc8e9719cbb5"
+        }
+      ],
+      "scripts": [
+        {
+          "file": "trial/common.py",
+          "sha256": "1226afdfb885780498391df29fe82f729b4c196ebc575e4d1de910536564b068"
+        },
+        {
+          "file": "trial/foaly.py",
+          "sha256": "1d391ba153193ce28bc0659dbc6f5f43edb090e4375e0c5bf0a090ddb18021ce"
+        },
+        {
+          "file": "trial/foaly2.py",
+          "sha256": "34d71c3f0ae02be4c2c9941c1836864e91d30e759531d07645ec4daebc4b98bd"
+        },
+        {
+          "file": "trial/foaly3.py",
+          "sha256": "455797befe33e7eccb3a14c46d543484a3991ca07566ef0dca324223eb1851c1"
+        },
+        {
+          "file": "trial/foaly4.py",
+          "sha256": "26ff8f4193ad3a3db1ff76e6bdedf659a6da3b0aefb3c85ac0cc3bb71d4a6ee9"
+        },
+        {
+          "file": "trial/nose.py",
+          "sha256": "1a4349a1ceb21fed213ebe597565cadd01227ec07a7573fcab9a887a6b63d863"
+        },
+        {
+          "file": "trial/k2.py",
+          "sha256": "fe7617cf6a195bac9f886245b942e972aba24c38f6d46a1d2bfc1c5844249741"
+        },
+        {
+          "file": "trial/k2join.py",
+          "sha256": "6fca0a2ceb1b71376e0b52e86de0d0d3daf391241d64c56da435c2a5e1682d67"
+        },
+        {
+          "file": "trial/ears.py",
+          "sha256": "2690e99993715d93523c28333dc443b6faa04068e836affcb79e8b824ca2ed86"
+        },
+        {
+          "file": "trial/k3join.py",
+          "sha256": "ec195472cc65bdaa149c627869b57352a518001b7a44283c4700778dc190f85d"
+        }
+      ],
+      "script_arguments": {
+        "trial/nose.py": "612 618 128 96",
+        "trial/k2join.py": "sheets/foaly-k2-final-v1.png"
+      },
+      "decision": "D-043"
+    }
+  ],
+  "approved_face_sheet": {
+    "decision": "D-047",
+    "file": "references/debut/foaly-debut-v1-face-sheet.png",
+    "sha256": "fee75c31f63c50781760ecea79d134986b2fdefb69a71dc9fbf94f18a83a8cfa",
+    "size": [
+      3400,
+      1650
+    ],
+    "shown_to_owner_sha256": "0cae8fc6c89943e8d4e16984ce9d53470eb0ffb7a1ba5c5a2b7b653fb0ef0f7c",
+    "note": "Only the words 'draft for approval' in the heading were removed after approval. Far eyebrow and lashes removed from the side view and hair put over a skin patch in the front view by ffix.py. Right view is the left view mirrored; the left three-quarter view is the locked face mirrored.",
+    "scripts": [
+      {
+        "file": "trial/fview3.py",
+        "sha256": "fbeb5e3c06140e80e9ee71542c8f8b82f3bd776a370e84a9400829e2b2bbe99e"
+      },
+      {
+        "file": "trial/ffix.py",
+        "sha256": "ae4c7c1800300e637327da1e122d0538db7ababd6c67f6ffcb22f04d728698b5"
+      },
+      {
+        "file": "trial/fsheet.py",
+        "sha256": "fee4a42620192950bbc321cc0fd72cedd6b3ea06ef33a04652ac914a7eaac8ab"
+      }
+    ],
+    "sources": {
+      "Front": {
+        "file": "references/front-v1.png",
+        "sha256": "35ba76698652d87c3a5ab47ca9044e0307a8d960cdeabba7393f2a35ae78e671"
+      },
+      "Three-quarter, right (locked face)": {
+        "file": "references/locked-face-v3.png",
+        "sha256": "cc6acdc7d59db7ec1e5f1e2bdf74f04ff95e3df4ac10debe12f1948cdb9ceb40"
+      },
+      "Three-quarter, left": {
+        "file": "references/three-quarter-mirrored-v1.png",
+        "sha256": "c4a20b9fb37e6d3ace947bc99afd8efdf73b3a132b580d794b69a73457ae1ee9"
+      },
+      "Left": {
+        "file": "references/side-left-v1.png",
+        "sha256": "fdc2d0f2c3d176019cdfac643849e9ef59a5b589597d948afb45a3762baaf051"
+      },
+      "Right": {
+        "file": "references/side-right-v1.png",
+        "sha256": "dc2dbf774abac4b333f6f5b17346f02efe4e1a1dad294cf4263a1c1fbfd9b186"
+      },
+      "Back": {
+        "file": "jobs/v3-back-1/01.png",
+        "sha256": "2bd952a99a45f4bada96b52891801c086a8b23b72e9d2fa656a2383fc224afe9"
+      },
+      "Smug": {
+        "file": "jobs/x3-smug/01.png",
+        "sha256": "e9ed5df9436a97c697289f962b8acd16c4e6b85bb2d8c87fb4cf2f5fc2b94be0"
+      },
+      "Suspicious": {
+        "file": "jobs/x3-suspicious/01.png",
+        "sha256": "2f249617e74aa7f2eeb95c6eb26e6b352ca408ec74e70e48521763a1540d954d"
+      },
+      "Sulking": {
+        "file": "jobs/x3-pout/01.png",
+        "sha256": "94d2550dec3abfad64acf59235831274ae536b784e2e011bf428c2d0c3cd6cae"
+      },
+      "Surprised": {
+        "file": "jobs/x3-surprised/01.png",
+        "sha256": "e2ce1cc32dc907ed58febae5c58c0c2394d64a1a40d45d86dcabf537fa65ff6c"
+      },
+      "Worried": {
+        "file": "jobs/x3-worried/01.png",
+        "sha256": "e92989c4f72b8bbceb88892812a002b3b843d0b4559001dbdf67a8bffc2a093a"
+      },
+      "Annoyed": {
+        "file": "jobs/x3-annoyed/01.png",
+        "sha256": "274e92fb0423218fff2212c7eab869fd15cfdb48041aba997259379c7c512d78"
+      },
+      "Thinking": {
+        "file": "jobs/x3-thinking/01.png",
+        "sha256": "fa0a642e6ac0bbd8c4df50c2c3e26d2f462efbcd7784e9b2f1b1519a4f52c7c3"
+      }
+    }
+  }
+}

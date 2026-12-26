@@ -1,0 +1,13 @@
+"""D-098: full set of views of the approved new wings (method from al_wingtest: old view gives the angle, words change the design; part close-ups only where the engine side is seen)."""
+import sys; sys.path.insert(0,"local-assets/night-2026-12-26")
+from al_wingtest import *
+ARM="The dark frame arms holding the wings become sturdy olive green metal arms with cut-out slots and steel bolts. The wing rims become slim worn steel rims in one smooth unbroken oval curve, wings of aged cream cloth with fine stitched seams. "
+F=dict(DF,tx=ARM+"The flat brown leather back pad and both brown leather shoulder straps with steel buckles stay exactly as they are, on a dull olive green metal frame. The small part of the red-brown tank that shows stays the same size in the same place, with a riveted steel band.")
+TB=dict(DF,tx=ARM+"The engine housing becomes dull olive green cast metal with small bolts and slots. The tank stays the same size in the same place, dark red-brown with two riveted steel bands. The brown leather straps stay exactly as they are.")
+HF=dict(HB,tx="The shell around the flat black pad becomes cream with fine engraved panel lines, set in an angular matte black frame edged with thin bronze lines. The flat black padded plate with its four steel clips stays exactly as it is and nothing covers it. The wing arms become matte black jointed arms with bronze edge lines and small bronze bolts. The leading edge of each wing is plain matte black and bronze all along. The clear wings keep their golden veins.")
+HT=dict(HB,tx="The shell becomes cream with fine engraved panel lines, set in an angular matte black frame edged with thin bronze lines. The wing arms become matte black jointed arms with bronze edge lines. The leading edge of each wing is plain matte black and bronze all along.")
+L=[("df2-back","turn1-dragonfly-back",DF,"b"),("df2-tq-back","turn3-dragonfly-tq-back-2",DF,"b"),("df2-iso-back","turn1-dragonfly-iso-back",DF,"b"),("df2-right","turn2-dragonfly-right",DF,"b"),
+("df2-front","turn1-dragonfly-front",F,"a"),("df2-tq-front","turn3-dragonfly-tq-front-1",F,"a"),("df2-iso-front","turn2-dragonfly-iso-front",F,"a"),("df2-top","turn1-dragonfly-top",TB,"a"),("df2-bottom","turn1-dragonfly-bottom",TB,"a"),
+("hb2-tq-back","turn1-hummingbird-tq-back",HB,"b"),("hb2-iso-back","turn1-hummingbird-iso-back",HB,"b"),("hb2-front","turn3-hummingbird-front-1",HF,"a"),("hb2-iso-front","turn2-hummingbird-iso-front",HF,"a"),("hb2-top","turn2-hummingbird-top",HT,"a"),("hb2-bottom","turn2-hummingbird-bottom",HT,"a")]
+for t in(1,2):
+    for i,(k,j,D,m) in enumerate(L): view(f"turn7-{k}-{t}",j,D,m,98800+50*t+i)

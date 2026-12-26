@@ -1,0 +1,322 @@
+{
+  "character_id": "AF-003",
+  "variant": "debut",
+  "decision": "D-037",
+  "identity_locked": true,
+  "locked_face": {
+    "label": "C",
+    "image_sha256": "8f25745f32f88d2f985218cfd64f4835418c531efc0c686bb86c5fa5bca6825a",
+    "file": "references/debut/butler-debut-v1-face.png",
+    "local_path": "local-assets/AF-003/debut/concepts-1/references/locked-face-v1-C.png",
+    "size": [
+      1024,
+      1312
+    ],
+    "made_by": "Blend of face 6 and face 4 (65 percent of 4 in the face; the smooth shaved scalp mostly from 6), one finishing edit by the image model, then the iris blue toned down by a direct pixel edit",
+    "blend": {
+      "file": "trial/butler-mix-65.png",
+      "sha256": "206d062223d30de173ccb2ddafe921f9bc8d9c1c51db87f654b19e6225ff2bfb"
+    },
+    "jobs": [
+      {
+        "job": "f2-6",
+        "prompt_id": "e8ab0727-922d-434a-b5da-94530a049475",
+        "workflow_sha256": "0ac546fd2cfc3c24a6d3a22bbcc593f413d2bea112179e08886a0dcbf81de128",
+        "seeds": [
+          83560
+        ],
+        "models": [
+          {
+            "name": "qwen3vl_8b_int8_convrot.safetensors",
+            "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_int8_convrot.safetensors",
+            "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_vae_bf16.safetensors",
+            "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+            "note": null
+          }
+        ],
+        "image": "01.png",
+        "image_sha256": "32f7561ca7899d0837abbe9de24da2b929b51ae502f94bdc4a047953a6ca4944"
+      },
+      {
+        "job": "f2-4",
+        "prompt_id": "1a3d830a-6ca3-4438-bbcd-d98a7e497fde",
+        "workflow_sha256": "1f8ca1c4217667a4a81f47a88ba9a85f247ad163c6569b134fc4b7f92718f2d9",
+        "seeds": [
+          83540
+        ],
+        "models": [
+          {
+            "name": "qwen3vl_8b_int8_convrot.safetensors",
+            "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_int8_convrot.safetensors",
+            "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_vae_bf16.safetensors",
+            "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+            "note": null
+          }
+        ],
+        "image": "01.png",
+        "image_sha256": "ebb1dfaae027536c2fff91319b04de30aa863b6a17e1186c10d39dcb8fa0a516"
+      },
+      {
+        "job": "m1-65",
+        "prompt_id": "93fb2636-23c3-4e79-9a34-70c6a697c081",
+        "workflow_sha256": "f5afbcdc7d45f57b8f327201c8d525600faf15718bf298f1378d5bf6e0bbacc2",
+        "seeds": [
+          84035
+        ],
+        "models": [
+          {
+            "name": "qwen3vl_8b_int8_convrot.safetensors",
+            "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_int8_convrot.safetensors",
+            "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_vae_bf16.safetensors",
+            "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+            "note": null
+          }
+        ],
+        "image": "01.png",
+        "image_sha256": "6322e8e99e74987a08aeecdc463a9869f111e84d5ba382f4ba7c66c0fe5b0f06"
+      }
+    ],
+    "scripts": [
+      {
+        "file": "trial/butler2.py",
+        "sha256": "9202234410f8c0495842934ade698f80f795f73e3b692aa876be628824dac35d"
+      },
+      {
+        "file": "trial/bcross.py",
+        "sha256": "076fa6bdf2cfb821d48cef8b34acb730f9cb76451a6fdc6fe9562a50b485ce3a"
+      },
+      {
+        "file": "trial/common.py",
+        "sha256": "d90b6fe5339b190ccd0aca65e2ceeb10472b5b6cd207ae47ef7dea4959588dc6"
+      },
+      {
+        "file": "trial/bfinish.py",
+        "sha256": "7182c54260a56733409f9b44917d7a71a654f1a80402d1d35fc77124dc6f51e2"
+      },
+      {
+        "file": "trial/biris.py",
+        "sha256": "989bc1a5a9a5b6186fa942e1f0e5622d19737352613897a415d5d91c65dc9ab4"
+      }
+    ]
+  },
+  "owner_notes": [
+    "Locked with no changes on 2026-12-25"
+  ],
+  "artistic_choices": [
+    "Slavic and Central Asian mix on top of the old Butler family line",
+    "skin tone, eyebrows, jaw and ears"
+  ],
+  "not_approved": [
+    "dataset",
+    "3D model",
+    "release"
+  ],
+  "approved_face_sheet": {
+    "decision": "D-038",
+    "file": "references/debut/butler-debut-v1-face-sheet.png",
+    "sha256": "8d3200859dcf6a5515c3959df5e4b760c4c80a77c339217329b13a904ab73f7c",
+    "size": [
+      3400,
+      1650
+    ],
+    "shown_to_owner_sha256": "65bbae2d6ef1ba8dcde42a36ac1341021920b501608fafb2c60f5796575567dc",
+    "note": "Only the words 'draft for approval' in the heading were changed after approval. Side view: far eyebrow and lashes removed from the outline by bprofile.py. Right view is the left view mirrored.",
+    "sources": {
+      "Front": {
+        "file": "jobs/v1-front-2/01.png",
+        "sha256": "d6d254958788c41b5dc5a67380e9d569507c53cdc3d41647649c81744a35a200"
+      },
+      "Three-quarter, left (locked face)": {
+        "file": "references/locked-face-v1-C.png",
+        "sha256": "8f25745f32f88d2f985218cfd64f4835418c531efc0c686bb86c5fa5bca6825a"
+      },
+      "Three-quarter, right": {
+        "file": "jobs/v1-tq-r-1/01.png",
+        "sha256": "af486ecaf258da13f6fc9a87eb4d3adaa3b99c23e8d646926f370aba1b8d66c4"
+      },
+      "Left": {
+        "file": "references/side-left-v1.png",
+        "sha256": "747aee34d41c0ad45fe08edf303fd5942ef11992b7a1d2e1a8b9e369f003ae70"
+      },
+      "Right": {
+        "file": "references/side-right-v1.png",
+        "sha256": "9d77dc998da37a63e8a5afcfff8989c5dcf400d0fc705728d1305fcafa8e341e"
+      },
+      "Back": {
+        "file": "jobs/v1-back-2/01.png",
+        "sha256": "34bed5ee3b67e88cee7784753c426326001bde932198acbf0c11ec7c49609dea"
+      },
+      "Stern": {
+        "file": "jobs/x1-determined/01.png",
+        "sha256": "3541f5afc9d6e2e226876d5a6eee620e2ec36b62fc63a24ae3263e4c409d23c3"
+      },
+      "Faint smile": {
+        "file": "jobs/x1-smile/01.png",
+        "sha256": "72164993fcf06d1e4c89bdbaae469caf92244240ae460596aea40740d59816e3"
+      },
+      "Suspicious": {
+        "file": "jobs/x1-suspicious/01.png",
+        "sha256": "97347b17791904294fb92e546ac8be082dd9c0a4857af36df7f50411dd04af71"
+      },
+      "Surprised": {
+        "file": "jobs/x2-surprised/01.png",
+        "sha256": "bafa2174ef96e05a868598728ecc0a63e00780ac06320e0d51328c0c63a82343"
+      },
+      "Worried": {
+        "file": "jobs/x1-worried/01.png",
+        "sha256": "95293104e431f1707dcd4ac38f4a16d6139eb7e1563f6470adb1711f5709ecf5"
+      },
+      "Cold anger": {
+        "file": "jobs/x1-angry/01.png",
+        "sha256": "f42b762addbecf8b8d651ad541dbf6e2d8249758f9b4696eea21a5b4fc242121"
+      },
+      "On watch": {
+        "file": "jobs/x1-alert/01.png",
+        "sha256": "d8bbda163bd9b535d11b4f5116302a20d586be8e93be949b9a70ba5b9090d0d1"
+      }
+    }
+  },
+  "approved_body_sheet": {
+    "decision": "D-039",
+    "file": "references/debut/butler-debut-v1-body-sheet.png",
+    "sha256": "93f8b0159d38b8e0e7196484df9df22728f57263f515fd9f6d77a0ee785361a6",
+    "size": [
+      3900,
+      2000
+    ],
+    "shown_to_owner_sha256": "7cba6cf472a74d7b391ad09b5e72faaa7323049314bc4685db004df1d9a497cd",
+    "measured": "sole to top of head, every view scaled to the same height",
+    "note": "Only the words 'draft for approval' in the heading were changed after approval.",
+    "sources": {
+      "Front": {
+        "file": "jobs/b2-front-1/01.png",
+        "sha256": "75637c151955a2c42da09aa4fc503f85f2ddecf087c034439819ee9c24a37a08",
+        "height_cm": 208,
+        "figure_px": 1664
+      },
+      "Three-quarter": {
+        "file": "jobs/b3-tq-2/01.png",
+        "sha256": "bbd89f640e5d613c299a67d332cafa5211ddf368b6072ad9e985c182991ddaf9",
+        "height_cm": 208,
+        "figure_px": 1666
+      },
+      "Left": {
+        "file": "jobs/b3-left-2/01.png",
+        "sha256": "8a1e7c0e98b0da69d0c4541b1e9bdf9a37b7f1cfc035caba1d99db23261f176a",
+        "height_cm": 208,
+        "figure_px": 1653
+      },
+      "Right": {
+        "file": "jobs/b3-right-1/01.png",
+        "sha256": "d0dc6a8f2e765ffc4f1ccecfa0114d1067f4fb357420fffc082956a4b09c7ba4",
+        "height_cm": 208,
+        "figure_px": 1657
+      },
+      "Back": {
+        "file": "jobs/b3-back-2/01.png",
+        "sha256": "b896e4477645b7c201312f83cd8d39da58c6798c1e2562d2833a8a66cb4483b6",
+        "height_cm": 208,
+        "figure_px": 1628
+      }
+    }
+  },
+  "approved_line_up": {
+    "decision": "D-039",
+    "file": "references/debut/butler-artemis-holly-scale-v1.png",
+    "sha256": "1dfd0b1349fd15dd91b55674879306b062a230fab0a28d76e2df6cb19889534a",
+    "size": [
+      2600,
+      2300
+    ],
+    "shown_to_owner_sha256": "0b7bba8293ec9533878ac9597c2ad8218ba218e53a391dc50413316d9e89ce6f",
+    "measured": "all three at one scale",
+    "note": "Only the words 'draft for approval' in the heading were changed after approval.",
+    "sources": {
+      "Holly Short": {
+        "file": "references/body-front-v2.png",
+        "sha256": "f4943643cdbbacf2239a9cb3503729ce233ff0205ae0c738442111f0153aa1ef",
+        "height_cm": 91.44,
+        "figure_px_source": 1639,
+        "figure_px_sheet": 939.5
+      },
+      "Artemis": {
+        "file": "local-assets/AF-001/debut/concepts-1/jobs/v4-body-front/01.png",
+        "sha256": "bf02ba1a7d13c039ded2d18a82dd8ec1a8572508f78dccf0a9c12ac9a979f224",
+        "height_cm": 146,
+        "figure_px_source": 1517,
+        "figure_px_sheet": 1500.0
+      },
+      "Butler": {
+        "file": "jobs/b2-front-1/01.png",
+        "sha256": "75637c151955a2c42da09aa4fc503f85f2ddecf087c034439819ee9c24a37a08",
+        "height_cm": 208,
+        "figure_px": 1664
+      }
+    }
+  },
+  "approved_weapons_sheet": {
+    "decision": "D-042",
+    "file": "references/debut/butler-debut-v1-weapons.png",
+    "sha256": "65a76538300d2d4b79fd8de5f6a998901150990633f9b299398a7eac7703eb25",
+    "size": [
+      3900,
+      3150
+    ],
+    "shown_to_owner_sha256": "3334c9a2ef33b8c40652f9add1c6f9810f45622c9bbc185891c788115c173cda",
+    "note": "After approval the words 'draft for approval' were changed and a meaningless mark on the rifle's butt plate was removed, as the owner approved. Items are not to scale with each other. The designs are our choices.",
+    "sources": {
+      "Sig Sauer nine-millimetre": {
+        "file": "jobs/g1-pistol-1/01.png",
+        "sha256": "3fb519837fabc15cee6c6326611a79d5a9a13a28a5a0fbaeb3ad5affa3c19fe8"
+      },
+      "Two throwing knives": {
+        "file": "jobs/g2-knives-2/01.png",
+        "sha256": "c8a9cf52004c3322a178086510ac33f6c55d460c33442222408eda8b00d92c54"
+      },
+      "Two-shot pistol": {
+        "file": "jobs/g5-derringer-mix/01.png",
+        "sha256": "190eeb8697d3d56e90e946f8e6b9525837e95f88c61ce1ae16f4d9afb0dff0f3"
+      },
+      "Watch with a hidden wire": {
+        "file": "jobs/g2-watch-2/01.png",
+        "sha256": "e363dc604a6632f29209b86ca19912f049ece317773f71bad4d80e943d923396"
+      },
+      "Three stun grenades": {
+        "file": "jobs/g1-grenades-1/01.png",
+        "sha256": "f7ba89792fd142a0410a64f6ece7e641f44a65fcda85118e9c91ce35e5706d94"
+      },
+      "Cosh": {
+        "file": "jobs/g3-cosh-1/01.png",
+        "sha256": "f373d0dde65f909a2d339c3e06412052599b775710620d2d51aa3de68bba845e"
+      },
+      "Dart rifle": {
+        "file": "jobs/g2-rifle-1/01.png",
+        "sha256": "1946ec7876476bab6cbb2a3a87bb5146d1c9de30b11d4f6e203b9fbb25af909f"
+      }
+    }
+  }
+}

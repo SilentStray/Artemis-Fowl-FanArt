@@ -1,0 +1,7 @@
+"""Root: belly a bit smaller than r8-j4-1, made again from the originals (first edit), two tries, both outfits."""
+from nk import *; K=Kit(work("AF-006"),"AF-006")
+Z=["a slight firm belly: his middle curves out gently and ends at the belt, still a strong, solid older officer","a small round belly: his middle curves out a little and just touches the belt, a strong, solid older officer who has put on a little weight"]
+KEEP=" His broad shoulders, chest, arms, legs, height, head size and neck stay the same. Everything else stays exactly the same: his face, ears, buzz cut, cigar with thin green smoke, pose, light and background. Realistic photograph, real fabric with natural folds, no text."
+for i,z in enumerate(Z,1):
+    K.qwen(f"r9-j4-{i}",f"Edit this photograph. Give him {z}. The green jumpsuit and its flexible dark green armour plates follow the curve smoothly. Keep the open tunic with gold-edged lapels and gold acorn pins, the three gold stripes on each cuff and the belt with the steel buckle. The dial of his steel wristwatch shows one clear round pale moon on dark blue."+KEEP,99530+i,["jobs/r7-j4/01.png"],896,1536)
+    K.qwen(f"r9-c4-{i}",f"Edit this photograph. Give him {z}. The green cardigan lies softly over it. The dial of his steel wristwatch shows one clear round pale moon on dark blue. Keep the glass of purple drink, trousers and slippers."+KEEP,99540+i,["jobs/r6-c4/01.png"],896,1536)

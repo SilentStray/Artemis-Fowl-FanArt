@@ -1,0 +1,793 @@
+{
+  "character_id": "AF-002",
+  "variant": "debut",
+  "decision": "D-074",
+  "identity_locked": true,
+  "reopened": "Reopened by the owner in D-072; new face locked in D-074.",
+  "locked_face": {
+    "label": "blend half-2, skin shade 3, freckles 3c",
+    "image_sha256": "85524982a25141955e8eee370ec37b2892a97b57da265e59b6c478c6ce2e292b",
+    "file": "references/debut/holly-debut-v4-face-front.png",
+    "local_path": "local-assets/AF-002/debut/concepts-1/references/locked-face-v4-front.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "view": "front",
+    "parent": {
+      "file": "references/debut/holly-debut-v3-face-front.png",
+      "sha256": "30bf938e8ee71c1a51e29b16a67efc3c5ccb691112b14979769f94fce366770c"
+    },
+    "made_by": "One image-model blend of the former face and a design sheet supplied by the owner (style guide, not canon), then skin shade and freckles in code",
+    "blend": {
+      "job": "bl1-half-2",
+      "seed": 99872,
+      "script": "local-assets/night-2026-12-26/jj_hollyblend.py",
+      "output_sha256": "88fa5bf26f1388b0cf8f8129ee7a4634315685f8f028c27c3630c24dfa5f484c",
+      "prompt_id": "f91bdb69-36ef-4716-801a-2d320224cf12"
+    },
+    "skin": {
+      "shade": 3,
+      "target_rgb_lit_cheek": [
+        120,
+        79,
+        53
+      ],
+      "script": "trial/shades.py",
+      "sha256": "70197daf9bbbc73bffebf0ea1078ff37cc84dbb9a54cb3b3cd96a3d4866ff8fd"
+    },
+    "freckles": {
+      "strength": "3c",
+      "script": "trial/freckles.py",
+      "random_seed": 3
+    },
+    "canon_basis": "nut-brown skin, cropped auburn hair, hazel eyes (AF-B1 11/2); crew cut (AF-B2 10/13)",
+    "artistic_choices": "freckles, exact skin shade, curl"
+  },
+  "owner_notes": [
+    "Nose, ears and skin tone called perfect on 2026-12-25; do not change them",
+    "Jagged eyebrow (book 7) is left out of this version",
+    "2026-12-25, D-051: the owner chose face F2 with a softer nose; keep that nose from now on"
+  ],
+  "not_approved": [
+    "dataset",
+    "3D model",
+    "release"
+  ],
+  "approved_face_sheet": {
+    "decision": "D-056",
+    "file": "references/debut/holly-debut-v2-face-sheet.png",
+    "sha256": "a3d56b37c3dc9daf7f2f6b681647a245755f6aa758e2218119cffd0d2a439a89",
+    "size": [
+      3400,
+      1650
+    ],
+    "shown_to_owner_sha256": "8a650a2e030c412be59d8650d784b5b7bc9191ca43078b18c283e0a431d8c3d7",
+    "note": "Only the words 'draft for approval' in the heading were changed after approval. Left view is the right view mirrored, so both sides match exactly. Freckles in every view come from the locked front face (trial/freckle.py). The three-quarter right view is the locked face with those freckles added; the locked picture itself is unchanged.",
+    "sources": {
+      "Front (locked face)": {
+        "file": "references/closeup-front-v3.png",
+        "sha256": "b19d5be870becd85b1b6cef8ef2c8bb64d24769cc95cf015b9f34a76945a5232"
+      },
+      "Three-quarter, left": {
+        "file": "references/freckled/tql.png",
+        "sha256": "f4e91a46204f6fc771af5720fb4aafe0e1f5fe45bcff5980863404f62575821f"
+      },
+      "Three-quarter, right": {
+        "file": "references/freckled/tqr.png",
+        "sha256": "c023c7d9e42adcf38462bf65547fe0309561b26dc2690d7a50fe2beb4912e0fc"
+      },
+      "Left": {
+        "file": "references/freckled/left.png",
+        "sha256": "cd33a8734391fb6e0ec05a0bdf5fca499ed1ebc195096c44547204fc53317255"
+      },
+      "Right": {
+        "file": "references/freckled/right.png",
+        "sha256": "5f8638a5e10e947ed4156babe8d83c03268690f82df4ac8f8deecdfc325274bd"
+      },
+      "Back": {
+        "file": "jobs/s3-back-1/01.png",
+        "sha256": "ba8a0a1ebf6a4f7ee659f51ecac0d0ee9a2f1f4e53c461912cfa53beae4ac130"
+      },
+      "Determined": {
+        "file": "references/freckled/determined.png",
+        "sha256": "7f8fd5cc6db7e240f2791a17d96a2c222a3e6cec2a03b56ff6526c687be724bd"
+      },
+      "Wry smile": {
+        "file": "references/freckled/wry.png",
+        "sha256": "15af64966bc8b257afcd3a85421b9f1374f4fa196fe59eb5fcba884db5214922"
+      },
+      "Annoyed": {
+        "file": "references/freckled/annoyed.png",
+        "sha256": "435ab64ba3aec123f98df94210431d2db793474f5f8d78df5edab5580a559b82"
+      },
+      "Surprised": {
+        "file": "references/freckled/surprised.png",
+        "sha256": "b89e456e78895f73578220e62c3b1e7da409571744c3a4596d4e6ae38371a05d"
+      },
+      "Worried": {
+        "file": "references/freckled/worried.png",
+        "sha256": "03c608366e5fd9ab94c4af95b805e15dcf2838ed22b39911ae3429ec450f0dca"
+      },
+      "Angry": {
+        "file": "references/freckled/angry.png",
+        "sha256": "2c09cd698725419dd575c255d444862a17ee689c34721cfdc10d8cd98b800659"
+      },
+      "Thinking": {
+        "file": "references/freckled/thinking.png",
+        "sha256": "b28de025c67b3d0ac6048c34aba254bc5ef1e6b964069ec877038f3bebfe95ca"
+      }
+    }
+  },
+  "approved_uniform": {
+    "decision": "D-030",
+    "file": "references/debut/holly-debut-v2-uniform.png",
+    "sha256": "9df08fccb0be4960086df7049bfdf27aa81f94ce12b4abe3e105d693902a7b19",
+    "chain": [
+      {
+        "file": "jobs/o1-C/01.png",
+        "sha256": "7ae01e2537c94dd46ef3d2c8b1a26fcf00a3f806f7fff4e03edb3d2208bdcbbf"
+      },
+      {
+        "file": "jobs/o2-1/01.png",
+        "sha256": "d63dbce1e7e17f9f6421a1054789135d2eef178b2d824e8a6b02a11c15397fe7"
+      },
+      {
+        "file": "jobs/o4-2/01.png",
+        "sha256": "f878cfee01676f9f81e1beaa2808bd20b8eba60ecbfb14b3dbdb52f867516cbd"
+      },
+      {
+        "file": "jobs/g1-2/01.png",
+        "sha256": "8cf8e631d3364f3de734c5669264f25b9f9a5744ae05c261e36803d62ab84eaf",
+        "use": "strap, holster and gun area only"
+      },
+      {
+        "file": "jobs/c1-1/01.png",
+        "sha256": "2a97eab2e4f5cd89e1b20484b18bd6b1b3dad310252231b704c867b1f766c5c5",
+        "use": "right cuff, wrist and hand only"
+      }
+    ],
+    "note": "Same picture as D-029; only the name tag changed.",
+    "artistic": "belt, panels, thigh pocket, shoulder tabs, boot style, strap layout, tag layout",
+    "name_tag": {
+      "reads": "CAPTAIN / SHORT",
+      "letters": "Key to the Gnommish Alphabet, printed in the back of book 1 and identical in book 7",
+      "basis": "AF-B1 14/59 to 14/62: name and rank can be read from the tag, which is in Gnommish. The exact wording is our reading.",
+      "artistic": "two-line layout, size and font weight"
+    },
+    "superseded_by": "D-051, see approved_look"
+  },
+  "earlier_uniform": {
+    "decision": "D-029",
+    "file": "references/debut/holly-debut-v1-uniform.png",
+    "sha256": "ffdeca70cd2f6c5276362333efb1da6d159bc5c7c4d83dea36853ff4eed870c9",
+    "note": "Same picture with an invented name tag; replaced by D-030."
+  },
+  "approved_body_sheet": {
+    "decision": "D-058",
+    "file": "references/debut/holly-debut-v2-body-sheet.png",
+    "sha256": "1842204fe9fca127b17261f507601ea0b1b2edc83c7734ddb7a8ce7bebb962cc",
+    "height_cm": 91.44,
+    "measured": "sole to top of hair, every view scaled to the same height",
+    "folder": "local-assets/AF-002/debut/concepts-1 (local only)",
+    "sources": {
+      "Front": {
+        "file": "trial/body-front-v3.png",
+        "sha256": "652b04e1673358cd17a68b740b2f29c9dba568ea4e4565f057af5ac2d276b248",
+        "approved_head": "references/closeup-front-v3.png",
+        "approved_head_sha256": "b19d5be870becd85b1b6cef8ef2c8bb64d24769cc95cf015b9f34a76945a5232"
+      },
+      "Three-quarter": {
+        "file": "trial/holly-look-v7.png",
+        "sha256": "3110682c0c1c4a14e9c7d4e69e53c929d98bb67f90e2c4f92922ecc8ff1818ef"
+      },
+      "Left": {
+        "file": "trial/body-left-v3.png",
+        "sha256": "db3c44586aa3c4c5f32bab83d45ce5cfeb95331911e69c5264282944529ad522",
+        "approved_head": "references/freckled/left.png",
+        "approved_head_sha256": "cd33a8734391fb6e0ec05a0bdf5fca499ed1ebc195096c44547204fc53317255"
+      },
+      "Right": {
+        "file": "trial/body-right-v3.png",
+        "sha256": "a34f783d2e35bc515db2c54a90f67d1de15b0951d86026a1c510c75c8eeeab96",
+        "approved_head": "references/freckled/right.png",
+        "approved_head_sha256": "5f8638a5e10e947ed4156babe8d83c03268690f82df4ac8f8deecdfc325274bd"
+      },
+      "Back": {
+        "file": "trial/body-back-v3.png",
+        "sha256": "ad88fd81e0d5aec8b81ef9bb6444178b9af98fe88c7add81164984788274baa6"
+      }
+    },
+    "scripts": [
+      "trial/bodyhead2.py",
+      "trial/bodyfin2.py",
+      "trial/bodynick.py",
+      "trial/bodyback.py",
+      "trial/hsheet6.py"
+    ],
+    "note": "Body views upscaled with SeedVR2. Side heads seated by neck and collar; front face fitted to the body's own head outline in code, no model redraw.",
+    "replaces": {
+      "decision": "D-030",
+      "file": "references/debut/holly-debut-v1-body-sheet.png",
+      "sha256": "519b325d00c8c21efd1ee530d24fd8f38ee011c5b6994d8e52339b81bf35837d"
+    }
+  },
+  "approved_scale_comparison": {
+    "decision": "D-031",
+    "file": "references/debut/holly-artemis-scale-v1.png",
+    "sha256": "e89b87359b04aacb46e4a22d70fa4960016bf46fa89ca28a08d069d2dbe0651e",
+    "px_per_cm": 10.273972602739725,
+    "sources": {
+      "holly-front": {
+        "file": "references/body-front-v2.png",
+        "sha256": "f4943643cdbbacf2239a9cb3503729ce233ff0205ae0c738442111f0153aa1ef",
+        "height_cm": 91.44,
+        "figure_px_source": 1639,
+        "figure_px_sheet": 939.5
+      },
+      "artemis-front": {
+        "file": "local-assets/AF-001/debut/concepts-1/jobs/v4-body-front/01.png",
+        "sha256": "bf02ba1a7d13c039ded2d18a82dd8ec1a8572508f78dccf0a9c12ac9a979f224",
+        "height_cm": 146,
+        "figure_px_source": 1517,
+        "figure_px_sheet": 1500.0
+      },
+      "holly-side": {
+        "file": "references/body-right-v2.png",
+        "sha256": "978a7faab5db94f6a15dde6ecaef7274debade277fcca5947254d060ca7c8177",
+        "height_cm": 91.44,
+        "figure_px_source": 1627,
+        "figure_px_sheet": 939.5
+      },
+      "artemis-side": {
+        "file": "local-assets/AF-001/debut/concepts-1/references/x-body-left.png",
+        "sha256": "3facb40782b391fecc5769d1dc2a374f228592a17e1506cb73ddc2927d0580e1",
+        "height_cm": 146,
+        "figure_px_source": 1493,
+        "figure_px_sheet": 1500.0
+      }
+    },
+    "note": "Approved pictures of both characters, rescaled; only the background was changed. Holly 91.44 cm is from the books; Artemis 146 cm at age 12 is our estimate."
+  },
+  "approved_gear_sheet": {
+    "decision": "D-032",
+    "file": "references/debut/holly-debut-v1-gear-sheet.png",
+    "sha256": "9e4f3e96b4d5d6e7f3d51cc384bd7a2d1f824f6be43e12dc12e0c3f6de3576fc",
+    "sources": {
+      "hummingbird back": {
+        "file": "concepts/holly-hummingbird-pack-1.png",
+        "sha256": "1f58be28615688587b00d0e87f3c2f3ed4f9fdbf5734839eb65b51a5b6876bde"
+      },
+      "hummingbird front": {
+        "file": "concepts/holly-hummingbird-front.png",
+        "sha256": "107d98aaa26c6b8a5a99c423b72523bb63793308183410ec405a2ec1aa28081c"
+      },
+      "dragonfly": {
+        "file": "jobs/w4-D1/01.png",
+        "sha256": "0549f0ed510a969944a452cf1c0c039ab8c7c5ffa938f004258c6c4d5327f7c2"
+      },
+      "helmet clear": {
+        "file": "jobs/e2-B2/01.png",
+        "sha256": "725c948c696e1181bf45241801955834ce6ecd19b9639d4bd312bb0e3cf7b0d6"
+      },
+      "helmet mirrored": {
+        "file": "concepts/holly-helmet-mirrored.png",
+        "sha256": "069004a4373b2f5c9f32e96088d3de9e7ff1dcee922f9b19ed8103d6eff5ee65"
+      },
+      "pack close": {
+        "file": "jobs/x2-P1/01.png",
+        "sha256": "8c4ce32e4dc3f8fac8a312df1f32a9b3efcdf879794b5cda356dd88790a68885"
+      }
+    },
+    "wing_span_cm": {
+      "hummingbird back": 92,
+      "dragonfly": 96
+    },
+    "from_book_1": {
+      "helmet": "full-face, strapped on, visor can reflect, camera cylinder in a groove, twin spotlights above the eyes, wire mike (AF-B1 11/6, 11/15, 11/116, 11/221, 12/74, 16/145)",
+      "dragonfly": "double ovals, clunky motor, gas engine, starter cord over the shoulder, gas tank (AF-B1 11/170, 11/175, 11/215)",
+      "hummingbird": "silent, solar battery, polymer wings, span barely narrower than a ship's corridor (AF-B1 11/170, 13/254, 13/300)"
+    },
+    "artistic_choices": [
+      "all colours",
+      "wing shapes and exact spans",
+      "slim four-wing Dragonfly, a loose reading of double ovals",
+      "single pair of Hummingbird wings",
+      "teardrop Hummingbird pack clipped to the holster harness",
+      "which shoulder the starter cord crosses"
+    ],
+    "edits": "front view is the approved front picture placed over the same wings; mirrored visor changes only the visor of the clear-visor helmet picture",
+    "open": "how the Dragonfly straps and the holster harness are worn together is not worked out"
+  },
+  "superseded_face": {
+    "decision": "D-027",
+    "label": "medium",
+    "image_sha256": "bb0a7d6499deec925d5373878cb33adf21e487b86f02e027630006387c4c4aa0",
+    "file": "references/debut/holly-debut-v1-face.png",
+    "local_path": "local-assets/AF-002/debut/concepts-1/references/locked-face-v1-medium.png",
+    "size": [
+      1024,
+      1312
+    ],
+    "made_by": "Blend of face 11 chestnut and face 16 coffee (65 percent of 16), one finishing edit and hair colour cleanup (picture C); then spiky hair from one image-model edit, only the hair area copied onto C; then a direct pixel warp that widened the forehead and softly pointed the chin",
+    "parent": {
+      "file": "concepts/holly-final-C.png",
+      "sha256": "72a8f88dc3a56e4777506beb943f98acd6d86298e0ba948115e7c55e90181dd5"
+    },
+    "jobs": [
+      {
+        "job": "x1-mix-65",
+        "prompt_id": "b996797b-58f5-4123-a44b-7deccd463965",
+        "workflow_sha256": "b43e7f98bd5f04377638606b3b62940a10106a1e5977c92697f89158f3a09991",
+        "models": [
+          {
+            "name": "qwen3vl_8b_int8_convrot.safetensors",
+            "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_int8_convrot.safetensors",
+            "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_vae_bf16.safetensors",
+            "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+            "note": null
+          }
+        ],
+        "image_sha256": "e029247db9fe8d8f677314ab7a29bd9fddbb7e1cd028edf904f0722ac9d00d06"
+      },
+      {
+        "job": "y2-1",
+        "prompt_id": "db1fea65-2920-4dd4-a94d-2b5e63eb98b9",
+        "workflow_sha256": "2b5afc065fa1365a689a7d0b23e2f1a3b705fdb77502316885155a0995d24a55",
+        "models": [
+          {
+            "name": "qwen3vl_8b_int8_convrot.safetensors",
+            "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_int8_convrot.safetensors",
+            "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_vae_bf16.safetensors",
+            "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+            "note": null
+          }
+        ],
+        "image_sha256": "2fac8d2c25082c011c72e8ffb58d962e91f6f08e54ae4c91289e9fd40b7fadd9"
+      }
+    ],
+    "scripts": [
+      {
+        "file": "trial/hcross.py",
+        "sha256": "95d1a1129a192ecc246483922f285258335fe1469c0e89a1659535491199f0f7"
+      },
+      {
+        "file": "trial/hfin.py",
+        "sha256": "aad2cb72e22bb1a6b361bfbc37ca6320ef57775a1bf0690d37df276478b60754"
+      },
+      {
+        "file": "trial/hhair.py",
+        "sha256": "d9883e62494a5314cb4dfa1691ff1a7c775958ba0346df47e226e51331b2e901"
+      },
+      {
+        "file": "trial/hfinal.py",
+        "sha256": "de09530f9bcee086cb7b36bf394bc03c3954a9c12fda5951daf469e4048697c9"
+      },
+      {
+        "file": "trial/hjoin.py",
+        "sha256": "bc63716f0d3447f57ab083a3f4f55035264f4cac7913051218f281d418361f9f"
+      },
+      {
+        "file": "trial/hshape2.py",
+        "sha256": "080a8afe48673ec5e3475315a57c1fe81aeb0c283af78c43a59bfd67cccf34ba"
+      }
+    ],
+    "warp": {
+      "version": "medium",
+      "forehead_strength": 0.09,
+      "chin_px": 11
+    }
+  },
+  "approved_look": {
+    "decision": "D-055",
+    "file": "references/debut/holly-debut-v4-uniform.png",
+    "sha256": "3110682c0c1c4a14e9c7d4e69e53c929d98bb67f90e2c4f92922ecc8ff1818ef",
+    "made_by": "The D-051 look with the triple acorn recoloured silver in code (trial/silver.py) and the wrist locator replaced (trial/v12.py, trial/wear2.py)",
+    "jobs": [
+      {
+        "job": "v12-wrist-2",
+        "prompt_id": "51bec74e-2f44-4aeb-915b-2dfb98610b4b",
+        "workflow_sha256": "b27a9f96e6170acf9ba92f4a49306b87781ce5000749231e5bfb7860f9d25c44",
+        "models": [
+          {
+            "name": "qwen3vl_8b_int8_convrot.safetensors",
+            "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_int8_convrot.safetensors",
+            "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_vae_bf16.safetensors",
+            "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+            "note": null
+          }
+        ]
+      }
+    ],
+    "replaces": {
+      "decision": "D-051",
+      "file": "references/debut/holly-debut-v3-uniform.png",
+      "sha256": "13785233aaa5fcda76d086241ab9942ae966949a29148ea840ecd4a0a0a8f984"
+    }
+  },
+  "approved_dragonfly": {
+    "decision": "D-054",
+    "file": "references/debut/holly-debut-v3-dragonfly.png",
+    "sha256": "49e6b179f698a61ccc69e13cacab280623bd683aa8cb40d4d3aa7fe6aac80cb4",
+    "made_by": "Design D1 (from a design sheet the owner supplied, style guide only); the outer wings come from a sharpened edit, the middle from a close-up edit that added the thin pull cord; LEPRECON in Gnommish painted on the tank and the strap edge tidied in code; then all four wings enlarged 18 percent outwards from their joints in code (trial/dapp.py), nothing else changed",
+    "jobs": [
+      {
+        "job": "v4-dfly-1",
+        "prompt_id": "267dcfb6-68fe-4a7b-b28b-eabab2152d66",
+        "workflow_sha256": "7779cbecd9ac8c1d7365e1de270da0cfb03d73a8e2fd30557015a0acd55737be",
+        "models": [
+          {
+            "name": "qwen3vl_8b_int8_convrot.safetensors",
+            "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_int8_convrot.safetensors",
+            "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_vae_bf16.safetensors",
+            "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+            "note": null
+          }
+        ]
+      },
+      {
+        "job": "v6-dfly-1-1",
+        "prompt_id": "ca79fcf3-fc9f-470b-8d40-eeae0a9b39de",
+        "workflow_sha256": "2a2e3cb6c5ba3e3b6df01a86e764a11a805f434dd1ac739109bc871c931a492f",
+        "models": [
+          {
+            "name": "qwen3vl_8b_int8_convrot.safetensors",
+            "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_int8_convrot.safetensors",
+            "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_vae_bf16.safetensors",
+            "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+            "note": null
+          }
+        ]
+      },
+      {
+        "job": "v7-dfly-sharp",
+        "prompt_id": "20e45e41-ef26-4c9d-aa67-d6ba14fe443c",
+        "workflow_sha256": "3b6629b1dcea2f45cdf5aa035b81198aafa69a39f296034cab813a3ff4762dac",
+        "models": [
+          {
+            "name": "ema_vae_fp16.safetensors",
+            "sha256": "20678548f420d98d26f11442d3528f8b8c94e57ee046ef93dbb7633da8612ca1",
+            "note": null
+          },
+          {
+            "name": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+            "sha256": "0d2c5b8be0fda94351149c5115da26aef4f4932a7a2a928c6f184dda9186e0be",
+            "note": null
+          }
+        ]
+      },
+      {
+        "job": "v8-cord-1-1",
+        "prompt_id": "7f4b305d-070d-482b-8c36-ffcec14ee0f4",
+        "workflow_sha256": "8c21ba31e48dff047ebc7ba7b9dfff397e80c54b2ed6285ab2b2b302bafdfff1",
+        "models": [
+          {
+            "name": "qwen3vl_8b_int8_convrot.safetensors",
+            "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_int8_convrot.safetensors",
+            "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_vae_bf16.safetensors",
+            "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+            "note": null
+          }
+        ]
+      }
+    ],
+    "replaces": {
+      "decision": "D-052",
+      "file": "references/debut/holly-debut-v2-dragonfly.png",
+      "sha256": "4cf280efe54b5543ea3c9c571fe4085736da68ada088521e0ef4061862a8a1a7"
+    }
+  },
+  "approved_hummingbird": {
+    "decision": "D-053",
+    "file": "references/debut/holly-debut-v2-hummingbird.png",
+    "sha256": "d66b8e98c99e368050bb523c4647521a68250ea776ec068e1ae463edcd325cb6",
+    "made_by": "Wings from design H1 joined to the pack from design H4 in code, one edit to build the hinges, sharpened, one close-up edit for the honeycomb solar cells, then the cells made bluer in code",
+    "jobs": [
+      {
+        "job": "v7-hbird-2",
+        "prompt_id": "59a9ad0e-c85a-4bd5-ab3f-dc0257e59f85",
+        "workflow_sha256": "8468308de01bdfa51e0a703f13b391a734f50719889db2feee3a4e6c3f699442",
+        "models": [
+          {
+            "name": "qwen3vl_8b_int8_convrot.safetensors",
+            "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_int8_convrot.safetensors",
+            "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_vae_bf16.safetensors",
+            "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+            "note": null
+          }
+        ]
+      },
+      {
+        "job": "v7-hbird-sharp",
+        "prompt_id": "ab152ddd-9bc5-4e12-8756-6a0b0e7bb4b8",
+        "workflow_sha256": "8f9c715d0c40c0e774b70f50d0e2b6e8d3846ae732566317c76b572fb1f3f045",
+        "models": [
+          {
+            "name": "ema_vae_fp16.safetensors",
+            "sha256": "20678548f420d98d26f11442d3528f8b8c94e57ee046ef93dbb7633da8612ca1",
+            "note": null
+          },
+          {
+            "name": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+            "sha256": "0d2c5b8be0fda94351149c5115da26aef4f4932a7a2a928c6f184dda9186e0be",
+            "note": null
+          }
+        ]
+      },
+      {
+        "job": "v8-solar-2-2",
+        "prompt_id": "cb359361-b3c2-4071-9dc7-72141b31d562",
+        "workflow_sha256": "afa1d0f788273149cb7cbe1713365c4c77ac51c6b251fb03156896713c2a9d7c",
+        "models": [
+          {
+            "name": "qwen3vl_8b_int8_convrot.safetensors",
+            "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_int8_convrot.safetensors",
+            "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_vae_bf16.safetensors",
+            "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+            "note": null
+          }
+        ]
+      }
+    ]
+  },
+  "approved_helmet": {
+    "decision": "D-055",
+    "file": "references/debut/holly-debut-v2-helmet.png",
+    "sha256": "16f94ddb2deba54856e46533134bb1b333c8ea9ecfdbc688a7474dd73f4e1406",
+    "made_by": "Text prompt from book 1 facts and the features of the labelled drawing in AF-S1, put into words; the drawing itself was not used as an image input; mask holes evened out in code (trial/gearclean.py)",
+    "jobs": [
+      {
+        "job": "v10-helmet-3-1",
+        "prompt_id": "beb695af-6f0c-47bf-982b-5cc7bd1001ae",
+        "workflow_sha256": "cf9bc0f519a01d06fb445014ab6c71c3fb0737ed16be1d97b96b9953470143db",
+        "models": [
+          {
+            "name": "qwen3vl_8b_int8_convrot.safetensors",
+            "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_int8_convrot.safetensors",
+            "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_vae_bf16.safetensors",
+            "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+            "note": null
+          }
+        ]
+      }
+    ]
+  },
+  "approved_locator": {
+    "decision": "D-055",
+    "file": "references/debut/holly-debut-v2-locator.png",
+    "sha256": "c150a7f183b42a34a1fd548d646bb8a4cd18d9563fdc891b8c9631c5556b1225",
+    "made_by": "Same method as the helmet; speaker holes and screen grid redrawn in code",
+    "jobs": [
+      {
+        "job": "v10-loc-1-1",
+        "prompt_id": "f483f457-b5d0-4929-a857-3246334e0026",
+        "workflow_sha256": "16372a983468df0a522fe29a61115d91ec2dba44721dea1b81d30eefb9fa7c39",
+        "models": [
+          {
+            "name": "qwen3vl_8b_int8_convrot.safetensors",
+            "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_int8_convrot.safetensors",
+            "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_vae_bf16.safetensors",
+            "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+            "note": null
+          }
+        ]
+      }
+    ]
+  },
+  "helmet_worn_clear": {
+    "decision": "D-055",
+    "file": "references/debut/holly-debut-v2-helmet-worn-clear.png",
+    "sha256": "208754768394ec327384b1efaf86bf57fbf26701a5498743dc8697852e2e2701",
+    "made_by": "Edit of the approved look with the helmet as guide; locked face put back behind the visor in code",
+    "jobs": [
+      {
+        "job": "v12-clear-1",
+        "prompt_id": "61f27533-6e60-44cd-bf80-5f0d4778b170",
+        "workflow_sha256": "4a66ed368ff108da3b2a63a36037675dc4654ca434f87f3bf041bb802f60f323",
+        "models": [
+          {
+            "name": "qwen3vl_8b_int8_convrot.safetensors",
+            "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_int8_convrot.safetensors",
+            "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_vae_bf16.safetensors",
+            "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+            "note": null
+          }
+        ]
+      }
+    ]
+  },
+  "helmet_worn_dark": {
+    "decision": "D-055",
+    "file": "references/debut/holly-debut-v2-helmet-worn-dark.png",
+    "sha256": "0a663931358f833bfd198858b1edaaa99cf1ab02543a1a8db04594ede2606bed",
+    "made_by": "Edit of the approved look with the helmet as guide",
+    "jobs": [
+      {
+        "job": "v12-dark-1",
+        "prompt_id": "e30afaf4-f974-4ed4-8f70-e2ffa092fda6",
+        "workflow_sha256": "ac646053b74b1a637d05ee2d285401310675db3bc4e991ebc0a8ea7a34a8f3a6",
+        "models": [
+          {
+            "name": "qwen3vl_8b_int8_convrot.safetensors",
+            "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_int8_convrot.safetensors",
+            "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+            "note": null
+          },
+          {
+            "name": "qwen_image_2.1_vae_bf16.safetensors",
+            "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+            "note": null
+          }
+        ]
+      }
+    ]
+  },
+  "earlier_face_sheet": {
+    "decision": "D-028",
+    "file": "references/debut/holly-debut-v1-face-sheet.png",
+    "sha256": "c0c9440f0a7c286c8aca4f4849996aa43260681ae064794623f63dc33469107b"
+  },
+  "former_locked_faces": [
+    {
+      "label": "F2",
+      "image_sha256": "be0bb45f9387dbd3701df4370b8047bc731dcf16a216ddf4d348c76b9607c312",
+      "file": "references/debut/holly-debut-v3-face.png",
+      "local_path": "local-assets/AF-002/debut/concepts-1/references/locked-face-v3-side.png",
+      "size": [
+        1024,
+        1312
+      ],
+      "front_view": {
+        "file": "references/debut/holly-debut-v3-face-front.png",
+        "sha256": "30bf938e8ee71c1a51e29b16a67efc3c5ccb691112b14979769f94fce366770c",
+        "made_by": "One image-model edit giving the front head the F2 face, then light freckles drawn in code"
+      },
+      "parent": {
+        "file": "references/debut/holly-debut-v2-face.png",
+        "sha256": "8e3161603eb1824d3e9d0dca96761040cd4630dc8646f59f670c53e25ba4e9e4",
+        "note": "with the eyes made slightly rounder and bigger in code (strength 0.8) before the edit"
+      },
+      "made_by": "One image-model edit of the parent face, half way towards the face on a design sheet the owner supplied (style guide, not canon)",
+      "jobs": [
+        {
+          "job": "v4-face-2-1",
+          "prompt_id": "14c08ac8-19ee-4107-9ac6-07ef89728cb2",
+          "workflow_sha256": "75e4d8e9848dcf34b6730bb22fd53f57a48972bb4d043f1b818a758c0ccb024d",
+          "models": [
+            {
+              "name": "qwen3vl_8b_int8_convrot.safetensors",
+              "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_int8_convrot.safetensors",
+              "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_vae_bf16.safetensors",
+              "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+              "note": null
+            }
+          ]
+        },
+        {
+          "job": "v5-head-3",
+          "prompt_id": "cf262144-b62d-40b5-b54a-a69236521eb2",
+          "workflow_sha256": "01acf66f4bfc85c72ded3abb13e67e5471aaee389c1c72f8deb21d2f9fb30bc8",
+          "models": [
+            {
+              "name": "qwen3vl_8b_int8_convrot.safetensors",
+              "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_int8_convrot.safetensors",
+              "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+              "note": null
+            },
+            {
+              "name": "qwen_image_2.1_vae_bf16.safetensors",
+              "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+              "note": null
+            }
+          ]
+        }
+      ],
+      "superseded_by": "D-074",
+      "decision": "D-051"
+    }
+  ]
+}

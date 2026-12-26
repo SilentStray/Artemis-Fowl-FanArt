@@ -1,0 +1,3 @@
+from common import multi
+D="Keep this small antique pocket pistol exactly as it is: the same two short barrels one above the other, the same worn steel and curved dark wooden grip, the same position and size. Remove the black elastic strap completely, and show clean plain steel and plain grey background where it was. It has a small curved hammer at the back above the grip, and one small bare steel trigger hanging just below the metal frame, in front of the grip. Make the picture sharp and detailed. No revolving cylinder. Nothing else changes."
+for t in(1,2,3): multi(f"g4-derringer-{t}",D,["trial/derringer-crop.png"],89950+t)

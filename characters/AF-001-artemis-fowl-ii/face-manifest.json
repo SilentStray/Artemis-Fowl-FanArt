@@ -1,0 +1,290 @@
+{
+  "character_id": "AF-001",
+  "variant": "debut",
+  "decision": "D-021",
+  "identity_locked": true,
+  "locked_face": {
+    "label": "cross X",
+    "image_sha256": "5e2130a51ad4429e7a2979539c949089a3452526893a48d47eb3717ebe15ef09",
+    "local_path": "local-assets/AF-001/debut/concepts-1/references/locked-face-v4-X-age12.png",
+    "made_by": "Direct blend, 65 percent version E and 35 percent version 3; neck and collar repaired by the image model"
+  },
+  "approved_set": {
+    "decision": "D-022",
+    "note": "PNG copies without embedded metadata; pixels identical to the originals. The jacket is made plain and the collar mark removed. Head and hair pixels are those the owner approved.",
+    "outfit_edit": {
+      "job_prefix": "p1-",
+      "seeds": "20262001-20262011",
+      "method": "Image model redrew the jacket; only the area below the collar was then copied onto the approved pictures"
+    },
+    "files": [
+      {
+        "view": "face",
+        "file": "references/age-12/artemis-age12-v2-face.png",
+        "sha256": "5f2c44b457d7d4131e7fcd427ad4ec5bc5c1c8b52b328cac99bf2e74e1e5c2b6",
+        "original_sha256": "b61800fd9724c5e11ddca0256a8a4150f6515fe7d2270ef765e072236c45491c",
+        "size": [
+          832,
+          1024
+        ]
+      },
+      {
+        "view": "face-sheet",
+        "file": "references/age-12/artemis-age12-v2-face-sheet.png",
+        "sha256": "dfe9005855121c797f7309de312aeff5a082217726ab9612c24f64cc24c3649c",
+        "original_sha256": "7847f8d22984e28eaceabe20816814b1220ae7a2a4208473f90b773293eb1637",
+        "size": [
+          3400,
+          1650
+        ]
+      },
+      {
+        "view": "body-sheet",
+        "file": "references/age-12/artemis-age12-v2-body-sheet.png",
+        "sha256": "85222881cfd5acfcdc277ea84e5c03d5ab55f4a9a86197ff287f7603588dee64",
+        "original_sha256": "e41eb69f8d02b7259d3fd3d17111f72bcd1d94a0782f727e56b8b3a26091d0e7",
+        "size": [
+          3400,
+          2000
+        ]
+      }
+    ],
+    "sheet_sources": {
+      "folder": "local-assets/AF-001/debut/concepts-1 (local only)",
+      "face_sheet": {
+        "front": {
+          "local_file": "references/off-front.png",
+          "sha256": "b61800fd9724c5e11ddca0256a8a4150f6515fe7d2270ef765e072236c45491c"
+        },
+        "three-quarter-left": {
+          "local_file": "references/off-tq-l.png",
+          "sha256": "844143d3d6b8d024dd8aea03cf2737bafbad54d3daf1c9ffaeaa261fcc866c44"
+        },
+        "three-quarter-right": {
+          "local_file": "references/off-tq-r.png",
+          "sha256": "eb3759df55c78c35c8e9a121e25379dc58dcb3bd28564cffeb1ec42b8213eedb"
+        },
+        "left": {
+          "local_file": "references/off-side-l-2.png",
+          "sha256": "fd8e6a2f649a3486486b952a60f7e3f8ea5bc359498b02b0173737d8d7df5e57"
+        },
+        "right": {
+          "local_file": "references/x-side-r.png",
+          "sha256": "163d1ad499e5a181ea10445cc22ffb1c4669dca4e08d1de45bcaf3e7a360fe8d"
+        },
+        "back": {
+          "local_file": "jobs/s2-back/01.png",
+          "sha256": "9fadbce36624e3bef326e231beb1e87c83d65b6bfca414107c032ac3d723ac73"
+        },
+        "expression-sly": {
+          "local_file": "references/off-sly.png",
+          "sha256": "d1a1c4d687e8fc2450748996fdcf279fa3d989d4b2e46bca1efa2ae6fa72fb7b"
+        },
+        "expression-brow": {
+          "local_file": "references/off-brow.png",
+          "sha256": "3de044a4ef3958795a0d46a7a24414c091c27603fcb7489bafe6358bf7ac09ad"
+        },
+        "expression-annoyed": {
+          "local_file": "references/off-annoyed.png",
+          "sha256": "5d70a1cf94e1b160eab34e73a1a506076051b8ed921aa3715a2b52b39a07c13e"
+        },
+        "expression-thinking": {
+          "local_file": "references/off-thinking.png",
+          "sha256": "15464e27efca36d5f60317466e94163ffea12cbfd782e0ee42901b6cbcb7d699"
+        },
+        "expression-surprised": {
+          "local_file": "references/off-surprised.png",
+          "sha256": "2678641047780affad580dfec7ff27a98372ec4b19a29ccbfb3b5d8ddc19a73a"
+        },
+        "expression-worried": {
+          "local_file": "references/off-worried.png",
+          "sha256": "9bfd9516bb32a97227d549b22ab3f26ac559a08d7489a807c6385acefec99766"
+        },
+        "expression-cold": {
+          "local_file": "references/off-cold.png",
+          "sha256": "e174941dc2c18bfc716307097bb9bd1b23896806e58ead6ee9dd084b34d80717"
+        }
+      },
+      "body_sheet": {
+        "front": {
+          "local_file": "jobs/v4-body-front/01.png",
+          "sha256": "bf02ba1a7d13c039ded2d18a82dd8ec1a8572508f78dccf0a9c12ac9a979f224"
+        },
+        "three-quarter": {
+          "local_file": "jobs/v5-body-three-quarter/01.png",
+          "sha256": "9abe0b4baca4ae74c7812cef1cc7f3ae2772e8cdaf8a5f48856c8e41c0e8ca92"
+        },
+        "left": {
+          "local_file": "references/x-body-left.png",
+          "sha256": "3facb40782b391fecc5769d1dc2a374f228592a17e1506cb73ddc2927d0580e1"
+        },
+        "right": {
+          "local_file": "references/x-body-right.png",
+          "sha256": "828baa3bac9ffd029fdac157fb1fcedc473879cbae18ba600e371579b318dd73"
+        },
+        "back": {
+          "local_file": "jobs/v4-body-back/01.png",
+          "sha256": "8678c2abe31e2811ba5bb996abd0cd98770f1434f961530db677f0ee332ba5fd"
+        }
+      }
+    }
+  },
+  "superseded": {
+    "note": "Earlier face and views (D-014 to D-016). Kept for the record; do not use for new work.",
+    "decision": "D-014",
+    "identity_locked": true,
+    "locked_face": {
+      "label": "C soft",
+      "image_sha256": "4392e20b1a836847b3fe4e15c147e8e964f60bea845e968d7d75e8bce808f34d",
+      "local_path": "local-assets/AF-001/debut/concepts-1/references/locked-face-soft.png",
+      "made_by": "Direct pixel edit of master face C, no model redraw: skin lightened and less saturated, cheek edges moved in by up to 7 px",
+      "edit_parameters": {
+        "cheek_px": 7,
+        "pale_strength": 0.8
+      }
+    },
+    "source_face": {
+      "character_id": "AF-001",
+      "variant": "debut",
+      "label": "master face C",
+      "status": "source_of_locked_face",
+      "identity_locked": false,
+      "owner_note": "Liked by the owner; wants him more gaunt.",
+      "image_sha256": "e2c25eaca8f3ec42b3a5cee2a76759432aac8889dbae865f203d4bb8adda28ec",
+      "job_id": "e0804be4-0e80-4a95-aed0-07c5f31b087a",
+      "seed": 74671,
+      "workflow_sha256": "318c80e040321d31421cc810dea6ae98238cb285c10250676c27a599dc75d40c",
+      "models": [
+        "ae.safetensors",
+        "clip_l.safetensors",
+        "flux1-dev-fp8.safetensors",
+        "t5xxl_fp8_e4m3fn.safetensors"
+      ],
+      "model_hashes": {
+        "ae.safetensors": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
+        "clip_l.safetensors": "660c6f5b1abae9dc498ac2d21e1347d2abdb0cf6c0c0c8576cd796491d9a6cdd",
+        "flux1-dev-fp8.safetensors": "1be961341be8f5307ef26c787199f80bf4e0de3c1c0b4617095aa6ee5550dfce",
+        "t5xxl_fp8_e4m3fn.safetensors": "7d330da4816157540d6bb7838bf63a0f02f573fc48ca4d8de34bb0cbfd514f09"
+      },
+      "size": [
+        832,
+        1024
+      ],
+      "local_path": "local-assets/AF-001/debut/concepts-1/references/master-face-C/01.png"
+    },
+    "open": [
+      "Eyes are grey-green here; the books say deep blue. Hair is very dark brown; the specification says black. The owner was asked and locked the picture unchanged."
+    ],
+    "front_body": {
+      "decision": "D-015",
+      "image_sha256": "1912152ff51a0f0e88f84cd0dc8400b3c71fcbbd548004ad36b815d9a8d6cdfe",
+      "local_path": "local-assets/AF-001/debut/concepts-1/references/front-body-waistcoat.png",
+      "made_from": [
+        "locked face",
+        "jobs/r9-body-2",
+        "jobs/r10-waistcoat"
+      ],
+      "approved_scope": "outfit and reference view"
+    },
+    "approved_views": {
+      "decision": "D-016",
+      "note": "PNG copies without embedded metadata; pixels identical to the originals. Heights differ by about 3% between views; normalise to 146 cm in 3D.",
+      "views": [
+        {
+          "view": "face",
+          "file": "references/age-12/artemis-age12-face.png",
+          "sha256": "c6994b0c5f592b815955e90c4053b653e3a3f33ae8c113ad57e2e8f14801d59a",
+          "original_sha256": "4392e20b1a836847b3fe4e15c147e8e964f60bea845e968d7d75e8bce808f34d",
+          "size": [
+            832,
+            1024
+          ],
+          "seed": null,
+          "job_id": null,
+          "models": []
+        },
+        {
+          "view": "front",
+          "file": "references/age-12/artemis-age12-front.png",
+          "sha256": "d886aace4a8765d901ca964676d701d74da150e7f8c4fef398d39014051dcba1",
+          "original_sha256": "1912152ff51a0f0e88f84cd0dc8400b3c71fcbbd548004ad36b815d9a8d6cdfe",
+          "size": [
+            1024,
+            1760
+          ],
+          "seed": null,
+          "job_id": null,
+          "models": []
+        },
+        {
+          "view": "three-quarter",
+          "file": "references/age-12/artemis-age12-three-quarter.png",
+          "sha256": "42a9ac2ee5d5f64a41802a2eebae110e57c2f87f395803951af4a97ae1af6c9e",
+          "original_sha256": "14902e52c8347fc6dfee59213d1ce6d4f061387305adb76ec1b74b6581e8b12f",
+          "size": [
+            1024,
+            1760
+          ],
+          "seed": 80004,
+          "job_id": "547e4c53-91d2-4d86-8160-9b5c63415203",
+          "models": [
+            "qwen3vl_8b_int8_convrot.safetensors",
+            "qwen_image_2.1_turbo_int8_convrot.safetensors",
+            "qwen_image_2.1_vae_bf16.safetensors"
+          ]
+        },
+        {
+          "view": "left",
+          "file": "references/age-12/artemis-age12-left.png",
+          "sha256": "a9a5ca5d4e81b0bc4634fcd64e1a73955e886d212fb2b0ec450c45a4bbb26001",
+          "original_sha256": "961ed7a80e19437a922adc92753fe8f7399aaea7b81a35d73173b5120c843854",
+          "size": [
+            1024,
+            1760
+          ],
+          "seed": 80101,
+          "job_id": "992b742b-51a3-4f6c-91eb-de4d794b1d21",
+          "models": [
+            "qwen3vl_8b_int8_convrot.safetensors",
+            "qwen_image_2.1_turbo_int8_convrot.safetensors",
+            "qwen_image_2.1_vae_bf16.safetensors"
+          ]
+        },
+        {
+          "view": "right",
+          "file": "references/age-12/artemis-age12-right.png",
+          "sha256": "feb13b58d472ef7666fac39de02747a7e6a77107d3c8edcb2b4295a9f3d00087",
+          "original_sha256": "a8eae4af985bb1a89d2965a1f64f84aa66d2819ee56a2ad3329fd26b134cde11",
+          "size": [
+            1024,
+            1760
+          ],
+          "seed": 80102,
+          "job_id": "56b68463-7bdd-44b5-8626-041869d9d84e",
+          "models": [
+            "qwen3vl_8b_int8_convrot.safetensors",
+            "qwen_image_2.1_turbo_int8_convrot.safetensors",
+            "qwen_image_2.1_vae_bf16.safetensors"
+          ]
+        },
+        {
+          "view": "back",
+          "file": "references/age-12/artemis-age12-back.png",
+          "sha256": "576c0da419b19282ed838bda8d5759dce7d9b7e9ffde15ceed44cb09a089d92d",
+          "original_sha256": "ecd20f4e7c1c3a2f732af382c9dd8e5b8c79a5416731dbf8ebbfec1f69c9602b",
+          "size": [
+            1024,
+            1760
+          ],
+          "seed": 80003,
+          "job_id": "11e7a90a-baca-4be8-b097-aa598c6e2fe0",
+          "models": [
+            "qwen3vl_8b_int8_convrot.safetensors",
+            "qwen_image_2.1_turbo_int8_convrot.safetensors",
+            "qwen_image_2.1_vae_bf16.safetensors"
+          ]
+        }
+      ]
+    }
+  }
+}

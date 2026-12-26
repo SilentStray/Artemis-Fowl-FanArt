@@ -1,0 +1,62 @@
+[
+ {
+  "file": "ema_vae_fp16.safetensors",
+  "sha256": "20678548f420d98d26f11442d3528f8b8c94e57ee046ef93dbb7633da8612ca1",
+  "source": "https://huggingface.co/numz/SeedVR2_comfyUI",
+  "licence": "Apache-2.0"
+ },
+ {
+  "file": "qwen3vl_8b_int8_convrot.safetensors",
+  "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+  "source": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
+  "licence": "packaged with Qwen-Image-2.1; upstream Qwen3-VL is Apache-2.0"
+ },
+ {
+  "file": "qwen_image_2.1_int8_convrot.safetensors",
+  "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+  "source": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
+  "licence": "Qwen Research License: research or evaluation only, not commercial"
+ },
+ {
+  "file": "qwen_image_2.1_vae_bf16.safetensors",
+  "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+  "source": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
+  "licence": "Qwen Research License: research or evaluation only, not commercial"
+ },
+ {
+  "file": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+  "sha256": "0d2c5b8be0fda94351149c5115da26aef4f4932a7a2a928c6f184dda9186e0be",
+  "source": "https://huggingface.co/numz/SeedVR2_comfyUI",
+  "licence": "Apache-2.0"
+ },
+ {
+  "file": "artemis_addons\\sd15\\tech_noir.safetensors",
+  "sha256": "49ffae8e703fc31d5ed2941d8d2b8dd222cea9d8f499c2ff7c0234a574734489",
+  "source": "https://civitai.com/models/351734",
+  "licence": "see the model's own page; used for design ideas only"
+ },
+ {
+  "file": "illustro_v3_sd15.safetensors",
+  "sha256": "c926abdd10564ea8ea1db5a7e08a8b67596bfdadd912ec4e8848b1593bb470a1",
+  "source": "https://civitai.com/models/96101",
+  "licence": "see the model's own page; used for design ideas only"
+ },
+ {
+  "file": "artemis_addons\\other\\techwear_illustrious.safetensors",
+  "sha256": "bd358f7e68d0deeb404378881eee6bc4c1ba9f8a16392fda475d2ed6348ddbb5",
+  "source": "https://civitai.com/models/1970388",
+  "licence": "see the model's own page; used for design ideas only"
+ },
+ {
+  "file": "civitai\\photoreal_pony_v2.safetensors",
+  "sha256": "c293ec6a53de727371bdc38e6020db5d12c136ccb519d81efd0c0e4250355222",
+  "source": "https://civitai.com/models/897413",
+  "licence": "see the model's own page; used for design ideas only"
+ },
+ {
+  "file": "artemis_addons\\sd15\\techneco.safetensors",
+  "sha256": "feaaca3bb15eaf99a8859d2e8232614afe3b59f2dbf4987cdff04f36ea49b4c5",
+  "source": "https://civitai.com/models/55150",
+  "licence": "see the model's own page; used for design ideas only"
+ }
+]

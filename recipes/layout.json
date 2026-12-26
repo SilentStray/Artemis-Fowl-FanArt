@@ -1,0 +1,67 @@
+{
+ "AF-002": {
+  "files": {},
+  "scripts": [
+   [
+    "shades.py",
+    "jobs/bl1-half-2/01.png"
+   ],
+   [
+    "freckles.py"
+   ]
+  ],
+  "approved": [
+   "characters/AF-002-holly-short/references/debut/holly-debut-v4-face-front.png"
+  ]
+ },
+ "AF-004": {
+  "files": {
+   "references/locked-face-v1-K2.png": "recipes/kit/70a610ddbeb6720b4ba3fb0f.png",
+   "references/locked-face-v3.png": "characters/AF-004-foaly/references/debut/foaly-debut-v3-face.png",
+   "trial/h3-join1.png": "recipes/kit/523652f3918210a64e1c147e.png",
+   "trial/hook-6.png": "recipes/kit/bb4268608183d333d5cd6c7a.png",
+   "trial/nose-t2.png": "recipes/kit/02a410f38dfa073229fc767f.png"
+  },
+  "scripts": [
+   [
+    "nose.py",
+    "612",
+    "618",
+    "128",
+    "96"
+   ],
+   [
+    "k2join.py",
+    "trial/k2-join1.png"
+   ],
+   [
+    "k2join.py",
+    "sheets/foaly-k2-final-v1.png"
+   ],
+   [
+    "h2join.py",
+    "trial/h2-join1.png"
+   ],
+   [
+    "h3join.py",
+    "trial/h3-join1.png"
+   ],
+   [
+    "hookjoin.py"
+   ],
+   [
+    "openjoin.py"
+   ],
+   [
+    "ffix.py"
+   ],
+   [
+    "fsheet_final.py"
+   ]
+  ],
+  "approved": [
+   "characters/AF-004-foaly/references/debut/foaly-debut-v3-face.png",
+   "characters/AF-004-foaly/references/debut/foaly-debut-v1-face-sheet.png"
+  ]
+ }
+}
