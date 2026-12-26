@@ -3,16 +3,17 @@ top=lambda f,k:(f,(61+550*k,231,530,652)); low=lambda f,k:(f,(61+471*k,993,451,5
 T=lambda l,t:(l,t[0],t[1])
 def H6(f,q=(0,2,3,4,5,1),n=("Front","3/4 right","Left","Right","Back","3/4 left")): return [T(l,top(f,k)) for l,k in zip(n,q)]
 DATA={}
-a=A+"face-sheet.png"; b=A+"body-sheet.png"
-DATA["artemis"]=dict(world="human",name="Artemis Fowl II",sub="book 1, age 12",height="146 cm / 57.5 inches at twelve (our estimate)",meta=[("Species","Human"),("Family","Fowl"),("Role","Criminal mastermind"),("Home","Fowl Manor, Ireland")],
- portrait=(A+"face.png",None),body=(b,(60,250,3300,1640)),ruler=(168,0,1590,10.36,146,20,190),labels=[("Front",16),("3/4 front",34.5),("Left",53.5),("Right",72.5),("Back",91)],heads=H6(a),
- expr=[T(l,low(a,k)) for k,l in enumerate(("Sly smirk","Raised brow","Annoyed","Thinking","Surprised","Worried","Cold stare"))],
- canon=[("Skin","white as a vampire","Book 1, chapter 1"),("Build","gaunt","Book 1, chapter 1"),("Eyes","deep blue eyes","Book 1, chapter 4"),("Hair","raven-haired","Book 2, chapter 11"),("Eyebrows","long thin eyebrow","Book 4, chapter 9"),("Hands","slim finger","Book 1, chapter 6"),("Clothes","designer jacket","Book 1, chapter 6")],
+ac="local-assets/AF-001/debut/concepts-1/"; af=ac+"trial/front-v5-black.png"; b="local-assets/reference-sheets/build/artemis-strip.png"; ah=lambda n:(ac+f"jobs/{n}/01.png",(86,0,660,812))
+DATA["artemis"]=dict(v="v2",world="human",name="Artemis Fowl II",sub="book 1, age 12",height="146 cm / 57.5 inches at twelve (our estimate)",meta=[("Species","Human"),("Family","Fowl"),("Role","Criminal mastermind"),("Home","Fowl Manor, Ireland")],
+ portrait=(af,None),body=(b,None),ruler=(0,0,2770,17.808,146,20,120),labels=[("Front",14.4),("3/4 front",34.9),("Left",53.4),("Right",69.9),("Back",88.6)],
+ heads=[("Front",af,(92,0,660,812)),T("3/4 left",ah("a5-tq-l-1")),("Left",ac+"jobs/a6-side-left-1/01.png",(130,55,510,628)),("Right",ac+"jobs/a6-side-right-1/01.png",(150,55,510,628)),T("Back",ah("a5-back-1")),T("3/4 right",ah("a5-tq-r-1"))],
+ expr=[(l,ac+f"jobs/a5-{k}/01.png",(x-310,0,620,1000)) for l,k,x in(("Sly smirk","sly",418),("Raised brow","brow",418),("Annoyed","annoyed",418),("Thinking","thinking",418),("Surprised","surprised",428),("Worried","worried",428),("Cold stare","cold",436))],
+ canon=[("Skin","white as a vampire","Book 1, chapter 1"),("Build","gaunt","Book 1, chapter 1"),("Eyes","deep blue eyes","Book 1, chapter 4"),("Hair","raven-haired","Book 2, chapter 11"),("Eyebrows","long thin eyebrow","Book 4, chapter 9"),("Hands","slim finger","Book 1, chapter 6"),("Clothes","dark two-piece suit","Book 4, chapter 2")],
  quotes=[("smoothing his dark hair back from a wide, pale brow","Book 2, chapter 1"),("customary sardonic grin","Book 1, chapter 6"),("sharp cheekbones and triangular length of his face","Book 7, chapter 1")],
- itemtitle="Close studies",items=[("Eyes",a,(219,385,210,190)),("Hair, front",a,(170,240,320,190)),("Hair, side",a,(1850,250,300,300)),("Hair, back",a,(2930,250,300,300))],
- details=[("Jacket and tie",b,(480,560,240,300)),("Hand, cuff",b,(1640,1010,200,250)),("Shoes",b,(1650,1470,300,400))],
- palette=[("Suit","charcoal",b,(450,800,60,100)),("Tie","dark navy",a,(315,790,18,60)),("Hair","black",a,(300,262,60,20)),("Skin","very pale",a,(300,440,50,20))],
- choices=["Height at twelve: the books only give it on his fifteenth birthday","Charcoal suit, waistcoat and navy tie: no colours in book 1","Nose, mouth and ears are not described","Face softened: he is still a child"])
+ itemtitle="Close studies",items=[("Eyes",af,(250,270,330,325)),("Hair, front",af,(190,20,460,270)),("Hair, side",ac+"jobs/a5-tq-l-1/01.png",(170,20,480,480)),("Hair, back",ac+"jobs/a5-back-1/01.png",(236,90,380,380))],
+ details=[("Jacket and tie",b,(560,560,520,690)),("Hand, cuff",b,(960,1380,240,330)),("Shoe",b,(838,2505,214,291))],
+ palette=[("Suit","black",b,(620,900,50,80)),("Tie","deep dark blue",af,(400,860,30,60)),("Hair","black",af,(330,130,60,30)),("Skin","very pale",af,(420,270,60,40))],
+ choices=["Height at twelve: the books only give it on his fifteenth birthday","Black suit, deep blue tie and loafers: no colours in book 1","Nose, mouth and ears are not described","Face softened: he is still a child"])
 a=U+"face-sheet.png"; b=U+"body-sheet.png"; w=U+"weapons.png"
 DATA["butler"]=dict(world="human",name="Domovoi Butler",sub="book 1, about forty",height="208 cm / 82 inches (our choice; books: almost seven feet)",meta=[("Species","Human"),("Family","Butler"),("Role","Bodyguard"),("Serves","Artemis Fowl II")],
  portrait=(U+"face.png",None),body=(b,(40,250,3830,1650)),ruler=(168,0,1600,7.4,208,20,230),labels=[("Front",14.5),("3/4 front",34),("Left",53.5),("Right",73),("Back",92)],heads=H6(a),
@@ -57,3 +58,14 @@ DATA["root"]=dict(world="fairy",ink="#f1ead8",name="Julius Root",sub="book 1",he
  details=[("Gold acorns",s+"front-4.png",(1300,1450,480,560)),("Moonometer",c,(980,1200,200,240)),("Arm badge",b,(4090,500,270,310))],
  palette=[("Uniform","dull green",s+"front-4.png",(1360,1950,60,80)),("Panels","black",c,(1220,640,40,40)),("Skin","ruddy tan",s+"front-4.png",(860,480,120,60)),("Badges","gold",s+"front-4.png",(1480,1630,30,20))],
  choices=["Exact height: the books say just over three feet","Cut of the coat, its trim and stripes","Face and skin tone, apart from the ruddiness","Gold triple acorn for commander","Design of moonometer and arm badge"])
+j="local-assets/AF-007/debut/concepts-1/jobs/"; J=lambda n:j+n+"/01.png"; b="local-assets/reference-sheets/build/juliet-strip.png"; fr=(120,20,820,875); ex=(130,20,760,935)
+DATA["juliet"]=dict(world="human",ink="#f1ead8",name="Juliet Butler",sub="book 1, teenager",height="168 cm / 66 inches (our choice)",meta=[("Species","Human"),("Family","Butler"),("Brother","Domovoi Butler"),("Home","Fowl Manor")],
+ portrait=(J("j3-1"),(60,0,964,1213)),pos="50% 20%",body=(b,None),ruler=(0,0,2770,15.476,168,20,240),labels=[("Front",13.2),("3/4 back",33.0),("Left",52.1),("Right",70.1),("Back",89.1)],
+ heads=[("Front",J("js-face-front-1"),fr),("3/4 right",J("js-face-right-1"),(150,20,820,875)),("Left",J("js-head-left-2"),(140,20,820,875)),("Right",J("js-body-right-1"),(300,20,330,352)),("Back",J("js-body-back-2"),(290,20,330,352)),("3/4 back",J("js-head-tqback-1"),(80,10,820,875))],
+ expr=[("Friendly",J("js-head-front-2"),ex)]+[(l,J("js-expr-"+k),ex) for l,k in(("Grin","grin"),("Laughing","laugh"),("Bored","bored"),("Determined","determined"),("Surprised","surprised"),("Worried","worried"))],
+ canon=[("Hair","blond tresses","Book 1, chapter 7"),("Eyes","enormous blue eyes","Book 1, chapter 6"),("Nose, mouth","narrow nose and full lips","Book 3, chapter 8"),("Ancestry","Asian and European gene mix","Book 3, chapter 4"),("Make-up","glitter mascara","Book 1, chapter 2"),("Nails","long and painted","Book 1, chapter 5"),("Build","gangly kid","Book 3, chapter 9")],
+ quotes=[("Lashes like clock springs","Her own words. Book 1, chapter 5"),("spangled nails","Book 1, chapter 6"),("An unusual obsession for a teenage girl","Wrestling. Book 1, chapter 2")],
+ itemtitle="Close studies",items=[("Glitter mascara",J("j3-1"),(290,300,340,300)),("Nose and mouth",J("j3-1"),(370,440,250,215)),("Spangled nails",J("j4-suit-2"),(375,705,150,128)),("Hair",J("j3-1"),(130,620,360,310))],
+ details=[("Collar and lapel",J("j3-1"),(400,680,480,620)),("Suit",J("js-body-front-2"),(240,330,420,543)),("Shoes",J("js-body-front-2"),(262,1345,165,180))],
+ palette=[("Suit","black",J("j3-1"),(800,1000,60,80)),("Shirt","white",J("j3-1"),(500,1080,60,60)),("Hair","dark blond",J("j3-1"),(270,700,80,80)),("Eyes","blue",J("j3-1"),(533,384,5,5))],
+ choices=["Exact height","Black suit and white shirt: book 1 does not describe her clothes","Straight hair and its length","Colours of the nails"])

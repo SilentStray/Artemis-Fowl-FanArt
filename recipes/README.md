@@ -1,13 +1,13 @@
 # How to remake our pictures
 
-The recipes behind the current approved Artemis, Holly, Butler and Foaly pictures: the exact prompt, seed, settings, models and starting pictures. Drafts, rejected options and replaced versions are not here (D-057).
+The recipes behind the current approved Artemis, Holly, Butler, Foaly and Juliet pictures: the exact prompt, seed, settings, models and starting pictures. Drafts, rejected options and replaced versions are not here (D-057).
 
 | File | What it is |
 |---|---|
-| `AF-001.json` to `AF-004.json` | Recipes for Artemis (38), Holly (89), Butler (27) and Foaly (34) |
+| `AF-001.json` to `AF-004.json`, `AF-007.json` | Recipes for Artemis (27), Holly (89), Butler (27), Foaly (34) and Juliet (19) |
 | `layout.json` | For Foaly: where each starting picture goes and which scripts to run, in order |
 | `models.json` | Each model file, its fingerprint (SHA-256), where to download it and its licence |
-| `kit/`, `kit.txt` | The 82 starting pictures and their fingerprints |
+| `kit/`, `kit.txt` | The 88 starting pictures and their fingerprints |
 | `recipe.py` | Lists, checks and remakes recipes |
 | `scripts/` | Our own cut, paste, tidy-up and sheet-layout scripts |
 
@@ -15,7 +15,7 @@ The recipes behind the current approved Artemis, Holly, Butler and Foaly picture
 - An NVIDIA card with 16 GB of memory (we used an RTX 4060 Ti) and Python 3.11 or newer.
 - ComfyUI 0.43.0. Our copy uses PyTorch 2.14.1+cu130 and starts with `--fast fp16_accumulation --use-sage-attention --reserve-vram 1`. One custom node is needed, for the sharpening steps only: [SeedVR2](https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler).
 - The model files in `models.json`, in ComfyUI's usual folders. All final pictures are made with the three Qwen-Image-2.1 files (about 17 GB): the diffusion model, the `qwen3vl_8b` text encoder and the VAE. The sharpening steps use the two SeedVR2 files. The other five, from Civitai, only gave design ideas for Holly's uniform, helmet and wings. Their pages have their own terms, and some of that site is for adults only.
-- The 82 starting pictures in `kit/`, which are included. They come from our own computer-made pictures and simple 3D guides, except for a few style guides for Holly's face, suit and wings: those are pictures, or crops from design sheets, the owner made with ChatGPT.
+- The 88 starting pictures in `kit/`, which are included. They come from our own computer-made pictures and simple 3D guides, except for a few style guides for Holly's face, suit and wings: those are pictures, or crops from design sheets, the owner made with ChatGPT.
 - For `assemble`: the Python packages `opencv-python`, `numpy`, `scipy` and `Pillow`, and Windows' Arial font.
 
 ## Steps
@@ -32,7 +32,7 @@ Results go in `local-assets/recipe-kit/remade/` and `work/`. Nothing approved is
 On 2026-12-25, on the original computer:
 - We remade seven of these recipes and all seven matched pixel for pixel: `AF-001/v4-body-front`, three recipes for Holly's earlier look that are no longer here, `AF-003/x1-alert`, `AF-004/f1-7` and `AF-004/x3-smug`. The other recipes have not been repeated.
 
-On 2026-12-26 we ran `assemble` for Holly and Foaly in a clean folder, starting from our original recipe results. Holly's locked face, Foaly's face and his face sheet came out pixel for pixel the same as the approved pictures. The recipes added that day (Holly's newest look and Foaly's body) have not been repeated. Holly's part of that test was for her earlier face, which is no longer here.
+On 2026-12-26 we ran `assemble` for Holly and Foaly in a clean folder, starting from our original recipe results. Holly's locked face, Foaly's face and his face sheet came out pixel for pixel the same as the approved pictures. The recipes added that day (Holly's newest look, Foaly's body, Artemis's new face and suit, and Juliet) have not been repeated. Holly's part of that test was for her earlier face, which is no longer here.
 
 Nobody has tried this on another computer yet.
 
@@ -41,11 +41,17 @@ A different graphics card, driver, PyTorch or start-up options can change small 
 ## Holly's face (D-127)
 Recipe `AF-002/hb-light-2` makes it in one step, from two starting pictures: her earlier face and a style picture the owner made with ChatGPT. The head views (`hv5-*`) and expressions (`hx5-*`) are then made from her face. The approved picture to compare with is `holly-debut-v5-face.png` in her folder.
 
+## Artemis's face and suit
+His face joins three pictures: the face of `AF-001/al-2-2`, the hair of `am-soft-wide-2` and the eye colour of `am-full-thin-1` (`scripts/AF-001/artmix.py`). His suit joins the suit of `as-3-1` with the shoes of `as-2-2` (`suithead.py`, then `suitshoes.py`). Both results are included as starting pictures, so the head views and expressions (`a5-*`, `a6-*`) and body views (`sv-*`, `sw-*`) can be made straight away. `artemishead.py` sets the new head on the body views.
+
+## Juliet
+Her recipes need no starting pictures: `AF-007/j2-4` is made from words alone, `j3-1` turns it into her approved face, and everything else follows from those.
+
 ## What is not one click
 - **Gnommish letters.** The badge, name tag and fuel tank use letter shapes from the alphabet printed in the books. We do not include that page. `scripts/AF-002/hgnom.py` shows which part of the page each letter comes from; you need a scan of your own copy at `%TEMP%/af/gnom/b1-0.jpg`. Without it, copy the finished lettering from the approved pictures.
 - **Holly's sheets, uniform, helmet, wings and gun** have their recipes here, but no `assemble` plan yet. The scripts in `scripts/AF-002/` show how the finished pictures were put together from them: `uniform_final.py`, `helmfinal.py`, `hollyheads.py` (sets her new head behind the approved collar) and the `*sheet.py` files. A few in-between pictures, such as the body views behind her reference sheet, were made with her earlier uniform and are not included.
 - **The reference sheets and height sheet** are laid out by `scripts/reference-sheets/`, from the approved pictures.
-- **Artemis and Butler** have no `assemble` plan. The scripts in `scripts/` and `scripts/AF-003/` show how their sheets were put together, with private folder names replaced by `REPO` and `COMFYUI`. They are a record, not a finished program.
+- **Artemis, Butler and Juliet** have no `assemble` plan. The scripts in `scripts/AF-001/`, `scripts/AF-003/` and `scripts/AF-007/` show how their pictures were put together, and those directly in `scripts/` are from Artemis's earlier face, with private folder names replaced by `REPO` and `COMFYUI`. They are a record, not a finished program.
 
 Final file fingerprints are in each character's `face-manifest.json`.
 
