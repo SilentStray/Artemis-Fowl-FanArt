@@ -64,5 +64,8 @@ Foaly's height is not final. Holly's height is from the books. Artemis's at twel
 ## Make them yourself
 [The recipe guide](recipes/README.md) has the prompts, seeds, settings and starting pictures, and a tool that checks your result against ours. It also says plainly which steps still need handwork.
 
+## Where the project stands
+[The handoff page](HANDOFF.md) says what is finished, what is still open, how the characters are made and what we learned.
+
 ## Reuse
 Our code, prompts and settings are under the [MIT License](LICENSE). The pictures, characters and book wording are **not** licensed for reuse. See [NOTICE.md](NOTICE.md).
