@@ -444,6 +444,3243 @@
    }
   }
  },
+ "j5-body-front-1": {
+  "seeds": [
+   102601
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "0a1542a1e470984d6059b53486b63c8fabc1689d692f8dad6ae6c632b599c2b0",
+   "d959afb8eea56a9464d852b82356a8e57f14f9bacc2de5a44c36e9f2d398c6cc"
+  ],
+  "outputs": [
+   {
+    "sha256": "63533953c4dd92b5b79f70cc2f5c3585b047654086895316c60e6cc4cd470c34",
+    "pixels": "d90b7ec7392204e9a1e4784b4616a67bff0c262d0425c2127d460ff2b57043e0"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/0a1542a1e470984d6059b534.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/d959afb8eea56a9464d852b8.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first picture, a photograph of a teenage girl, changing only her hairstyle and her neckwear, so that they match the second picture. All her hair is combed smoothly back from the forehead and temples, both ears uncovered, and woven from the nape of the neck into one long, tight, neat three-strand braid. The braid comes forward over her right shoulder and lies down the front of the jacket to the chest. Its end is wrapped neatly with a band of her own hair and loops through a solid ring of polished deep green jade, about five centimetres wide, which hangs from this loop. Around the closed collar of the white shirt she wears a pale pink silk cravat, tied in one neat knot with two broad pointed ends hanging down over the shirt. Her face, expression, pose, black suit, white shirt, shoes, size in the picture, camera angle, the light and the background stay exactly the same. The hair keeps its blond colour. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1536,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102601,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/j5-body-front-1"
+    }
+   }
+  }
+ },
+ "j5-body-left-1": {
+  "seeds": [
+   102621
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "a1615e7a617e376a1b3fae1a99a4d670f4b0e6b09f676481d7dcd81b2b828e20"
+  ],
+  "outputs": [
+   {
+    "sha256": "8215f9d387003ca2d53e5b88a5070d59ccd3a29bbf584b127e745903e25ac578",
+    "pixels": "fde439e32aeb4ee174462732967cf7a2109b088c6387fe321b212e67372c6fbf"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/a1615e7a617e376a1b3fae1a.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph of a teenage girl, changing only her hairstyle and her neckwear. All her hair is combed smoothly back from the forehead and temples, both ears uncovered, and woven from the nape of the neck into one long, tight, neat three-strand braid. On this side only the start of the braid at the nape of the neck can be seen, because it runs forward over her other shoulder. Around the closed collar of the white shirt she wears a pale pink silk cravat, tied in one neat knot with two broad pointed ends hanging down over the shirt. Her face, expression, pose, black suit, white shirt, shoes, size in the picture, camera angle, the light and the background stay exactly the same. The hair keeps its blond colour. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1536,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102621,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/j5-body-left-1"
+    }
+   }
+  }
+ },
+ "j5-body-right-1": {
+  "seeds": [
+   102631
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "8b424901483f5d0aa70960a753c6f6781c6f24bef38aa99540042d1ccd2f3bb1"
+  ],
+  "outputs": [
+   {
+    "sha256": "78171bbf2a0c3482f3f40397bf6ec1baff1d754edb6bc6bb370d67b75efab637",
+    "pixels": "6222c0ac35f010e6deb03d6b6b3c81ed303925bd94359343f7e40c429533a457"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/8b424901483f5d0aa70960a7.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph of a teenage girl, changing only her hairstyle and her neckwear. All her hair is combed smoothly back from the forehead and temples, both ears uncovered, and woven from the nape of the neck into one long, tight, neat three-strand braid. The braid comes forward over her right shoulder and lies down the front of the jacket to the chest. Its end is wrapped neatly with a band of her own hair and loops through a solid ring of polished deep green jade, about five centimetres wide, which hangs from this loop. Around the closed collar of the white shirt she wears a pale pink silk cravat, tied in one neat knot with two broad pointed ends hanging down over the shirt. Her face, expression, pose, black suit, white shirt, shoes, size in the picture, camera angle, the light and the background stay exactly the same. The hair keeps its blond colour. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1536,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102631,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/j5-body-right-1"
+    }
+   }
+  }
+ },
+ "j5-expr-bored": {
+  "seeds": [
+   102722
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "d959afb8eea56a9464d852b82356a8e57f14f9bacc2de5a44c36e9f2d398c6cc"
+  ],
+  "outputs": [
+   {
+    "sha256": "b1723d49d006b2b4a36db7599643f30a06e374a7d4797103c94108c7e024ecbe",
+    "pixels": "2b749e54cf39a44902ada0b2b051d968eae0499c5cd31b98bf20d646893c361b"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/d959afb8eea56a9464d852b8.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph: the same teenage girl looking bored, eyes rolled up to the ceiling, mouth pulled to one side. The camera angle, pose, face shape, large blue eyes with silver glitter on the lashes, braid, green jade ring, pink silk cravat, black jacket, white shirt, light and background stay exactly the same. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102722,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/j5-expr-bored"
+    }
+   }
+  }
+ },
+ "j5-expr-determined": {
+  "seeds": [
+   102723
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "d959afb8eea56a9464d852b82356a8e57f14f9bacc2de5a44c36e9f2d398c6cc"
+  ],
+  "outputs": [
+   {
+    "sha256": "721a0da7cdb7ae73134111cf896266e343b6f40284562f252be3df06ebf1930e",
+    "pixels": "8ac0ef4b9fe22e25b27e5a09cc0020bfb8e8b7cffdbbafdc8318b23060e17549"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/d959afb8eea56a9464d852b8.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph: the same teenage girl with a firm, determined look, eyebrows lowered, jaw set. The camera angle, pose, face shape, large blue eyes with silver glitter on the lashes, braid, green jade ring, pink silk cravat, black jacket, white shirt, light and background stay exactly the same. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102723,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/j5-expr-determined"
+    }
+   }
+  }
+ },
+ "j5-expr-grin": {
+  "seeds": [
+   102720
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "d959afb8eea56a9464d852b82356a8e57f14f9bacc2de5a44c36e9f2d398c6cc"
+  ],
+  "outputs": [
+   {
+    "sha256": "88fc07d233a6a96c982854cbb8feebc45e41a14deab13928d659993389b66943",
+    "pixels": "e7d27e9cfa05123d5a62206568c86fe1c4462413c1abdf751d3e27d18a788f54"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/d959afb8eea56a9464d852b8.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph: the same teenage girl with a wide, cheerful, friendly grin. The camera angle, pose, face shape, large blue eyes with silver glitter on the lashes, braid, green jade ring, pink silk cravat, black jacket, white shirt, light and background stay exactly the same. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102720,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/j5-expr-grin"
+    }
+   }
+  }
+ },
+ "j5-expr-laugh": {
+  "seeds": [
+   102721
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "d959afb8eea56a9464d852b82356a8e57f14f9bacc2de5a44c36e9f2d398c6cc"
+  ],
+  "outputs": [
+   {
+    "sha256": "d848d35df8d8186627227701728fcf6cbf91a9623c30ef9ff3fc74b4594ecf63",
+    "pixels": "9d1967351d499df74eb6d1823ac9d9b06bf1cafe2181a22e121bb150ccf4dcf7"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/d959afb8eea56a9464d852b8.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph: the same teenage girl laughing out loud, eyes creased with fun. The camera angle, pose, face shape, large blue eyes with silver glitter on the lashes, braid, green jade ring, pink silk cravat, black jacket, white shirt, light and background stay exactly the same. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102721,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/j5-expr-laugh"
+    }
+   }
+  }
+ },
+ "j5-expr-surprised": {
+  "seeds": [
+   102724
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "d959afb8eea56a9464d852b82356a8e57f14f9bacc2de5a44c36e9f2d398c6cc"
+  ],
+  "outputs": [
+   {
+    "sha256": "ec462c54c8e21cddbb20de480527cac2b7b4284a33885e82d0f6e1ec0e853299",
+    "pixels": "4f6502f63ca4d953879accdc79c67c1216c790f53095b2a905f3a7b8265e4cb0"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/d959afb8eea56a9464d852b8.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph: the same teenage girl surprised, eyebrows high, eyes wide, mouth a little open. The camera angle, pose, face shape, large blue eyes with silver glitter on the lashes, braid, green jade ring, pink silk cravat, black jacket, white shirt, light and background stay exactly the same. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102724,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/j5-expr-surprised"
+    }
+   }
+  }
+ },
+ "j5-expr-worried": {
+  "seeds": [
+   102725
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "d959afb8eea56a9464d852b82356a8e57f14f9bacc2de5a44c36e9f2d398c6cc"
+  ],
+  "outputs": [
+   {
+    "sha256": "bcfabc82eddb35d8e47e0f73789f8f1fa0ff5e0bd0e2d9f509a70e792b2fb29d",
+    "pixels": "ae166f6ded1952cca77f1e35c95b4ce979207a98f081e1efc883d5bc9a783630"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/d959afb8eea56a9464d852b8.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph: the same teenage girl worried, eyebrows drawn together and up, lips pressed. The camera angle, pose, face shape, large blue eyes with silver glitter on the lashes, braid, green jade ring, pink silk cravat, black jacket, white shirt, light and background stay exactly the same. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102725,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/j5-expr-worried"
+    }
+   }
+  }
+ },
+ "j5-head-back-1": {
+  "seeds": [
+   102681
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "26337f16a75165aff0e6e922f2e082cb5177e39f5ca3e37c6ad9d2ee9eaf9322"
+  ],
+  "outputs": [
+   {
+    "sha256": "c4788369e56dbfacf023d921a913730fecc902637e7860d4674184b37c0c2306",
+    "pixels": "acdb22def2a885aaa5cb6ce3e9d712a36967df36450c00158f44cd0b8ad90659"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/26337f16a75165aff0e6e922.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph of a teenage girl, changing only her hairstyle and her neckwear. All her hair is combed smoothly back from the forehead and temples, both ears uncovered, and woven from the nape of the neck into one long, tight, neat three-strand braid. Seen from behind, the braid starts at the nape of the neck and runs forward over her right shoulder, out of sight; the back of the jacket is free. Her face, expression, pose, black suit, white shirt, shoes, size in the picture, camera angle, the light and the background stay exactly the same. The hair keeps its blond colour. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102681,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/j5-head-back-1"
+    }
+   }
+  }
+ },
+ "j5-head-front-2": {
+  "seeds": [
+   102652
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "36869129f6755200571e355502e328dd9b027d28021ec1c2f04aa0ddb17d3e34",
+   "d959afb8eea56a9464d852b82356a8e57f14f9bacc2de5a44c36e9f2d398c6cc"
+  ],
+  "outputs": [
+   {
+    "sha256": "ed2f8be12846ceb7b4a8bd96dc05324be204acb98af84f48161c324f26d4c576",
+    "pixels": "60223d3fd1c7f7956d23b776fe26e3c34042b19b57ad2bfcd4844cec0621d91c"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/36869129f6755200571e3555.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/d959afb8eea56a9464d852b8.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first picture, a photograph of a teenage girl, changing only her hairstyle and her neckwear, so that they match the second picture. All her hair is combed smoothly back from the forehead and temples, both ears uncovered, and woven from the nape of the neck into one long, tight, neat three-strand braid. The braid comes forward over her right shoulder and lies down the front of the jacket to the chest. Its end is wrapped neatly with a band of her own hair and loops through a solid ring of polished deep green jade, about five centimetres wide, which hangs from this loop. Around the closed collar of the white shirt she wears a pale pink silk cravat, tied in one neat knot with two broad pointed ends hanging down over the shirt. Her face, expression, pose, black suit, white shirt, shoes, size in the picture, camera angle, the light and the background stay exactly the same. The hair keeps its blond colour. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102652,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/j5-head-front-2"
+    }
+   }
+  }
+ },
+ "j5-head-left-1": {
+  "seeds": [
+   102671
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "a93c1f9c07a0fd8425fa0576f6cc5653e3c02e933c281d8803eec69615a1d6ef"
+  ],
+  "outputs": [
+   {
+    "sha256": "40b52c4f10e754fa5eea5f9e60b37c595797a90009b2d1a52c19abaa04ba0ac0",
+    "pixels": "dc56510d515ac49600d01c1d9a30d88356f8aeb56363e29f3f5008498feb4912"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/a93c1f9c07a0fd8425fa0576.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph of a teenage girl, changing only her hairstyle and her neckwear. All her hair is combed smoothly back from the forehead and temples, both ears uncovered, and woven from the nape of the neck into one long, tight, neat three-strand braid. On this side only the start of the braid at the nape of the neck can be seen, because it runs forward over her other shoulder. Around the closed collar of the white shirt she wears a pale pink silk cravat, tied in one neat knot with two broad pointed ends hanging down over the shirt. Her face, expression, pose, black suit, white shirt, shoes, size in the picture, camera angle, the light and the background stay exactly the same. The hair keeps its blond colour. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102671,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/j5-head-left-1"
+    }
+   }
+  }
+ },
+ "j5-head-right-1": {
+  "seeds": [
+   102661
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "7b9ebbc4f537a12affa35d83f08747276db906d20e5d40b2857a1c3c5b0e9bdf"
+  ],
+  "outputs": [
+   {
+    "sha256": "936b7b81d0ff69e8f09c8e52208885cd76045b56e9816fbb5dd04220d0c75d83",
+    "pixels": "13d7920360fa5c911233f21c56ea35b6ba44351e52876ef549fa26bae285c139"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/7b9ebbc4f537a12affa35d83.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph of a teenage girl, changing only her hairstyle and her neckwear. All her hair is combed smoothly back from the forehead and temples, both ears uncovered, and woven from the nape of the neck into one long, tight, neat three-strand braid. The braid comes forward over her right shoulder and lies down the front of the jacket to the chest. Its end is wrapped neatly with a band of her own hair and loops through a solid ring of polished deep green jade, about five centimetres wide, which hangs from this loop. Around the closed collar of the white shirt she wears a pale pink silk cravat, tied in one neat knot with two broad pointed ends hanging down over the shirt. Her face, expression, pose, black suit, white shirt, shoes, size in the picture, camera angle, the light and the background stay exactly the same. The hair keeps its blond colour. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102661,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/j5-head-right-1"
+    }
+   }
+  }
+ },
+ "j6-body-back-2": {
+  "seeds": [
+   102902
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "bd2d68c8ed5bacf437b6361d9596a68f17405c9ef592c6dd74f4d843cde6b39b",
+   "c4788369e56dbfacf023d921a913730fecc902637e7860d4674184b37c0c2306"
+  ],
+  "outputs": [
+   {
+    "sha256": "a1d6811fe084a1eb73aa9f9dcbd2ab53315ffd470a2a73feb125e4f96d322566",
+    "pixels": "59d90d1e1f99bbc3a32b55578f0a25af3da425bbdbac7c1605180c3586f3c36f"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/bd2d68c8ed5bacf437b6361d.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/c4788369e56dbfacf023d921.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first picture, a photograph of a teenage girl seen from behind. All her hair is combed smoothly back, both ears uncovered, and gathered at the nape of the neck into one tight three-strand braid, as in the second picture. The braid starts at the nape and goes straight sideways to the right side of the picture, over the top of her right shoulder, and disappears over the shoulder to the front of her body. The whole back of the black jacket, from the collar down to the hem, is plain empty cloth. Everything else in the first picture stays exactly the same: the face, pose, black suit, white shirt, shoes, hair colour, size in the picture, camera angle, light and background. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1536,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102902,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/j6-body-back-2"
+    }
+   }
+  }
+ },
+ "j6-body-right-2": {
+  "seeds": [
+   102932
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "78171bbf2a0c3482f3f40397bf6ec1baff1d754edb6bc6bb370d67b75efab637",
+   "87742dcd65e5764e58ea58e78b3490e33f5f831706c4423a5bd8fa41fde01dfc"
+  ],
+  "outputs": [
+   {
+    "sha256": "f0a2e0f53326000ffdc2b2c268eb001b647e4f633be99b31124a00b5ac296378",
+    "pixels": "5284be00821c24766abff2bee4c7ceac2d9370e611123cac171257ba5ce35cd1"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/78171bbf2a0c3482f3f40397.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/87742dcd65e5764e58ea58e7.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first picture, a photograph of a teenage girl, changing only the lowest end of her braid so that it matches the second picture, a close-up. The end of the braid is wrapped with a neat band of her own hair and folds into a small tight loop around the top edge of the polished deep green jade ring. The ring hangs from this loop as the very last thing at the bottom; under it there is only the plain black cloth of the jacket, and the middle of the ring is open. Everything else in the first picture stays exactly the same: the face, pose, black suit, white shirt, shoes, hair colour, size in the picture, camera angle, light and background. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1536,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102932,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/j6-body-right-2"
+    }
+   }
+  }
+ },
+ "j6-body-tqback-1": {
+  "seeds": [
+   102911
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "6a57d39d617178d235de8e7cf8d99f3e2163edd96ac3512b5c89b8c590e176ec"
+  ],
+  "outputs": [
+   {
+    "sha256": "ec9934622351be39287d8294730ec776ab26ec9a4f435ab512adb1090aa05a2d",
+    "pixels": "1e3ab68086412b1f3494803c309ebfb11fde03a486d6db69e0fdaea32219338f"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/6a57d39d617178d235de8e7c.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first picture, a photograph of a teenage girl. All her hair is combed smoothly back, the ear uncovered, and gathered at the nape of the neck into one tight three-strand braid. Only the first few centimetres of the braid can be seen at the nape, because it runs forward over her far shoulder, on the other side of her body. The back of the black jacket is plain empty cloth from the collar to the hem. Everything else in the first picture stays exactly the same: the face, pose, black suit, white shirt, shoes, hair colour, size in the picture, camera angle, light and background. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1536,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102911,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/j6-body-tqback-1"
+    }
+   }
+  }
+ },
+ "j6-head-right-2": {
+  "seeds": [
+   102942
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "87742dcd65e5764e58ea58e78b3490e33f5f831706c4423a5bd8fa41fde01dfc",
+   "936b7b81d0ff69e8f09c8e52208885cd76045b56e9816fbb5dd04220d0c75d83"
+  ],
+  "outputs": [
+   {
+    "sha256": "8217696b8d3cf2e3fadb4cddfec1419e86dd88f67d2a08201a54eddc489c587b",
+    "pixels": "5169458e8a2857b26d1e8cd8506ce3f629949d3c1227352fd17674c0e0590be4"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/936b7b81d0ff69e8f09c8e52.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/87742dcd65e5764e58ea58e7.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first picture, a photograph of a teenage girl, changing only the lowest end of her braid so that it matches the second picture, a close-up. The end of the braid is wrapped with a neat band of her own hair and folds into a small tight loop around the top edge of the polished deep green jade ring. The ring hangs from this loop as the very last thing at the bottom; under it there is only the plain black cloth of the jacket, and the middle of the ring is open. Everything else in the first picture stays exactly the same: the face, pose, black suit, white shirt, shoes, hair colour, size in the picture, camera angle, light and background. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102942,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/j6-head-right-2"
+    }
+   }
+  }
+ },
+ "j6-head-tqback-3": {
+  "seeds": [
+   102923
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "c50834746eceed96d15e4369e0d111fae2ce754cc998cf005ad9502437a5d60f"
+  ],
+  "outputs": [
+   {
+    "sha256": "48aec66874efd9e85151f2c42e72eec8ea8007a0bf9259d27b4a4063b06fe400",
+    "pixels": "6c1fd0e098b7bf841fdbb2ed4460d6c7d6c1eacb869398949cacf4dc41e2c285"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/c50834746eceed96d15e4369.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first picture, a photograph of a teenage girl. All her hair is combed smoothly back, the ear uncovered, and gathered at the nape of the neck into one tight three-strand braid. The braid starts at the nape, bends forward over the top of the shoulder that is nearest to the camera, and disappears over it to the front of her body. The back of the black jacket is plain empty cloth from the collar to the hem. Everything else in the first picture stays exactly the same: the face, pose, black suit, white shirt, shoes, hair colour, size in the picture, camera angle, light and background. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102923,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/j6-head-tqback-3"
+    }
+   }
+  }
+ },
+ "jb-back-low": {
+  "seeds": [
+   102241
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "bd2d68c8ed5bacf437b6361d9596a68f17405c9ef592c6dd74f4d843cde6b39b"
+  ],
+  "outputs": [
+   {
+    "sha256": "d00c521c5d1de7e0e33e33ea926fcf2b9572ca9b1b8cccf3e42ef8bded88ea9f",
+    "pixels": "f0c85ec43bcbcca70833ad8b7c74eb5ffcf95eac5d21cde842154b203427bd5e"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/bd2d68c8ed5bacf437b6361d.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this full-body photograph of a teenage girl seen from behind, changing only her hairstyle. All her hair is drawn smoothly back from the face and woven from the nape of the neck into one long, tight, neat three-strand braid. It hangs straight down the middle of her back to the waist. The very end of it is tied through a solid ornamental ring of polished deep green jade, round like a small bangle about five centimetres wide, finely carved, heavy and smooth; the jade ring hangs at the bottom of the braid, completely visible. Her ears and the white shirt collar can be seen. Her pose, black suit, shoes, size in the picture, the light and the background stay exactly the same. The hair keeps its blond colour. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1536,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102241,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/jb-back-low"
+    }
+   }
+  }
+ },
+ "jc-face-tie-1": {
+  "seeds": [
+   102311
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "8081c125c1794f9e40a5d4288dcc35ea0459558265adf0b54348564a88dfc4b4",
+   "d00c521c5d1de7e0e33e33ea926fcf2b9572ca9b1b8cccf3e42ef8bded88ea9f"
+  ],
+  "outputs": [
+   {
+    "sha256": "09f541db68ba7ab6a57d7a39120459014ebd7728e628929935a885887051adc2",
+    "pixels": "bf2dce8f8b271ac4bb10c2b5f12330ffc8e5b9487a63c96693d9ab95c236e881"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/8081c125c1794f9e40a5d428.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/d00c521c5d1de7e0e33e33ea.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first picture, a photograph of a teenage girl, changing only her hairstyle and her neckwear. All her hair is combed smoothly back from the forehead and temples, both ears uncovered, and woven from the nape of the neck into one long, tight, neat three-strand braid, the same braid as in the second picture. The braid lies forward over her shoulder and down the front of the jacket; near its end is a narrow band of polished deep green jade, and below it a larger solid ring of the same jade, completely visible. She wears a pink silk cravat tied around the closed collar of the white shirt in a neat wide knot, its two broad ends lying flat and tucked into the jacket. Her face, eyes, glitter mascara, skin, expression, head position, black suit jacket, the light and the dark grey background stay exactly the same as in the first picture. The hair keeps the blond colour of the first picture. Realistic photograph, sharp fine detail, single strands of hair visible, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102311,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/jc-face-tie-1"
+    }
+   }
+  }
+ },
+ "jr-thread-2": {
+  "seeds": [
+   102502
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "09f541db68ba7ab6a57d7a39120459014ebd7728e628929935a885887051adc2"
+  ],
+  "outputs": [
+   {
+    "sha256": "d959afb8eea56a9464d852b82356a8e57f14f9bacc2de5a44c36e9f2d398c6cc",
+    "pixels": "35d7bef370672f67faa072e49d99f243d51eb5f8828c8563a5e91db53a4ee423"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/09f541db68ba7ab6a57d7a39.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph, changing only the lowest end of the girl's braid. There is one single ring: a solid ornamental ring of polished deep green jade, about five centimetres wide. The end of the braid goes through the hole of the ring from the front, wraps around the ring's upper rim and is folded back up against the braid, where a tight wrapping of her own blond hair holds it. The ring hangs from this loop of hair, its upper rim completely wrapped and covered by the hair, the lower part of the ring free and empty. The hair visibly passes through the ring and carries its weight. The ring lies on the front of the black jacket, completely visible, large and sharp. The rest of the braid, her face, hair, pink silk cravat, white shirt, black jacket, the light and the dark grey background stay exactly the same. Realistic photograph, sharp fine detail, single strands of hair visible, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102502,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/jr-thread-2"
+    }
+   }
+  }
+ },
  "js-body-back-2": {
   "seeds": [
    99142
@@ -2458,6 +5695,157 @@
       0
      ],
      "filename_prefix": "artemis_studio/af007/js-face-right-1"
+    }
+   }
+  }
+ },
+ "js-head-back-1": {
+  "seeds": [
+   99132
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "8081c125c1794f9e40a5d4288dcc35ea0459558265adf0b54348564a88dfc4b4"
+  ],
+  "outputs": [
+   {
+    "sha256": "26337f16a75165aff0e6e922f2e082cb5177e39f5ca3e37c6ad9d2ee9eaf9322",
+    "pixels": "2c12116ad6530a9a3dbb60a1f181d3c415e542ae8f6fbf1bb152213708e58bd5"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/8081c125c1794f9e40a5d428.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around this teenage girl: head and shoulders of the same girl, seen exactly from behind, only the back of the head, both ears and the shoulders visible. Exactly the same face, large blue eyes, narrow nose, skin and long straight blonde hair, black suit jacket and white shirt, calm natural expression. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99132,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af007/js-head-back-1"
     }
    }
   }

@@ -44,7 +44,13 @@ His [newest face](characters/AF-004-foaly/references/debut/foaly-debut-v4-face.p
 [From the book to the picture](characters/AF-005-mulch-diggums/README.md): the descriptions that went into making him, with short quotes and what we chose ourselves · [Everything the books say about Mulch](characters/AF-005-mulch-diggums/description.md)
 
 ## Juliet Butler
-[![Juliet reference sheet](characters/AF-007-juliet-butler/references/debut/juliet-debut-reference-sheet-v1-preview.jpg)](characters/AF-007-juliet-butler/references/debut/juliet-debut-reference-sheet-v1.png)
+**Book 1, a teenager**
+
+[![Juliet book 1 reference sheet](characters/AF-007-juliet-butler/references/debut/juliet-debut-reference-sheet-v1-preview.jpg)](characters/AF-007-juliet-butler/references/debut/juliet-debut-reference-sheet-v1.png)
+
+**Book 3, eighteen, with her braid and jade ring**
+
+[![Juliet book 3 reference sheet](characters/AF-007-juliet-butler/references/debut/juliet-debut-book3-reference-sheet-v1-preview.jpg)](characters/AF-007-juliet-butler/references/debut/juliet-debut-book3-reference-sheet-v1.png)
 
 [From the book to the picture](characters/AF-007-juliet-butler/README.md): the descriptions that went into making her, with short quotes and what we chose ourselves · [Everything the books say about Juliet](characters/AF-007-juliet-butler/description.md)
 

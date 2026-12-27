@@ -4,10 +4,10 @@ The recipes behind the current approved Artemis, Holly, Butler, Foaly, Mulch, Ro
 
 | File | What it is |
 |---|---|
-| `AF-001.json` to `AF-007.json` | Recipes for Artemis (27), Holly (89), Butler (27), Foaly (38), Mulch (33), Root (22) and Juliet (19) |
+| `AF-001.json` to `AF-007.json` | Recipes for Artemis (27), Holly (89), Butler (27), Foaly (38), Mulch (33), Root (22) and Juliet (41) |
 | `layout.json` | For Foaly: where each starting picture goes and which scripts to run, in order |
 | `models.json` | Each model file, its fingerprint (SHA-256), where to download it and its licence |
-| `kit/`, `kit.txt` | The 98 starting pictures and their fingerprints |
+| `kit/`, `kit.txt` | The 99 starting pictures and their fingerprints |
 | `recipe.py` | Lists, checks and remakes recipes |
 | `scripts/` | Our own cut, paste, tidy-up and sheet-layout scripts |
 
@@ -15,7 +15,7 @@ The recipes behind the current approved Artemis, Holly, Butler, Foaly, Mulch, Ro
 - An NVIDIA card with 16 GB of memory (we used an RTX 4060 Ti) and Python 3.11 or newer.
 - ComfyUI 0.43.0. Our copy uses PyTorch 2.14.1+cu130 and starts with `--fast fp16_accumulation --use-sage-attention --reserve-vram 1`. One custom node is needed, for the sharpening steps only: [SeedVR2](https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler).
 - The model files in `models.json`, in ComfyUI's usual folders. All final pictures are made with the three Qwen-Image-2.1 files (about 17 GB): the diffusion model, the `qwen3vl_8b` text encoder and the VAE. The sharpening steps use the two SeedVR2 files. The other five, from Civitai, only gave design ideas for Holly's uniform, helmet and wings. Their pages have their own terms, and some of that site is for adults only.
-- The 98 starting pictures in `kit/`, which are included. They come from our own computer-made pictures and simple 3D guides, except for a few style guides for Holly's face, suit and wings: those are pictures, or crops from design sheets, the owner made with ChatGPT.
+- The 99 starting pictures in `kit/`, which are included. They come from our own computer-made pictures and simple 3D guides, except for a few style guides for Holly's face, suit and wings: those are pictures, or crops from design sheets, the owner made with ChatGPT.
 - For `assemble`: the Python packages `opencv-python`, `numpy`, `scipy` and `Pillow`, and Windows' Arial font.
 
 ## Steps
@@ -54,7 +54,7 @@ His head is `AF-005/mk-ear-2-2` and his body `mk-body-2-1`; `scripts/AF-005/mulc
 His uniforms are `AF-006/r11-b-2` (command) and `r11-c-1` (field). `scripts/AF-006/rootacorn.py` draws the gold acorns on them. The head and body views (`rs-*`) start from the finished command uniform; `rootviews.py` and `rootarm.py` then add the exact acorns and arm badge and soften the red of his angry face. His face and first uniform ideas are included as starting pictures.
 
 ## Juliet
-Her recipes need no starting pictures: `AF-007/j2-4` is made from words alone, `j3-1` turns it into her approved face, and everything else follows from those.
+`AF-007/j2-4` is made from words alone, `j3-1` turns it into her approved face, and everything else follows from those. Her book 3 look is `jr-thread-2`, with the views in `j5-*` and `j6-*`; two of them also use a close-up of the jade ring, cropped from that picture and included as a starting picture. `scripts/AF-007/juliet3strip.py` sets the five body views side by side.
 
 ## What is not one click
 - **Gnommish letters.** The badge, name tag and fuel tank use letter shapes from the alphabet printed in the books. We do not include that page. `scripts/AF-002/hgnom.py` shows which part of the page each letter comes from; you need a scan of your own copy at `%TEMP%/af/gnom/b1-0.jpg`. Without it, copy the finished lettering from the approved pictures.

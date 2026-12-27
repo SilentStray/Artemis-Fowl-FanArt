@@ -69,6 +69,17 @@ DATA["juliet"]=dict(world="human",ink="#f1ead8",name="Juliet Butler",sub="book 1
  details=[("Collar and lapel",J("j3-1"),(400,680,480,620)),("Suit",J("js-body-front-2"),(240,330,420,543)),("Shoes",J("js-body-front-2"),(262,1345,165,180))],
  palette=[("Suit","black",J("j3-1"),(800,1000,60,80)),("Shirt","white",J("j3-1"),(500,1080,60,60)),("Hair","dark blond",J("j3-1"),(270,700,80,80)),("Eyes","blue",J("j3-1"),(533,384,5,5))],
  choices=["Exact height","Black suit and white shirt: book 1 does not describe her clothes","Straight hair and its length","Colours of the nails"])
+p3="local-assets/AF-007/debut/concepts-1/references/face-book3-final.png"; b="local-assets/reference-sheets/build/juliet3-strip.png"; h3=(60,30,964,1028); e3=(170,20,760,935)
+DATA["juliet3"]=dict(world="human",ink="#f1ead8",name="Juliet Butler",sub="book 3, eighteen",height="168 cm / 66 inches (our choice)",meta=[("Species","Human"),("Family","Butler"),("Brother","Domovoi Butler"),("Home","Fowl Manor")],
+ portrait=(p3,(0,40,1010,1272)),pos="50% 30%",body=(b,None),ruler=(0,0,2770,15.476,168,20,240),labels=[("Front",15.0),("3/4 back",37.3),("Left",56.1),("Right",70.7),("Back",88.3)],
+ heads=[("Front",J("j5-head-front-2"),(0,40,1010,1077)),("3/4 right",J("j6-head-right-2"),h3),("Left",J("j5-head-left-1"),h3),("Right",J("j6-body-right-2"),(295,20,330,352)),("Back",J("j5-head-back-1"),h3),("3/4 back",J("j6-head-tqback-3"),h3)],
+ expr=[("Friendly",J("j5-head-front-2"),e3)]+[(l,J("j5-expr-"+k),e3) for l,k in(("Grin","grin"),("Laughing","laugh"),("Bored","bored"),("Determined","determined"),("Surprised","surprised"),("Worried","worried"))],
+ canon=[("Hair","tight braid","Book 3, chapter 8"),("Hair ring","ornamental jade ring","Book 3, chapter 8"),("Nose, mouth","narrow nose and full lips","Book 3, chapter 8"),("Ancestry","Asian and European gene mix","Book 3, chapter 4"),("Make-up","glitter makeup","Book 3, chapter 8"),("Suit","black designer suits","Book 3, chapter 8"),("Neck","pink cravat","Book 3, chapter 8")],
+ quotes=[("Ornamental and dangerous","The jade ring. Book 3, chapter 8"),("enormous blue eyes","Book 1, chapter 6"),("The jade ring in her ponytail swung around","Book 3, chapter 9")],
+ itemtitle="Close studies",items=[("Jade ring",p3,(190,1045,220,215)),("Pink cravat",p3,(420,765,280,275)),("Glitter make-up",p3,(300,280,320,314)),("Braid",p3,(270,690,190,186))],
+ details=[("Suit",J("j5-body-front-1"),(240,240,420,543)),("Hand, cuff",J("j5-body-left-1"),(350,730,130,168)),("Shoes",J("j5-body-front-1"),(275,1345,165,180))],
+ palette=[("Suit","black",p3,(820,1000,60,80)),("Cravat","pink",p3,(490,920,40,40)),("Jade ring","green",p3,(240,1170,14,30)),("Hair","dark blond",J("j3-1"),(270,700,80,80))],
+ choices=["Exact height","White shirt, shoes and cut of the suit","How the cravat is tied","Size and shade of the ring, and how it is looped into her hair"])
 mw="local-assets/AF-005/debut/concepts-1/jobs/"; MJ=lambda n:mw+n+"/01.png"; mh=(47,40,930,1144); mx=(30,60,970,1195)
 DATA["mulch"]=dict(world="fairy",head="The People · Lower Elements",name="Mulch Diggums",sub="book 1",height="91 cm / 36 inches to top of hair (our choice)",meta=[("Species","Dwarf"),("Role","Burglar"),("Skill","Tunnelling"),("Trait","Kleptomaniac")],
  portrait=(MJ("mk-ear-2-2"),(0,30,1010,1270)),pos="50% 30%",body=("local-assets/reference-sheets/build/mulch-strip.png",None),ruler=(0,170,2770,28.571,91,10,240),labels=[('Front', 16.4), ('3/4 front', 36.9), ('Left', 54.1), ('Right', 69.7), ('Back', 88.6)],
