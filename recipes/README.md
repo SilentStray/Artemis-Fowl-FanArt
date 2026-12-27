@@ -4,7 +4,7 @@ The recipes behind the current approved Artemis, Holly, Butler, Foaly, Mulch, Ro
 
 | File | What it is |
 |---|---|
-| `AF-001.json` to `AF-007.json` | Recipes for Artemis (27), Holly (89), Butler (27), Foaly (34), Mulch (33), Root (22) and Juliet (41) |
+| `AF-001.json` to `AF-007.json` | Recipes for Artemis (27), Holly (111), Butler (27), Foaly (34), Mulch (33), Root (22) and Juliet (41) |
 | `layout.json` | For Foaly: where each starting picture goes and which scripts to run, in order |
 | `models.json` | Each model file, its fingerprint (SHA-256), where to download it and its licence |
 | `kit/`, `kit.txt` | The 100 starting pictures and their fingerprints |
@@ -40,6 +40,8 @@ A different graphics card, driver, PyTorch or start-up options can change small 
 
 ## Holly's face (D-127)
 Recipe `AF-002/hb-light-2` makes it in one step, from two starting pictures: her earlier face and a style picture the owner made with ChatGPT. The head views (`hv5-*`) and expressions (`hx5-*`) are then made from her face. The approved picture to compare with is `holly-debut-v5-face.png` in her folder.
+
+Her face sheet uses `hv5-*` and `hx5-*`, plus clearer worried, surprised and wry faces (`hx6-*`) and a three-quarter back view with her pointed ear (`hv7-tqb-b1`). `up-*` sharpens them. `scripts/AF-002/hollyface.py` then takes hair, eyes and suit from the sharpened pictures and the skin from the originals, because sharpening rubs out her freckles. It also makes the freckles stronger where they came out faint, and puts the right suit on the surprised picture. `scripts/reference-sheets/facesheet.py` lays out the sheet.
 
 ## Artemis's face and suit
 His face joins three pictures: the face of `AF-001/al-2-2`, the hair of `am-soft-wide-2` and the eye colour of `am-full-thin-1` (`scripts/AF-001/artmix.py`). His suit joins the suit of `as-3-1` with the shoes of `as-2-2` (`suithead.py`, then `suitshoes.py`). Both results are included as starting pictures, so the head views and expressions (`a5-*`, `a6-*`) and body views (`sv-*`, `sw-*`) can be made straight away. `artemishead.py` sets the new head on the body views.

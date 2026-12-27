@@ -8,6 +8,8 @@ Our Holly is **the book 1 version**, before her finger injury and eye swap. She 
 
 [![Holly's reference sheet](references/debut/holly-debut-reference-sheet-v3-preview.jpg)](references/debut/holly-debut-reference-sheet-v3.png)
 
+[![Holly's face sheet](references/debut/holly-debut-v4-face-sheet-preview.jpg)](references/debut/holly-debut-v4-face-sheet.png)
+
 **More pictures:** [face](references/debut/holly-debut-v5-face.png) · [uniform with helmet](references/debut/holly-debut-v3-uniform-front.png)
 
 **Her equipment from every side:** [helmet](references/debut/holly-debut-v3-helmet-turnaround.png) · [Dragonfly wings](references/debut/holly-debut-v4-dragonfly-turnaround.png) · [Hummingbird wings](references/debut/holly-debut-v4-hummingbird-turnaround.png) · [Neutrino 2000](references/debut/holly-debut-v2-neutrino-turnaround.png) · [locator](references/debut/holly-debut-v2-locator.png)
@@ -20,6 +22,7 @@ Our Holly is **the book 1 version**, before her finger injury and eye swap. She 
 | Hair | "cropped auburn hair"; later "spiky auburn hair" | Book 1, ch. 3, AF-B1 11/2; book 4, ch. 3, AF-B4 10/4 | Short auburn curls on top, shaved at the sides |
 | Eyes | "hazel eyes"; later "huge hazel eyes" and "round hazel eyes" | Book 1, ch. 3, AF-B1 11/2; book 4, ch. 4, AF-B4 11/84; book 3, ch. 2, AF-B3 10/67 | Large, round, both hazel |
 | Nose | "Her nose had a hook" | Book 1, ch. 3, AF-B1 11/2 | A slight crook |
+| Mouth | "plump and cherubic" | Book 1, ch. 3, AF-B1 11/2 | Full lips |
 | Hands | "long tapered fingers" | Book 1, ch. 3, AF-B1 11/2 | Long, slim fingers |
 | Build | "slim frame"; later "adult proportions" | Book 1, ch. 3, AF-B1 11/2; book 4, ch. 4, AF-B4 11/84 | Slim and athletic, with a grown woman's proportions |
 | Chin | "pointed chin" | Book 2, ch. 9, AF-B2 17/142 | Softly pointed |
@@ -29,7 +32,7 @@ Our Holly is **the book 1 version**, before her finger injury and eye swap. She 
 | Weapon | "platinum handgun"; "shoulder holster" | Book 1, ch. 3, AF-B1 11/119 and 11/120 | Neutrino 2000 in a shoulder holster |
 | Locator | "On her wrist" | Book 1, ch. 3, AF-B1 11/171 | Worn on the wrist |
 
-Her pointed ears and full, bow-shaped lips are also from the books; the places are in the full description.
+Her pointed ears are also from the books; the place is in the full description.
 
 ## Our own choices
 - **Family background:** a European mother and a darker-skinned father. The books do not say this.

@@ -1,0 +1,7 @@
+O="local-assets/AF-002/debut/concepts-1/facesheet7/"; f=lambda n,b=None:(O+n+".png",b)
+FACES=dict(holly=dict(v="v4",world="fairy",name="Holly Short",sub="book 1",meta=[("Species","Elf"),("Rank","Captain"),("Eyes","Hazel, both"),("Hair","Auburn, short")],
+ heads=[(l,*f(n)) for l,n in(("Front","hv5-front-2"),("3/4 left","hv5-tql-1"),("3/4 right","hv5-tqr-1"),("Left","hv5-left-1"),("Right","hv5-right-1"),("3/4 back","hv7-tqb-b1"),("Back","hv5-back-2"))],
+ expr=[(l,*f(n)) for l,n in(("Determined","hx5-determined"),("Wry smile","hx6-wry-2"),("Annoyed","hx5-annoyed"),("Surprised","hx6-surprised-2"),("Worried","hx6-worried-1"),("Angry","hx5-angry"),("Thinking","hx5-thinking"))],
+ items=[("Eyes",*f("hv5-front-2-full",(690,520,700,784))),("Nose, side",*f("hv5-left-1-full",(330,640,420,470))),("Mouth",*f("hv5-front-2-full",(820,960,440,493))),("Freckles",*f("hv5-tqr-1-full",(700,730,560,627))),("Ear",*f("hv5-left-1-full",(960,560,470,526))),("Curls, fade",*f("hv5-right-1-full",(560,90,760,851)))],
+ canon=[("Skin","nut-brown skin","Book 1, chapter 3"),("Hair","cropped auburn hair","Book 1, chapter 3"),("Eyes","round hazel eyes","Book 3, chapter 2"),("Nose","Her nose had a hook","Book 1, chapter 3"),("Mouth","plump and cherubic","Book 1, chapter 3"),("Chin","pointed chin","Book 2, chapter 9")],
+ choices=["Freckles and the exact skin shade","Short curls with shaved sides: book 2 calls it a crew cut","How strong the hook in her nose is","Length and angle of her ears"]))

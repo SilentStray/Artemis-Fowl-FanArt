@@ -1,4 +1,306 @@
 {
+ "fv4-back-1": {
+  "seeds": [
+   99930
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "85524982a25141955e8eee370ec37b2892a97b57da265e59b6c478c6ce2e292b"
+  ],
+  "outputs": [
+   {
+    "sha256": "61243b216d62f42cae0e19c66575951d61eca8ba65000288e53da3fc76a8826f",
+    "pixels": "e03cfe15cb7eeae7b0045065b5ed098bd3c9a0d45256b0fe5841bc4834170a21"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/85524982a25141955e8eee37.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Portrait photograph of this woman from straight behind: we see only the back of her head, the faded nape, the curls on the crown, the backs of both pointed ears, her neck and the back of the collar; her face is turned away from the camera. She is exactly the woman of the first picture: same face shape, jaw, lips, nose with a very slight crook at the bridge, large hazel eyes, dark straight brows, the same rich dark brown skin on face, ear and neck, the same many small dark freckles, long pointed ears without earrings. Hair exactly as in the first picture: auburn, sides and nape cut close and softly faded, short tousled curls about three centimetres long only on top, short uneven fringe. Dull olive green zipped high collar, plain mid-grey background, soft even studio light. Realistic photograph of a real person, sharp, no text.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1264,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99930,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/fv4-back-1"
+    }
+   }
+  }
+ },
+ "fv5-tqb-1": {
+  "seeds": [
+   99981
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "61243b216d62f42cae0e19c66575951d61eca8ba65000288e53da3fc76a8826f"
+  ],
+  "outputs": [
+   {
+    "sha256": "0d26eb364ee7f132c88831c3d633a01faab79298343d719206a851f68289f2cb",
+    "pixels": "2af3243f655949c72ee52b6812750a64000ec807ab325609d03a7773c577e114"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/61243b216d62f42cae0e19c6.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph of the back of a woman's head: turn her head and shoulders a little so that the camera sees the back of the head and also her left ear and the edge of her left cheekbone from behind. Her nose, eyes and mouth stay hidden, pointing away from the camera. Same auburn curls on top, same faded nape, same dark brown skin, same pointed ears, same collar, background and light. Real photograph.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1264,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99981,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/fv5-tqb-1"
+    }
+   }
+  }
+ },
  "g2-neutrino-3": {
   "seeds": [
    91003
@@ -2775,6 +3077,168 @@
    }
   }
  },
+ "hv5-back-2": {
+  "seeds": [
+   101652
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "352f2475cbd8b385df9076a2cb43976b929e3dfdc77a226badac7bda2e9ddd35",
+   "7e4f3f351d2ebc6bfa0b1239c907d35de7b20affb40f7000828c9f0e6b182184"
+  ],
+  "outputs": [
+   {
+    "sha256": "6b64efbf388781470daf6cb7fb45f8fa42b2e918d0cdaf94481c5dc61e226f83",
+    "pixels": "2fd1c62246cb1ce85fafa690ed0170c25bc9baa5ca9c521981aad33b20271e3a"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/352f2475cbd8b385df9076a2.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/7e4f3f351d2ebc6bfa0b1239.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around the woman of the first picture: head and shoulders portrait, seen exactly from behind: only the back of her head, the shaved nape, the curls on the crown and the backs of both pointed ears. She is exactly the same woman: same face shape, full lips, nose with a very slight crook at the bridge, almond-shaped hazel eyes, strong softly arched dark eyebrows, the same warm brown skin on face, ears and neck, the same small dark freckles over nose, cheeks and forehead, long pointed ears without jewellery, springy auburn curls on top with a few falling onto the forehead, sides and back shaved very short in a clean fade. She wears the flight suit of the second picture: matte dull green stand-up collar with a dark zip, quilted dull green chest, black shoulder panels with black strap edges. Soft light, plain light grey background. Realistic photograph, sharp fine detail, natural skin with pores, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1264,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101652,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/hv5-back-2"
+    }
+   }
+  }
+ },
  "hv5-front-1": {
   "seeds": [
    101601
@@ -3743,6 +4207,330 @@
       0
      ],
      "filename_prefix": "artemis_studio/af002/hv5-tql-1"
+    }
+   }
+  }
+ },
+ "hv5-tqr-1": {
+  "seeds": [
+   101621
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "352f2475cbd8b385df9076a2cb43976b929e3dfdc77a226badac7bda2e9ddd35",
+   "7e4f3f351d2ebc6bfa0b1239c907d35de7b20affb40f7000828c9f0e6b182184"
+  ],
+  "outputs": [
+   {
+    "sha256": "f4e1f7fc4b83a0d9ab73ca117665738eb144304aeb057ef3d344a50d6547746b",
+    "pixels": "53bf501272d81a6117c9e23d2f78b2ad0d25edf7ada5366ea2ef77aac709547a"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/352f2475cbd8b385df9076a2.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/7e4f3f351d2ebc6bfa0b1239.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around the woman of the first picture: head and shoulders portrait, in three-quarter view, her face turned towards the right edge of the picture. She is exactly the same woman: same face shape, full lips, nose with a very slight crook at the bridge, almond-shaped hazel eyes, strong softly arched dark eyebrows, the same warm brown skin on face, ears and neck, the same small dark freckles over nose, cheeks and forehead, long pointed ears without jewellery, springy auburn curls on top with a few falling onto the forehead, sides and back shaved very short in a clean fade. She wears the flight suit of the second picture: matte dull green stand-up collar with a dark zip, quilted dull green chest, black shoulder panels with black strap edges. Soft light, plain light grey background. Realistic photograph, sharp fine detail, natural skin with pores, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1264,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101621,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/hv5-tqr-1"
+    }
+   }
+  }
+ },
+ "hv7-tqb-b1": {
+  "seeds": [
+   103071
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "0d26eb364ee7f132c88831c3d633a01faab79298343d719206a851f68289f2cb",
+   "6b64efbf388781470daf6cb7fb45f8fa42b2e918d0cdaf94481c5dc61e226f83"
+  ],
+  "outputs": [
+   {
+    "sha256": "7969253002a510ec52ec3d0f9579b7c7d33be7c1fe3a6d32efba80cc499871a0",
+    "pixels": "f883980304ee3da67bec67f04461fbf8a1b839125688878c73a5948dbfad169d"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/0d26eb364ee7f132c88831c3.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/6b64efbf388781470daf6cb7.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph: keep its camera angle, head position and long pointed ears exactly. Give her the longer springy auburn curls, the high shaved fade and the warm brown skin of the woman in the second picture, and the same suit as in the second picture. Her left ear is an elf ear: long and narrow, rising to a sharp point that reaches back and outwards well past the hairline, exactly like the ear in the first picture. Realistic photograph, sharp fine detail, soft light, plain light grey background. Warm brown skin, short springy auburn curls on top, clean shaved fade at sides and nape, matte dull green stand-up collar, green back panel, black shoulder panels.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1264,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 103071,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/hv7-tqb-b1"
     }
    }
   }
@@ -4877,6 +5665,492 @@
       0
      ],
      "filename_prefix": "artemis_studio/af002/hx5-wry"
+    }
+   }
+  }
+ },
+ "hx6-surprised-2": {
+  "seeds": [
+   103012
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "352f2475cbd8b385df9076a2cb43976b929e3dfdc77a226badac7bda2e9ddd35",
+   "7e4f3f351d2ebc6bfa0b1239c907d35de7b20affb40f7000828c9f0e6b182184"
+  ],
+  "outputs": [
+   {
+    "sha256": "ec59c64614e1df070c3682566f9f88f47a5c68a5645d786a46c7e337e1991326",
+    "pixels": "fd23f8fbad8617f4b917fef5b36abc6d5a521fef54fdb68d5d66da7ba18d14dd"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/352f2475cbd8b385df9076a2.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/7e4f3f351d2ebc6bfa0b1239.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph: the same woman with a different facial expression, astonished: jaw dropped, mouth clearly open, eyes wide and round, both eyebrows raised high. The expression is clear and easy to read. The head position and camera angle stay the same. She is exactly the same woman: same face shape, full lips, nose with a very slight crook at the bridge, almond-shaped hazel eyes, strong softly arched dark eyebrows, the same warm brown skin on face, ears and neck, the same small dark freckles over nose, cheeks and forehead, long pointed ears without jewellery, springy auburn curls on top with a few falling onto the forehead, sides and back shaved very short in a clean fade. She wears the flight suit of the second picture: matte dull green stand-up collar with a dark zip, quilted dull green chest, black shoulder panels with black strap edges. Soft light, plain light grey background. Realistic photograph, sharp fine detail, natural skin with pores, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1264,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 103012,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/hx6-surprised-2"
+    }
+   }
+  }
+ },
+ "hx6-worried-1": {
+  "seeds": [
+   103001
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "352f2475cbd8b385df9076a2cb43976b929e3dfdc77a226badac7bda2e9ddd35",
+   "7e4f3f351d2ebc6bfa0b1239c907d35de7b20affb40f7000828c9f0e6b182184"
+  ],
+  "outputs": [
+   {
+    "sha256": "ae9da162b9748da7e9f619caf64d47cbe4f35453e2a8efccecb9b27268eb08dd",
+    "pixels": "2518da93bad3aa26c7ecde0553bb1bd87fd12221e2e678466269550cbc923dcb"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/352f2475cbd8b385df9076a2.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/7e4f3f351d2ebc6bfa0b1239.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph: the same woman with a different facial expression, worried and anxious: the inner ends of her eyebrows are pulled up and together so the brows slope down towards the temples, short creases in the middle of the forehead, eyes wide open and uneasy, lips slightly parted with the corners turned down. The expression is clear and easy to read. The head position and camera angle stay the same. She is exactly the same woman: same face shape, full lips, nose with a very slight crook at the bridge, almond-shaped hazel eyes, strong softly arched dark eyebrows, the same warm brown skin on face, ears and neck, the same small dark freckles over nose, cheeks and forehead, long pointed ears without jewellery, springy auburn curls on top with a few falling onto the forehead, sides and back shaved very short in a clean fade. She wears the flight suit of the second picture: matte dull green stand-up collar with a dark zip, quilted dull green chest, black shoulder panels with black strap edges. Soft light, plain light grey background. Realistic photograph, sharp fine detail, natural skin with pores, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1264,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 103001,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/hx6-worried-1"
+    }
+   }
+  }
+ },
+ "hx6-wry-2": {
+  "seeds": [
+   103022
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "352f2475cbd8b385df9076a2cb43976b929e3dfdc77a226badac7bda2e9ddd35",
+   "7e4f3f351d2ebc6bfa0b1239c907d35de7b20affb40f7000828c9f0e6b182184"
+  ],
+  "outputs": [
+   {
+    "sha256": "6ef9c7d5fb57d8ed9498f31876157d1fce5307c6f7ae910037e0af85af9d1fbc",
+    "pixels": "b8bb4322a37b74fd2682a290ad38156e6d779313e3daae0175b0a510d786e1f9"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/352f2475cbd8b385df9076a2.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/7e4f3f351d2ebc6bfa0b1239.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph: the same woman with a different facial expression, a dry crooked smirk: her lips are closed, the right-hand corner of the mouth curls clearly upwards, one eyebrow lifted, a teasing look in her eyes. The expression is clear and easy to read. The head position and camera angle stay the same. She is exactly the same woman: same face shape, full lips, nose with a very slight crook at the bridge, almond-shaped hazel eyes, strong softly arched dark eyebrows, the same warm brown skin on face, ears and neck, the same small dark freckles over nose, cheeks and forehead, long pointed ears without jewellery, springy auburn curls on top with a few falling onto the forehead, sides and back shaved very short in a clean fade. She wears the flight suit of the second picture: matte dull green stand-up collar with a dark zip, quilted dull green chest, black shoulder panels with black strap edges. Soft light, plain light grey background. Realistic photograph, sharp fine detail, natural skin with pores, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1264,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 103022,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/hx6-wry-2"
     }
    }
   }
@@ -12817,6 +14091,1336 @@
       0
      ],
      "filename_prefix": "artemis_studio/af002/up-hb2"
+    }
+   }
+  }
+ },
+ "up-hv5-back-2": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "6b64efbf388781470daf6cb7fb45f8fa42b2e918d0cdaf94481c5dc61e226f83"
+  ],
+  "outputs": [
+   {
+    "sha256": "31fdde74a5977cc734f97605d4df86776bd600ccea00a2fe2ff4ea2a6e328e32",
+    "pixels": "01a9caeef17645c0adf51ad34f22b135121adf9ffa56f650e146c92abde2468b"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/6b64efbf388781470daf6cb7.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/up-hv5-back-2"
+    }
+   }
+  }
+ },
+ "up-hv5-front-2": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "3dd955a1a1d6d3f9a45ac979de68040b2335f8fd0d4ad8190098c936975df286"
+  ],
+  "outputs": [
+   {
+    "sha256": "fdfb89d182cb1b93df67814cd758750410b2194315b32bf1770a2cdc3545c27c",
+    "pixels": "332b498abaf87ab5a850ab8cf8f2f394f334f3d79c2b700b38751a4417fc0948"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/3dd955a1a1d6d3f9a45ac979.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/up-hv5-front-2"
+    }
+   }
+  }
+ },
+ "up-hv5-left-1": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "19c517881497b8a7690a013406b3a03ba351598105b98a1f196ded01047a44e0"
+  ],
+  "outputs": [
+   {
+    "sha256": "ae49eae8ce7cdc0f8ad5f29887bc527721089944312fea7d74456bf0f7862b9f",
+    "pixels": "64da361fded98db0c4aeb18e3515d5147e4e566417a36ede7482eb4642b26d38"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/19c517881497b8a7690a0134.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/up-hv5-left-1"
+    }
+   }
+  }
+ },
+ "up-hv5-right-1": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "dd5b959a93b8ceabb6e7adc92e00e6c42a3ca8b071294e007a41f09cc285f6c2"
+  ],
+  "outputs": [
+   {
+    "sha256": "056c03d846ef04f17048754280c41ae4f8ebfa9a3b660052a394d2542ff7531c",
+    "pixels": "5bffbf88759ab297c533ae8a6135c7491fec90b238d502fb31d3b2f9c983545a"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/dd5b959a93b8ceabb6e7adc9.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/up-hv5-right-1"
+    }
+   }
+  }
+ },
+ "up-hv5-tql-1": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "63709d921aeb82d527901fe7e8bf83805aab80929f5da6c8e7194d9dde40c512"
+  ],
+  "outputs": [
+   {
+    "sha256": "c82a96710dc5620d226f3e71f890e65450bd39b01efb407bdf4879ee3783fee5",
+    "pixels": "66cc286d73378446d5aa044ac43cc2ed70578e08ae97df72b9edf7cebe73f89c"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/63709d921aeb82d527901fe7.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/up-hv5-tql-1"
+    }
+   }
+  }
+ },
+ "up-hv5-tqr-1": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "f4e1f7fc4b83a0d9ab73ca117665738eb144304aeb057ef3d344a50d6547746b"
+  ],
+  "outputs": [
+   {
+    "sha256": "76acb0bfa591a5d7b138d6524fa8968c96474dddbd0289fb3bb26df8977f89a6",
+    "pixels": "e2e00bc9e6092b5ff080c8557b3af7431e5f008e718667c336021311527c529c"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/f4e1f7fc4b83a0d9ab73ca11.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/up-hv5-tqr-1"
+    }
+   }
+  }
+ },
+ "up-hv7-tqb-b1": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "7969253002a510ec52ec3d0f9579b7c7d33be7c1fe3a6d32efba80cc499871a0"
+  ],
+  "outputs": [
+   {
+    "sha256": "9fe1bb8b89ccfbf0f35a35709758e6dcea797e1c24d189d4e6b6310f37a48b78",
+    "pixels": "05ad23fa40a792602e451e816c9fd5d22f706caac098b7138f0a3d04dae282e6"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/7969253002a510ec52ec3d0f.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/up-hv7-tqb-b1"
+    }
+   }
+  }
+ },
+ "up-hx5-angry": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "ce19815df31acee828e4f073b4ef83e36349543b256d1a05fca791df671191d7"
+  ],
+  "outputs": [
+   {
+    "sha256": "409c05fffb334e7e85a5f89a866ecb72f8ab559e7b6fc2c53f763694d158ec13",
+    "pixels": "a98d3f4c4d23e6c9dbc3586891a6505b1404763f4ddd809a33add57296d8bf67"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/ce19815df31acee828e4f073.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/up-hx5-angry"
+    }
+   }
+  }
+ },
+ "up-hx5-annoyed": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "f1c34e080f38ae23fa55cead998578520256366fd62149aaf2b4cb1a3a23361b"
+  ],
+  "outputs": [
+   {
+    "sha256": "987104d1aa45bbf62b2a4caa6f81958d8f6eeca29b9e15dc8ee602d9412e0322",
+    "pixels": "901df941694c32d0b05226630e43fae174d35e7893b558ef22c79c01ee35f8e7"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/f1c34e080f38ae23fa55cead.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/up-hx5-annoyed"
+    }
+   }
+  }
+ },
+ "up-hx5-determined": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "4f23dacf2c7f3801574c1e611aaabe27c7d83d1f8427ae5d7416b53be9d91b21"
+  ],
+  "outputs": [
+   {
+    "sha256": "a79d1db5ce516f3100fb3b609c05b0ef2d7ba161ddace4b807b726fee2d57ff0",
+    "pixels": "5768e93828bf50c35ebc1c41a6c8b9a7acb43695ecaf936a9e56661a8d6a2967"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/4f23dacf2c7f3801574c1e61.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/up-hx5-determined"
+    }
+   }
+  }
+ },
+ "up-hx5-thinking": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "da4dd6152eeee96030a0d388453590243e99c1517ea570a22537e90087f05d35"
+  ],
+  "outputs": [
+   {
+    "sha256": "b540dc3798e293a373b9435401b6da358bcb7b3ea428fa20b6905332368a81de",
+    "pixels": "717be341ad6a83e585d73eea0ae783ab7129984bc0ae48f037713325907b48b1"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/da4dd6152eeee96030a0d388.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/up-hx5-thinking"
+    }
+   }
+  }
+ },
+ "up-hx6-surprised-2": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "ec59c64614e1df070c3682566f9f88f47a5c68a5645d786a46c7e337e1991326"
+  ],
+  "outputs": [
+   {
+    "sha256": "bc0f142da26807a5f4a11d67792d569483fe9e17f6880efadfda96bfe3662f21",
+    "pixels": "13f98b7105c507a01e6a042d3e4b51748283d88736425e449946b54dcaacbc2d"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/ec59c64614e1df070c368256.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/up-hx6-surprised-2"
+    }
+   }
+  }
+ },
+ "up-hx6-worried-1": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "ae9da162b9748da7e9f619caf64d47cbe4f35453e2a8efccecb9b27268eb08dd"
+  ],
+  "outputs": [
+   {
+    "sha256": "bf3dc5708990aef92670252e8c0d7406efd6c4bd271e9a1e33d4f3d906ef1fd9",
+    "pixels": "3e9751152bd37eb8d29ea55f577cfaa763d6c6768344e5ba82b64bc04ed41a19"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/ae9da162b9748da7e9f619ca.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/up-hx6-worried-1"
+    }
+   }
+  }
+ },
+ "up-hx6-wry-2": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "6ef9c7d5fb57d8ed9498f31876157d1fce5307c6f7ae910037e0af85af9d1fbc"
+  ],
+  "outputs": [
+   {
+    "sha256": "8ce15f9c8935caae18d1025b23b3602df09eb619843e4a69590472a7def15b08",
+    "pixels": "20968d284c5b9a31a734fc794eef252dd2802063a97b5850f1dbea0b2a51d43e"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/6ef9c7d5fb57d8ed9498f318.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af002/up-hx6-wry-2"
     }
    }
   }

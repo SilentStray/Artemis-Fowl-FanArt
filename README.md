@@ -15,6 +15,8 @@ These are the characters so far, all as they appear in book 1. More characters w
 ## Captain Holly Short
 [![Holly reference sheet](characters/AF-002-holly-short/references/debut/holly-debut-reference-sheet-v3-preview.jpg)](characters/AF-002-holly-short/references/debut/holly-debut-reference-sheet-v3.png)
 
+[![Holly face sheet](characters/AF-002-holly-short/references/debut/holly-debut-v4-face-sheet-preview.jpg)](characters/AF-002-holly-short/references/debut/holly-debut-v4-face-sheet.png)
+
 Her equipment from every side: [helmet](characters/AF-002-holly-short/references/debut/holly-debut-v3-helmet-turnaround.png) · [Dragonfly wings](characters/AF-002-holly-short/references/debut/holly-debut-v4-dragonfly-turnaround.png) · [Hummingbird wings](characters/AF-002-holly-short/references/debut/holly-debut-v4-hummingbird-turnaround.png) · [Neutrino 2000](characters/AF-002-holly-short/references/debut/holly-debut-v2-neutrino-turnaround.png)
 
 [From the book to the picture](characters/AF-002-holly-short/README.md): the descriptions that went into making her, with short quotes and what we chose ourselves · [Everything the books say about Holly](characters/AF-002-holly-short/description.md)

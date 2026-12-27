@@ -39,71 +39,6 @@
     "3D model",
     "release"
   ],
-  "approved_face_sheet": {
-    "decision": "D-056",
-    "file": "references/debut/holly-debut-v2-face-sheet.png",
-    "sha256": "a3d56b37c3dc9daf7f2f6b681647a245755f6aa758e2218119cffd0d2a439a89",
-    "size": [
-      3400,
-      1650
-    ],
-    "shown_to_owner_sha256": "8a650a2e030c412be59d8650d784b5b7bc9191ca43078b18c283e0a431d8c3d7",
-    "note": "Only the words 'draft for approval' in the heading were changed after approval. Left view is the right view mirrored, so both sides match exactly. Freckles in every view come from the locked front face (trial/freckle.py). The three-quarter right view is the locked face with those freckles added; the locked picture itself is unchanged.",
-    "sources": {
-      "Front (locked face)": {
-        "file": "references/closeup-front-v3.png",
-        "sha256": "b19d5be870becd85b1b6cef8ef2c8bb64d24769cc95cf015b9f34a76945a5232"
-      },
-      "Three-quarter, left": {
-        "file": "references/freckled/tql.png",
-        "sha256": "f4e91a46204f6fc771af5720fb4aafe0e1f5fe45bcff5980863404f62575821f"
-      },
-      "Three-quarter, right": {
-        "file": "references/freckled/tqr.png",
-        "sha256": "c023c7d9e42adcf38462bf65547fe0309561b26dc2690d7a50fe2beb4912e0fc"
-      },
-      "Left": {
-        "file": "references/freckled/left.png",
-        "sha256": "cd33a8734391fb6e0ec05a0bdf5fca499ed1ebc195096c44547204fc53317255"
-      },
-      "Right": {
-        "file": "references/freckled/right.png",
-        "sha256": "5f8638a5e10e947ed4156babe8d83c03268690f82df4ac8f8deecdfc325274bd"
-      },
-      "Back": {
-        "file": "jobs/s3-back-1/01.png",
-        "sha256": "ba8a0a1ebf6a4f7ee659f51ecac0d0ee9a2f1f4e53c461912cfa53beae4ac130"
-      },
-      "Determined": {
-        "file": "references/freckled/determined.png",
-        "sha256": "7f8fd5cc6db7e240f2791a17d96a2c222a3e6cec2a03b56ff6526c687be724bd"
-      },
-      "Wry smile": {
-        "file": "references/freckled/wry.png",
-        "sha256": "15af64966bc8b257afcd3a85421b9f1374f4fa196fe59eb5fcba884db5214922"
-      },
-      "Annoyed": {
-        "file": "references/freckled/annoyed.png",
-        "sha256": "435ab64ba3aec123f98df94210431d2db793474f5f8d78df5edab5580a559b82"
-      },
-      "Surprised": {
-        "file": "references/freckled/surprised.png",
-        "sha256": "b89e456e78895f73578220e62c3b1e7da409571744c3a4596d4e6ae38371a05d"
-      },
-      "Worried": {
-        "file": "references/freckled/worried.png",
-        "sha256": "03c608366e5fd9ab94c4af95b805e15dcf2838ed22b39911ae3429ec450f0dca"
-      },
-      "Angry": {
-        "file": "references/freckled/angry.png",
-        "sha256": "2c09cd698725419dd575c255d444862a17ee689c34721cfdc10d8cd98b800659"
-      },
-      "Thinking": {
-        "file": "references/freckled/thinking.png",
-        "sha256": "b28de025c67b3d0ac6048c34aba254bc5ef1e6b964069ec877038f3bebfe95ca"
-      }
-    }
-  },
   "approved_uniform": {
     "decision": "D-030",
     "file": "references/debut/holly-debut-v2-uniform.png",
@@ -826,5 +761,100 @@
       4096
     ],
     "note": "The former face sheet and reference sheet v2 show the D-074 face and are replaced."
+  },
+  "earlier_face_sheet_2": {
+    "decision": "D-056",
+    "file": "references/debut/holly-debut-v2-face-sheet.png",
+    "sha256": "a3d56b37c3dc9daf7f2f6b681647a245755f6aa758e2218119cffd0d2a439a89",
+    "size": [
+      3400,
+      1650
+    ],
+    "shown_to_owner_sha256": "8a650a2e030c412be59d8650d784b5b7bc9191ca43078b18c283e0a431d8c3d7",
+    "note": "Only the words 'draft for approval' in the heading were changed after approval. Left view is the right view mirrored, so both sides match exactly. Freckles in every view come from the locked front face (trial/freckle.py). The three-quarter right view is the locked face with those freckles added; the locked picture itself is unchanged.",
+    "sources": {
+      "Front (locked face)": {
+        "file": "references/closeup-front-v3.png",
+        "sha256": "b19d5be870becd85b1b6cef8ef2c8bb64d24769cc95cf015b9f34a76945a5232"
+      },
+      "Three-quarter, left": {
+        "file": "references/freckled/tql.png",
+        "sha256": "f4e91a46204f6fc771af5720fb4aafe0e1f5fe45bcff5980863404f62575821f"
+      },
+      "Three-quarter, right": {
+        "file": "references/freckled/tqr.png",
+        "sha256": "c023c7d9e42adcf38462bf65547fe0309561b26dc2690d7a50fe2beb4912e0fc"
+      },
+      "Left": {
+        "file": "references/freckled/left.png",
+        "sha256": "cd33a8734391fb6e0ec05a0bdf5fca499ed1ebc195096c44547204fc53317255"
+      },
+      "Right": {
+        "file": "references/freckled/right.png",
+        "sha256": "5f8638a5e10e947ed4156babe8d83c03268690f82df4ac8f8deecdfc325274bd"
+      },
+      "Back": {
+        "file": "jobs/s3-back-1/01.png",
+        "sha256": "ba8a0a1ebf6a4f7ee659f51ecac0d0ee9a2f1f4e53c461912cfa53beae4ac130"
+      },
+      "Determined": {
+        "file": "references/freckled/determined.png",
+        "sha256": "7f8fd5cc6db7e240f2791a17d96a2c222a3e6cec2a03b56ff6526c687be724bd"
+      },
+      "Wry smile": {
+        "file": "references/freckled/wry.png",
+        "sha256": "15af64966bc8b257afcd3a85421b9f1374f4fa196fe59eb5fcba884db5214922"
+      },
+      "Annoyed": {
+        "file": "references/freckled/annoyed.png",
+        "sha256": "435ab64ba3aec123f98df94210431d2db793474f5f8d78df5edab5580a559b82"
+      },
+      "Surprised": {
+        "file": "references/freckled/surprised.png",
+        "sha256": "b89e456e78895f73578220e62c3b1e7da409571744c3a4596d4e6ae38371a05d"
+      },
+      "Worried": {
+        "file": "references/freckled/worried.png",
+        "sha256": "03c608366e5fd9ab94c4af95b805e15dcf2838ed22b39911ae3429ec450f0dca"
+      },
+      "Angry": {
+        "file": "references/freckled/angry.png",
+        "sha256": "2c09cd698725419dd575c255d444862a17ee689c34721cfdc10d8cd98b800659"
+      },
+      "Thinking": {
+        "file": "references/freckled/thinking.png",
+        "sha256": "b28de025c67b3d0ac6048c34aba254bc5ef1e6b964069ec877038f3bebfe95ca"
+      }
+    }
+  },
+  "approved_face_sheet": {
+    "decision": "D-160",
+    "file": "references/debut/holly-debut-v4-face-sheet.png",
+    "sha256": "74e46377e8f8e95e3ef594b07c427b1a383bc7504ba5ed34ec620ea9226112f5",
+    "size": [
+      6144,
+      4096
+    ],
+    "note": "Made from the D-127 face. Skin from the unsharpened pictures; faint freckles strengthened in code; the surprised picture carries the suit of the determined one.",
+    "sources": {
+      "hv5-front-2": "3dd955a1a1d6d3f9a45ac979de68040b2335f8fd0d4ad8190098c936975df286",
+      "hv5-tql-1": "63709d921aeb82d527901fe7e8bf83805aab80929f5da6c8e7194d9dde40c512",
+      "hv5-tqr-1": "f4e1f7fc4b83a0d9ab73ca117665738eb144304aeb057ef3d344a50d6547746b",
+      "hv5-left-1": "19c517881497b8a7690a013406b3a03ba351598105b98a1f196ded01047a44e0",
+      "hv5-right-1": "dd5b959a93b8ceabb6e7adc92e00e6c42a3ca8b071294e007a41f09cc285f6c2",
+      "hv7-tqb-b1": "7969253002a510ec52ec3d0f9579b7c7d33be7c1fe3a6d32efba80cc499871a0",
+      "hv5-back-2": "6b64efbf388781470daf6cb7fb45f8fa42b2e918d0cdaf94481c5dc61e226f83",
+      "hx5-determined": "4f23dacf2c7f3801574c1e611aaabe27c7d83d1f8427ae5d7416b53be9d91b21",
+      "hx6-wry-2": "6ef9c7d5fb57d8ed9498f31876157d1fce5307c6f7ae910037e0af85af9d1fbc",
+      "hx5-annoyed": "f1c34e080f38ae23fa55cead998578520256366fd62149aaf2b4cb1a3a23361b",
+      "hx6-surprised-2": "ec59c64614e1df070c3682566f9f88f47a5c68a5645d786a46c7e337e1991326",
+      "hx6-worried-1": "ae9da162b9748da7e9f619caf64d47cbe4f35453e2a8efccecb9b27268eb08dd",
+      "hx5-angry": "ce19815df31acee828e4f073b4ef83e36349543b256d1a05fca791df671191d7",
+      "hx5-thinking": "da4dd6152eeee96030a0d388453590243e99c1517ea570a22537e90087f05d35"
+    },
+    "scripts": [
+      "recipes/scripts/AF-002/hollyface.py",
+      "recipes/scripts/reference-sheets/facesheet.py"
+    ]
   }
 }
