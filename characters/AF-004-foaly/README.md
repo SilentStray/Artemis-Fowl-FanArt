@@ -34,6 +34,6 @@ Our Foaly is **the book 1 version**, with his curled horns and tinfoil hat. The 
 - **Age and beard:** he looks about forty to forty-five, clean-shaven.
 
 ## How the pictures were made
-For his earlier face, the fingerprint, seeds and steps are in [face-manifest.json](face-manifest.json). Every prompt, seed and setting behind that face, his body and those sheets is in [the recipes](../../recipes/README.md), file `AF-004.json`. The recipe for his newest face is not there yet.
+For his earlier face, the fingerprint, seeds and steps are in [face-manifest.json](face-manifest.json). Every prompt, seed and setting behind that face, his body and those sheets is in [the recipes](../../recipes/README.md), file `AF-004.json`. His newest face is explained there too, under "Foaly's new face".
 
 The codes point to the place in the book: `AF-B1 9/2` is book 1, section 9 of the ebook file, paragraph 2. Other editions may number these differently.

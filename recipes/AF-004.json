@@ -2228,6 +2228,676 @@
    }
   }
  },
+ "fb-half-1": {
+  "seeds": [
+   100411
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "575d03666d41001b7ffcf1cb43c32c427882f7d8a20f1260c0a6a90dbdf32a81",
+   "cc6acdc7d59db7ec1e5f1e2bdf74f04ff95e3df4ac10debe12f1948cdb9ceb40",
+   "eb4390711854da725f1587f3bd573fcd20bb35efd04aedffaea32359662f8a69"
+  ],
+  "outputs": [
+   {
+    "sha256": "3223af4b52b1fb38a244efc9749194fb3fa29d96d8cbdfed68f3df313bbe7d4b",
+    "pixels": "f0b90243e8b0bd02b6ffe0d68027d4c23e4024b5f5682e487b81eca7a0dfd4b8"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/cc6acdc7d59db7ec1e5f1e2b.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/575d03666d41001b7ffcf1cb.png"
+    }
+   },
+   "img3": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/eb4390711854da725f1587f3.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph, changing only the man's face and his shirt. His face becomes an even half-and-half blend of the man of the first picture and the man of the second picture. From the second picture come the thick, dark, expressive eyebrows, the strong nose with a high bridge and wide open horse-like nostrils, the deep laughter lines, the sly knowing half smile, the light stubble on jaw and chin and the natural weathered skin with pores. From the first picture come the long stretched face, the wide brow, the long upper lip, the long broad chin, the big flat square teeth showing a little and the thick neck. His eyes are golden yellow. His shirt has the cloth of the third picture: soft, washed, light blue woven cotton with visible weave, deep natural folds and creases, darker blue shadows in the folds, slightly worn paler seams and collar edges, stitched seams and small buttons, open at the neck. The two thick ridged curled horns, the crumpled tinfoil hat between them, the two brown horse ears at the sides, the long dark hair hanging smoothly over the temples, the head position, his size in the picture, the soft light and the plain grey background stay exactly as in the first picture. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ],
+     "images.image_3": [
+      "img3",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 100411,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af004/fb-half-1"
+    }
+   }
+  }
+ },
+ "fb-light-2": {
+  "seeds": [
+   100402
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "575d03666d41001b7ffcf1cb43c32c427882f7d8a20f1260c0a6a90dbdf32a81",
+   "cc6acdc7d59db7ec1e5f1e2bdf74f04ff95e3df4ac10debe12f1948cdb9ceb40",
+   "eb4390711854da725f1587f3bd573fcd20bb35efd04aedffaea32359662f8a69"
+  ],
+  "outputs": [
+   {
+    "sha256": "06f30333a6d77b02f30e2c08c8df23b35927da87f4a134af9556bca0b909ee4a",
+    "pixels": "c371882ea8ac0738f40ec9e1ecd5f43bac8ed2a860872875c3a558af065708d3"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/cc6acdc7d59db7ec1e5f1e2b.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/575d03666d41001b7ffcf1cb.png"
+    }
+   },
+   "img3": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/eb4390711854da725f1587f3.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph, changing only the man's face and his shirt. His face becomes mostly the man of the first picture with about a third of the man of the second picture. From the second picture come the thick, dark, expressive eyebrows, the strong nose with a high bridge and wide open horse-like nostrils, the deep laughter lines, the sly knowing half smile, the light stubble on jaw and chin and the natural weathered skin with pores. From the first picture come the long stretched face, the wide brow, the long upper lip, the long broad chin, the big flat square teeth showing a little and the thick neck. His eyes are golden yellow. His shirt has the cloth of the third picture: soft, washed, light blue woven cotton with visible weave, deep natural folds and creases, darker blue shadows in the folds, slightly worn paler seams and collar edges, stitched seams and small buttons, open at the neck. The two thick ridged curled horns, the crumpled tinfoil hat between them, the two brown horse ears at the sides, the long dark hair hanging smoothly over the temples, the head position, his size in the picture, the soft light and the plain grey background stay exactly as in the first picture. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ],
+     "images.image_3": [
+      "img3",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 100402,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af004/fb-light-2"
+    }
+   }
+  }
+ },
+ "fm-1a-1": {
+  "seeds": [
+   100921
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "06f30333a6d77b02f30e2c08c8df23b35927da87f4a134af9556bca0b909ee4a",
+   "3223af4b52b1fb38a244efc9749194fb3fa29d96d8cbdfed68f3df313bbe7d4b"
+  ],
+  "outputs": [
+   {
+    "sha256": "1a675acd1757df37dc1f8dbeddd86ec738f9fd8ee2e181d68898c10714be6229",
+    "pixels": "0d52424c4c262bdcff6bedf03d80b020ad00e7c98dad4f977ca7ad900fc222de"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/3223af4b52b1fb38a244efc9.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/06f30333a6d77b02f30e2c08.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph, changing only the man's face, neck, shoulders and shirt. His face becomes an even mix of the man of the first picture and the man of the second picture: thick dark eyebrows, strong nose with wide open nostrils, long face with a long chin, laughter lines, light stubble, golden yellow eyes, big flat square teeth. He is a little overweight: soft fuller cheeks, a rounder jaw line, a small soft fold under the long chin, a thick soft neck, sloping rounded shoulders and a soft chest. He is a brilliant, socially awkward computer genius who spends all day indoors at his screens: tired eyes with soft shadows under them, a smug, amused, clever half smile, slightly hunched posture. He wears the washed light blue cotton shirt of the first picture with its deep folds and stitched seams, buttoned up almost to the collar, with a crammed shirt pocket with three pens, a tiny screwdriver and a small folded circuit strip; the shirt buttoned one hole wrong and slightly rumpled. Thick dark hair falls smoothly over the sides of his head from the temples down to the shoulders. The two curled ridged horns, the crumpled tinfoil hat between them, the two dark brown horse ears, the head position, his size in the picture, the soft light and the plain grey background stay exactly as in the first picture. Realistic photograph, sharp fine detail, natural skin with pores, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 100921,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af004/fm-1a-1"
+    }
+   }
+  }
+ },
+ "fn-a-1": {
+  "seeds": [
+   100921
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "06f30333a6d77b02f30e2c08c8df23b35927da87f4a134af9556bca0b909ee4a",
+   "3223af4b52b1fb38a244efc9749194fb3fa29d96d8cbdfed68f3df313bbe7d4b"
+  ],
+  "outputs": [
+   {
+    "sha256": "8206ba9575690a555c68f510e19aca326e62d532353cf02de9eee8677fbc55ac",
+    "pixels": "1d8d47dba97273f42815b5e1e8d00a72ceed8c39d07641090d07dbe8b8d91e42"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/3223af4b52b1fb38a244efc9.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/06f30333a6d77b02f30e2c08.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph, changing only the man's face, neck, shoulders and shirt. His face becomes an even mix of the man of the first picture and the man of the second picture: thick dark eyebrows, strong nose with wide open nostrils, long face with a long chin, laughter lines, light stubble, golden yellow eyes, big flat square teeth. He is just slightly overweight: a firm long jaw with a little softness along it, slightly full cheeks, a sturdy neck and relaxed rounded shoulders. He is a brilliant, socially awkward computer genius who spends all day indoors at his screens: tired eyes with soft shadows under them, a smug, amused, clever half smile, slightly hunched posture. He wears the washed light blue cotton shirt of the first picture with its deep folds and stitched seams, with a crammed shirt pocket with three pens, a tiny screwdriver and a small folded circuit strip; the shirt slightly rumpled. Thick dark hair hangs in a dense smooth curtain over both sides of his head, from the temples over the cheekbones down to the shoulders. The two curled ridged horns, the crumpled tinfoil hat between them, the two dark brown horse ears, the head position, his size in the picture, the soft light and the plain grey background stay exactly as in the first picture. Realistic photograph, sharp fine detail, natural skin with pores, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 100921,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af004/fn-a-1"
+    }
+   }
+  }
+ },
  "h1-a-1": {
   "seeds": [
    88901
