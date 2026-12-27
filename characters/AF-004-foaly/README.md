@@ -4,11 +4,11 @@
 
 Our Foaly is **the book 1 version**, with his curled horns and tinfoil hat. The first book says little about his face, so some details come from later books. This page shows which descriptions went into his pictures and what we chose ourselves. Everything we found about him is in [the full description](description.md).
 
-[![Foaly's reference sheet](references/debut/foaly-debut-reference-sheet-v1-preview.jpg)](references/debut/foaly-debut-reference-sheet-v1.png)
+[![Foaly's reference sheet](references/debut/foaly-debut-reference-sheet-v2-preview.jpg)](references/debut/foaly-debut-reference-sheet-v2.png)
 
-**His newest face:** [see it here](references/debut/foaly-debut-v4-face.png). It replaces the face on the sheet above. A new sheet will follow.
+**His height is not final.** The books do not give it. The 130 cm / 51 inches on the sheet is what we work with for now, and it may change.
 
-**Pictures with his earlier face:** [face](references/debut/foaly-debut-v3-face.png) · [face sheet](references/debut/foaly-debut-v1-face-sheet.png) · [body sheet](references/debut/foaly-debut-v1-body-sheet.png)
+**More pictures:** [face](references/debut/foaly-debut-v4-face.png)
 
 ## Descriptions we used
 | Feature | The book's words | Where | In our pictures |
@@ -22,18 +22,20 @@ Our Foaly is **the book 1 version**, with his curled horns and tinfoil hat. The 
 | Chin | "long chin" | Book 7, ch. 8, AF-B7 16/129 | Long and broad |
 | Nose | "broad nostrils" | Book 6, ch. 14, AF-B6 22/20 | Wide, open, horse-like nostrils |
 | Neck | "broad neck" | Book 7, ch. 9, AF-B7 17/492 | Thick |
-| Shirt | "light blue shirt" | Book 7, ch. 7, AF-B7 15/62 | Borrowed from book 7; book 1 describes no clothes apart from the hat |
+| Shirt | "light blue shirt" | Book 7, ch. 7, AF-B7 15/62 | Denim, borrowed from book 7; book 1 describes no clothes apart from the hat |
 
 ## Our own choices
 - **Skin, hair and mane colour:** the books never give them. Ours are warm brown skin and a very dark brown mane.
 - **How horse-like his face is:** a human face with horse features, not a horse's head.
 - **Ears:** the books mention his ears but not what they look like. We gave him horse ears at the sides of his head, and no human ones.
 - **Size, shape and colour of the horns:** the books mention his horns once, and only say they are curled.
-- **Height and coat:** about 130 cm / 51 inches to the top of his head, with a dark bay coat. The books give neither.
+- **Height (not final):** about 130 cm / 51 inches to the top of his head for now. The books do not give it.
+- **Coat:** dark bay. The books do not give it.
+- **Shirt pocket and belly:** the pens and circuit strip in his pocket and his small belly are ours.
 - **Expressions:** how his face and ears move is ours, except the sulk, which follows a line in book 4 about his long bottom lip (AF-B4 10/22).
 - **Age and beard:** he looks about forty to forty-five, clean-shaven.
 
 ## How the pictures were made
-For his earlier face, the fingerprint, seeds and steps are in [face-manifest.json](face-manifest.json). Every prompt, seed and setting behind that face, his body and those sheets is in [the recipes](../../recipes/README.md), file `AF-004.json`. His newest face is explained there too, under "Foaly's new face".
+The locked face's fingerprint, seeds and steps are in [face-manifest.json](face-manifest.json). Every prompt, seed and setting behind his face, body and sheet is in [the recipes](../../recipes/README.md), file `AF-004.json`.
 
 The codes point to the place in the book: `AF-B1 9/2` is book 1, section 9 of the ebook file, paragraph 2. Other editions may number these differently.

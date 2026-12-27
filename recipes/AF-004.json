@@ -161,6 +161,179 @@
    }
   }
  },
+ "b3-tq-2": {
+  "seeds": [
+   99202
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "35ba76698652d87c3a5ab47ca9044e0307a8d960cdeabba7393f2a35ae78e671",
+   "b86df99a42675e00ad31612fcb038e99cf7a84be4f9545a2a6b1c8a4c8afa7b5",
+   "f7191ab6ef276afb79cf8cf0c7aa8ac031174413c0ab6be7eece87039861401b"
+  ],
+  "outputs": [
+   {
+    "sha256": "5a1994828094b5620b2220ed87005379d091f20537e11ad29a91101f5f6f8b81",
+    "pixels": "51a244f615f9ff4c2d1a07e43b8e9381cca6b57d7bc6739ab0dd92c4981c934a"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b86df99a42675e00ad31612f.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/f7191ab6ef276afb79cf8cf0.png"
+    }
+   },
+   "img3": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/35ba76698652d87c3a5ab47c.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "The first picture is a rough photo collage of one centaur. Turn it into one clean, real photograph and keep the sizes exactly: head, upper body, pony body and pose stay as they are in the first picture. The second picture shows the same centaur from the side, finished: match its join, coat and shirt. Repair the seams. His waist grows out of the front of the pony body where a horse's neck would begin. His untucked light blue cotton shirt ends in a crisp stitched curved hem all the way round, hanging loosely over the join, with real folds and a soft shadow on the coat below it. One hand rests on his hip. The belly of the pony is smooth, closed and evenly covered with hair. Face, golden eyes, nostrils, curled horns, tinfoil hat, horse ears and mane exactly as in the third picture. Plain mid-grey studio, one soft light from the upper left, natural contact shadows. Realistic, sharp, no text.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ],
+     "images.image_3": [
+      "img3",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1344,
+     "height": 1344,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99202,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af004/b3-tq-2"
+    }
+   }
+  }
+ },
  "b4-back-2": {
   "seeds": [
    99322
@@ -798,9 +971,9 @@
    }
   }
  },
- "d1-cuffs-1": {
+ "b6-front-1": {
   "seeds": [
-   89301
+   102001
   ],
   "models": [
    "qwen3vl_8b_int8_convrot.safetensors",
@@ -808,12 +981,13 @@
    "qwen_image_2.1_vae_bf16.safetensors"
   ],
   "inputs": [
-   "523652f3918210a64e1c147e5d20907f31d25396c844b1a87277d8dba2176206"
+   "8f07f2aaf8115ddd10b0d6b55b10ad28c227f2e4853065d0fdf5c84a1b805030",
+   "b1605def58ef8a02754283766a2de0d325823e14f3238fd9f222ee18b1bc54d5"
   ],
   "outputs": [
    {
-    "sha256": "b0712d622ac77580b31af253a4b8b95a07285b01e8cac7dc481352faff454cc4",
-    "pixels": "7223c4edaad9b0e80442c745cb222936e11d0120e77c5fb255eeb457fe31d0bb"
+    "sha256": "5b794e613865f71e4edaa4e0404df4f59f6c7771b62d22a0afbb381a2bf93ae4",
+    "pixels": "e9e37c0bee327b62124b2f9db9908dfcbb6fd3dd4474ddb43a0a56d5e83efcb8"
    }
   ],
   "comfyui": "0.43.0",
@@ -843,150 +1017,13 @@
    "img1": {
     "class_type": "LoadImage",
     "inputs": {
-     "image": "artemis_studio/523652f3918210a64e1c147e.png"
+     "image": "artemis_studio/8f07f2aaf8115ddd10b0d6b5.png"
     }
    },
-   "enc": {
-    "class_type": "TextEncodeQwenImage21",
-    "inputs": {
-     "clip": [
-      "clip",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ],
-     "prompt": "Edit this picture. Change only the silver foil hat. A low rounded foil cap covers the top of his head between the horns, and on each side a neat wide band of the same foil is wrapped once around the base of the horn like a cuff. The hat is homemade from ordinary crumpled silver kitchen foil. His dark fringe still shows on his forehead below the hat. Everything else stays exactly the same: the man's face, eyes, eyebrows, forehead, nose, mouth, skin, long dark shaggy mane, the two thick ridged grey-brown horns with a full curl and tips pointing outward, the two dark horse ears sticking out at the sides of his head below the horns, blue shirt, grey background, light, head position and framing. Exactly two horns and exactly two horse ears, both horse ears clearly visible, no human ears.",
-     "negative_prompt": "",
-     "resolution": 0,
-     "images.image_1": [
-      "img1",
-      0
-     ]
-    }
-   },
-   "samp": {
-    "class_type": "KSamplerSelect",
-    "inputs": {
-     "sampler_name": "euler"
-    }
-   },
-   "sig": {
-    "class_type": "BasicScheduler",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "scheduler": "simple",
-     "steps": 25,
-     "denoise": 1.0
-    }
-   },
-   "out": {
-    "class_type": "SamplerCustom",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "add_noise": true,
-     "noise_seed": 89301,
-     "cfg": 1.0,
-     "positive": [
-      "enc",
-      0
-     ],
-     "negative": [
-      "enc",
-      1
-     ],
-     "sampler": [
-      "samp",
-      0
-     ],
-     "sigmas": [
-      "sig",
-      0
-     ],
-     "latent_image": [
-      "enc",
-      2
-     ]
-    }
-   },
-   "dec": {
-    "class_type": "VAEDecode",
-    "inputs": {
-     "samples": [
-      "out",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ]
-    }
-   },
-   "save": {
-    "class_type": "SaveImage",
-    "inputs": {
-     "images": [
-      "dec",
-      0
-     ],
-     "filename_prefix": "artemis_studio/af004/d1-cuffs-1"
-    }
-   }
-  }
- },
- "d1-fold-1": {
-  "seeds": [
-   89341
-  ],
-  "models": [
-   "qwen3vl_8b_int8_convrot.safetensors",
-   "qwen_image_2.1_int8_convrot.safetensors",
-   "qwen_image_2.1_vae_bf16.safetensors"
-  ],
-  "inputs": [
-   "523652f3918210a64e1c147e5d20907f31d25396c844b1a87277d8dba2176206"
-  ],
-  "outputs": [
-   {
-    "sha256": "2cb06396d355549ea9ad84cbcf696ef9f3400426bd31629849406f6eeb638a8f",
-    "pixels": "97c99bf7f7e00f89df44593f20b6bee39894830131ebae822149b86344585f6d"
-   }
-  ],
-  "comfyui": "0.43.0",
-  "pytorch": "2.14.1+cu130",
-  "workflow": {
-   "unet": {
-    "class_type": "UNETLoader",
-    "inputs": {
-     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
-     "weight_dtype": "default"
-    }
-   },
-   "clip": {
-    "class_type": "CLIPLoader",
-    "inputs": {
-     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
-     "type": "qwen_image",
-     "device": "default"
-    }
-   },
-   "vae": {
-    "class_type": "VAELoader",
-    "inputs": {
-     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
-    }
-   },
-   "img1": {
+   "img2": {
     "class_type": "LoadImage",
     "inputs": {
-     "image": "artemis_studio/523652f3918210a64e1c147e.png"
+     "image": "artemis_studio/b1605def58ef8a0275428376.png"
     }
    },
    "enc": {
@@ -1000,728 +1037,25 @@
       "vae",
       0
      ],
-     "prompt": "Edit this picture. Change only the silver foil hat. A low foil cap sits between the horns. On each side a flap of the foil is folded up over the front of the horn base and crimped around it, with rough torn edges, like foil pinched over the edge of a dish. The hat is homemade from ordinary crumpled silver kitchen foil. His dark fringe still shows on his forehead below the hat. Everything else stays exactly the same: the man's face, eyes, eyebrows, forehead, nose, mouth, skin, long dark shaggy mane, the two thick ridged grey-brown horns with a full curl and tips pointing outward, the two dark horse ears sticking out at the sides of his head below the horns, blue shirt, grey background, light, head position and framing. Exactly two horns and exactly two horse ears, both horse ears clearly visible, no human ears.",
+     "prompt": "Edit the first photograph of the centaur, changing only his human upper body. His face becomes the face of the man of the second picture: thick dark eyebrows, strong nose with wide open nostrils, long face with a long chin, slightly full cheeks and a soft jaw, laughter lines, light stubble, golden yellow eyes, big flat square teeth, a sturdy neck, warm brown skin, with the same amused clever look. He is a little heavy: sturdy neck, rounded shoulders, a soft chest and a small round belly pushing out the front of the shirt. He wears the washed light blue denim shirt with deep folds, stitched seams, a small collar and the top buttons open, its chest pocket on his left side filled with pens and a small circuit board, sleeves rolled to the elbows, hanging loose over the place where the horse body begins. The dark bay horse body, four legs, hooves and long dark tail, his arms and pose, two curled ridged horns, the crumpled tinfoil hat between them, the two dark brown horse ears and the long thick dark hair falling over the sides of the head, his size and place in the picture stay exactly as in the first picture. Realistic photograph, soft light, plain grey background, sharp fine detail, natural skin with pores, no lettering.",
      "negative_prompt": "",
      "resolution": 0,
      "images.image_1": [
       "img1",
       0
-     ]
-    }
-   },
-   "samp": {
-    "class_type": "KSamplerSelect",
-    "inputs": {
-     "sampler_name": "euler"
-    }
-   },
-   "sig": {
-    "class_type": "BasicScheduler",
-    "inputs": {
-     "model": [
-      "unet",
-      0
      ],
-     "scheduler": "simple",
-     "steps": 25,
-     "denoise": 1.0
-    }
-   },
-   "out": {
-    "class_type": "SamplerCustom",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "add_noise": true,
-     "noise_seed": 89341,
-     "cfg": 1.0,
-     "positive": [
-      "enc",
-      0
-     ],
-     "negative": [
-      "enc",
-      1
-     ],
-     "sampler": [
-      "samp",
-      0
-     ],
-     "sigmas": [
-      "sig",
-      0
-     ],
-     "latent_image": [
-      "enc",
-      2
-     ]
-    }
-   },
-   "dec": {
-    "class_type": "VAEDecode",
-    "inputs": {
-     "samples": [
-      "out",
-      0
-     ],
-     "vae": [
-      "vae",
+     "images.image_2": [
+      "img2",
       0
      ]
-    }
-   },
-   "save": {
-    "class_type": "SaveImage",
-    "inputs": {
-     "images": [
-      "dec",
-      0
-     ],
-     "filename_prefix": "artemis_studio/af004/d1-fold-1"
-    }
-   }
-  }
- },
- "d1-messy-2": {
-  "seeds": [
-   89352
-  ],
-  "models": [
-   "qwen3vl_8b_int8_convrot.safetensors",
-   "qwen_image_2.1_int8_convrot.safetensors",
-   "qwen_image_2.1_vae_bf16.safetensors"
-  ],
-  "inputs": [
-   "523652f3918210a64e1c147e5d20907f31d25396c844b1a87277d8dba2176206"
-  ],
-  "outputs": [
-   {
-    "sha256": "4dc5be92353363abc187c3cfd963cb4bb0f7ebdfc8a109037aa5efd8feca9ff6",
-    "pixels": "c02a29a1285fa3f6471199780a3cba291e78b7f156c01806d7d6f196a7ee8283"
-   }
-  ],
-  "comfyui": "0.43.0",
-  "pytorch": "2.14.1+cu130",
-  "workflow": {
-   "unet": {
-    "class_type": "UNETLoader",
-    "inputs": {
-     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
-     "weight_dtype": "default"
-    }
-   },
-   "clip": {
-    "class_type": "CLIPLoader",
-    "inputs": {
-     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
-     "type": "qwen_image",
-     "device": "default"
-    }
-   },
-   "vae": {
-    "class_type": "VAELoader",
-    "inputs": {
-     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
-    }
-   },
-   "img1": {
-    "class_type": "LoadImage",
-    "inputs": {
-     "image": "artemis_studio/523652f3918210a64e1c147e.png"
-    }
-   },
-   "enc": {
-    "class_type": "TextEncodeQwenImage21",
-    "inputs": {
-     "clip": [
-      "clip",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ],
-     "prompt": "Edit this picture. Change only the silver foil hat. A lumpy, badly crumpled foil cap made of several layers sits between the horns, and its loose corners are scrunched tightly around both horn bases by hand, with uneven bunches and points of foil sticking up. The hat is homemade from ordinary crumpled silver kitchen foil. His dark fringe still shows on his forehead below the hat. Everything else stays exactly the same: the man's face, eyes, eyebrows, forehead, nose, mouth, skin, long dark shaggy mane, the two thick ridged grey-brown horns with a full curl and tips pointing outward, the two dark horse ears sticking out at the sides of his head below the horns, blue shirt, grey background, light, head position and framing. Exactly two horns and exactly two horse ears, both horse ears clearly visible, no human ears.",
-     "negative_prompt": "",
-     "resolution": 0,
-     "images.image_1": [
-      "img1",
-      0
-     ]
-    }
-   },
-   "samp": {
-    "class_type": "KSamplerSelect",
-    "inputs": {
-     "sampler_name": "euler"
-    }
-   },
-   "sig": {
-    "class_type": "BasicScheduler",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "scheduler": "simple",
-     "steps": 25,
-     "denoise": 1.0
-    }
-   },
-   "out": {
-    "class_type": "SamplerCustom",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "add_noise": true,
-     "noise_seed": 89352,
-     "cfg": 1.0,
-     "positive": [
-      "enc",
-      0
-     ],
-     "negative": [
-      "enc",
-      1
-     ],
-     "sampler": [
-      "samp",
-      0
-     ],
-     "sigmas": [
-      "sig",
-      0
-     ],
-     "latent_image": [
-      "enc",
-      2
-     ]
-    }
-   },
-   "dec": {
-    "class_type": "VAEDecode",
-    "inputs": {
-     "samples": [
-      "out",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ]
-    }
-   },
-   "save": {
-    "class_type": "SaveImage",
-    "inputs": {
-     "images": [
-      "dec",
-      0
-     ],
-     "filename_prefix": "artemis_studio/af004/d1-messy-2"
-    }
-   }
-  }
- },
- "d1-narrow-1": {
-  "seeds": [
-   89311
-  ],
-  "models": [
-   "qwen3vl_8b_int8_convrot.safetensors",
-   "qwen_image_2.1_int8_convrot.safetensors",
-   "qwen_image_2.1_vae_bf16.safetensors"
-  ],
-  "inputs": [
-   "523652f3918210a64e1c147e5d20907f31d25396c844b1a87277d8dba2176206"
-  ],
-  "outputs": [
-   {
-    "sha256": "1c1a8a9f1effe302de044337ad8caa5a05cd107386c1e697549d4366abc426bf",
-    "pixels": "c600be6b6a9dcc15c216c37e7249949c469909841cd085af2c0fe70115e969dc"
-   }
-  ],
-  "comfyui": "0.43.0",
-  "pytorch": "2.14.1+cu130",
-  "workflow": {
-   "unet": {
-    "class_type": "UNETLoader",
-    "inputs": {
-     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
-     "weight_dtype": "default"
-    }
-   },
-   "clip": {
-    "class_type": "CLIPLoader",
-    "inputs": {
-     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
-     "type": "qwen_image",
-     "device": "default"
-    }
-   },
-   "vae": {
-    "class_type": "VAELoader",
-    "inputs": {
-     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
-    }
-   },
-   "img1": {
-    "class_type": "LoadImage",
-    "inputs": {
-     "image": "artemis_studio/523652f3918210a64e1c147e.png"
-    }
-   },
-   "enc": {
-    "class_type": "TextEncodeQwenImage21",
-    "inputs": {
-     "clip": [
-      "clip",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ],
-     "prompt": "Edit this picture. Change only the silver foil hat. A small low foil cap sits between the horns, and on each side one narrow flat strip of foil, as wide as a finger, loops once around the base of the horn like a strap. The hat is homemade from ordinary crumpled silver kitchen foil. His dark fringe still shows on his forehead below the hat. Everything else stays exactly the same: the man's face, eyes, eyebrows, forehead, nose, mouth, skin, long dark shaggy mane, the two thick ridged grey-brown horns with a full curl and tips pointing outward, the two dark horse ears sticking out at the sides of his head below the horns, blue shirt, grey background, light, head position and framing. Exactly two horns and exactly two horse ears, both horse ears clearly visible, no human ears.",
-     "negative_prompt": "",
-     "resolution": 0,
-     "images.image_1": [
-      "img1",
-      0
-     ]
-    }
-   },
-   "samp": {
-    "class_type": "KSamplerSelect",
-    "inputs": {
-     "sampler_name": "euler"
-    }
-   },
-   "sig": {
-    "class_type": "BasicScheduler",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "scheduler": "simple",
-     "steps": 25,
-     "denoise": 1.0
-    }
-   },
-   "out": {
-    "class_type": "SamplerCustom",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "add_noise": true,
-     "noise_seed": 89311,
-     "cfg": 1.0,
-     "positive": [
-      "enc",
-      0
-     ],
-     "negative": [
-      "enc",
-      1
-     ],
-     "sampler": [
-      "samp",
-      0
-     ],
-     "sigmas": [
-      "sig",
-      0
-     ],
-     "latent_image": [
-      "enc",
-      2
-     ]
-    }
-   },
-   "dec": {
-    "class_type": "VAEDecode",
-    "inputs": {
-     "samples": [
-      "out",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ]
-    }
-   },
-   "save": {
-    "class_type": "SaveImage",
-    "inputs": {
-     "images": [
-      "dec",
-      0
-     ],
-     "filename_prefix": "artemis_studio/af004/d1-narrow-1"
-    }
-   }
-  }
- },
- "d1-spiral-1": {
-  "seeds": [
-   89331
-  ],
-  "models": [
-   "qwen3vl_8b_int8_convrot.safetensors",
-   "qwen_image_2.1_int8_convrot.safetensors",
-   "qwen_image_2.1_vae_bf16.safetensors"
-  ],
-  "inputs": [
-   "523652f3918210a64e1c147e5d20907f31d25396c844b1a87277d8dba2176206"
-  ],
-  "outputs": [
-   {
-    "sha256": "a5bf6577c72ddedf8cea84ee0ac26c78bb71eadb1b6417331a357a4e157af981",
-    "pixels": "05fa7366f18c75400cbe26bd1b154d08242aee72e287cac6de638ab5c4a75c90"
-   }
-  ],
-  "comfyui": "0.43.0",
-  "pytorch": "2.14.1+cu130",
-  "workflow": {
-   "unet": {
-    "class_type": "UNETLoader",
-    "inputs": {
-     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
-     "weight_dtype": "default"
-    }
-   },
-   "clip": {
-    "class_type": "CLIPLoader",
-    "inputs": {
-     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
-     "type": "qwen_image",
-     "device": "default"
-    }
-   },
-   "vae": {
-    "class_type": "VAELoader",
-    "inputs": {
-     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
-    }
-   },
-   "img1": {
-    "class_type": "LoadImage",
-    "inputs": {
-     "image": "artemis_studio/523652f3918210a64e1c147e.png"
-    }
-   },
-   "enc": {
-    "class_type": "TextEncodeQwenImage21",
-    "inputs": {
-     "clip": [
-      "clip",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ],
-     "prompt": "Edit this picture. Change only the silver foil hat. A low rounded foil cap sits between the horns, and on each side a long strip of foil winds up the lower third of the horn in an open spiral, three turns, with horn showing between the turns. The hat is homemade from ordinary crumpled silver kitchen foil. His dark fringe still shows on his forehead below the hat. Everything else stays exactly the same: the man's face, eyes, eyebrows, forehead, nose, mouth, skin, long dark shaggy mane, the two thick ridged grey-brown horns with a full curl and tips pointing outward, the two dark horse ears sticking out at the sides of his head below the horns, blue shirt, grey background, light, head position and framing. Exactly two horns and exactly two horse ears, both horse ears clearly visible, no human ears.",
-     "negative_prompt": "",
-     "resolution": 0,
-     "images.image_1": [
-      "img1",
-      0
-     ]
-    }
-   },
-   "samp": {
-    "class_type": "KSamplerSelect",
-    "inputs": {
-     "sampler_name": "euler"
-    }
-   },
-   "sig": {
-    "class_type": "BasicScheduler",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "scheduler": "simple",
-     "steps": 25,
-     "denoise": 1.0
-    }
-   },
-   "out": {
-    "class_type": "SamplerCustom",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "add_noise": true,
-     "noise_seed": 89331,
-     "cfg": 1.0,
-     "positive": [
-      "enc",
-      0
-     ],
-     "negative": [
-      "enc",
-      1
-     ],
-     "sampler": [
-      "samp",
-      0
-     ],
-     "sigmas": [
-      "sig",
-      0
-     ],
-     "latent_image": [
-      "enc",
-      2
-     ]
-    }
-   },
-   "dec": {
-    "class_type": "VAEDecode",
-    "inputs": {
-     "samples": [
-      "out",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ]
-    }
-   },
-   "save": {
-    "class_type": "SaveImage",
-    "inputs": {
-     "images": [
-      "dec",
-      0
-     ],
-     "filename_prefix": "artemis_studio/af004/d1-spiral-1"
-    }
-   }
-  }
- },
- "d1-twist-2": {
-  "seeds": [
-   89322
-  ],
-  "models": [
-   "qwen3vl_8b_int8_convrot.safetensors",
-   "qwen_image_2.1_int8_convrot.safetensors",
-   "qwen_image_2.1_vae_bf16.safetensors"
-  ],
-  "inputs": [
-   "523652f3918210a64e1c147e5d20907f31d25396c844b1a87277d8dba2176206"
-  ],
-  "outputs": [
-   {
-    "sha256": "05d098e30c1a95b2ea619cd914ad55848d174764b320f7c32d452a773c286300",
-    "pixels": "01be343c52dd674a66d9cb0bc14797badbe47ca5176869fb7093269450bc01a6"
-   }
-  ],
-  "comfyui": "0.43.0",
-  "pytorch": "2.14.1+cu130",
-  "workflow": {
-   "unet": {
-    "class_type": "UNETLoader",
-    "inputs": {
-     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
-     "weight_dtype": "default"
-    }
-   },
-   "clip": {
-    "class_type": "CLIPLoader",
-    "inputs": {
-     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
-     "type": "qwen_image",
-     "device": "default"
-    }
-   },
-   "vae": {
-    "class_type": "VAELoader",
-    "inputs": {
-     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
-    }
-   },
-   "img1": {
-    "class_type": "LoadImage",
-    "inputs": {
-     "image": "artemis_studio/523652f3918210a64e1c147e.png"
-    }
-   },
-   "enc": {
-    "class_type": "TextEncodeQwenImage21",
-    "inputs": {
-     "clip": [
-      "clip",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ],
-     "prompt": "Edit this picture. Change only the silver foil hat. A low rounded foil cap sits between the horns. On each side a piece of foil twisted into a thin rope is wound two times around the base of the horn and its end is twisted tight, like a wire tie. The hat is homemade from ordinary crumpled silver kitchen foil. His dark fringe still shows on his forehead below the hat. Everything else stays exactly the same: the man's face, eyes, eyebrows, forehead, nose, mouth, skin, long dark shaggy mane, the two thick ridged grey-brown horns with a full curl and tips pointing outward, the two dark horse ears sticking out at the sides of his head below the horns, blue shirt, grey background, light, head position and framing. Exactly two horns and exactly two horse ears, both horse ears clearly visible, no human ears.",
-     "negative_prompt": "",
-     "resolution": 0,
-     "images.image_1": [
-      "img1",
-      0
-     ]
-    }
-   },
-   "samp": {
-    "class_type": "KSamplerSelect",
-    "inputs": {
-     "sampler_name": "euler"
-    }
-   },
-   "sig": {
-    "class_type": "BasicScheduler",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "scheduler": "simple",
-     "steps": 25,
-     "denoise": 1.0
-    }
-   },
-   "out": {
-    "class_type": "SamplerCustom",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "add_noise": true,
-     "noise_seed": 89322,
-     "cfg": 1.0,
-     "positive": [
-      "enc",
-      0
-     ],
-     "negative": [
-      "enc",
-      1
-     ],
-     "sampler": [
-      "samp",
-      0
-     ],
-     "sigmas": [
-      "sig",
-      0
-     ],
-     "latent_image": [
-      "enc",
-      2
-     ]
-    }
-   },
-   "dec": {
-    "class_type": "VAEDecode",
-    "inputs": {
-     "samples": [
-      "out",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ]
-    }
-   },
-   "save": {
-    "class_type": "SaveImage",
-    "inputs": {
-     "images": [
-      "dec",
-      0
-     ],
-     "filename_prefix": "artemis_studio/af004/d1-twist-2"
-    }
-   }
-  }
- },
- "f1-3": {
-  "seeds": [
-   85030
-  ],
-  "models": [
-   "qwen3vl_8b_int8_convrot.safetensors",
-   "qwen_image_2.1_int8_convrot.safetensors",
-   "qwen_image_2.1_vae_bf16.safetensors"
-  ],
-  "inputs": [],
-  "outputs": [
-   {
-    "sha256": "8e9c062798cf77373782baa7fd7435bdf829e74ce0741aaf7579df0727ac0b16",
-    "pixels": "14839872cf0d90889e20b3aa00e742a5857ae5b2fc14f1e86321733d91d236cc"
-   },
-   {
-    "sha256": "a88210445f4047e24a1b6fa6428706ea98b707cbffdd6e0385af984127cc2b3b",
-    "pixels": "ef647c917a05349de247197949e8e6fe1a94702ee998e6b8ef23530481e91f5b"
-   }
-  ],
-  "comfyui": "0.43.0",
-  "pytorch": "2.14.1+cu130",
-  "workflow": {
-   "unet": {
-    "class_type": "UNETLoader",
-    "inputs": {
-     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
-     "weight_dtype": "default"
-    }
-   },
-   "clip": {
-    "class_type": "CLIPLoader",
-    "inputs": {
-     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
-     "type": "qwen_image",
-     "device": "default"
-    }
-   },
-   "vae": {
-    "class_type": "VAELoader",
-    "inputs": {
-     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
-    }
-   },
-   "enc": {
-    "class_type": "TextEncodeQwenImage21",
-    "inputs": {
-     "clip": [
-      "clip",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ],
-     "prompt": "Photographic head-and-shoulders portrait of a centaur, a clever middle-aged male technical genius aged about forty-two, seen from the chest up. His face is a natural blend: clearly a person, with an unmistakable horse-like length to the nose and jaw. His head is turned slightly toward the left edge of the picture, his eyes look into the camera, eye-level camera, 85mm lens, head, horns and both shoulders in frame with space above the head. A long face with a wide brow, a long chin, broad flaring nostrils and a long, loose, heavy lower lip. Bright golden-yellow eyes. Two small, tight, dark curled horns like a young ram's grow from the sides of his forehead and curl back close to his head. A homemade hat of crumpled silver kitchen tinfoil, a simple creased cap, is wedged firmly between the two horns. Thick dark brown mane swept back and down his neck. Deep brown skin. Horse ears covered in short dark brown hair, one turned slightly outward. Heavy dark eyebrows. A broad, thick neck, slightly rounded shoulders, not muscular. Expression: quick-witted, vain and a little suspicious, one eyebrow slightly raised, a small knowing half smile that just shows a few big flat square teeth. He wears a plain light blue cotton shirt with an open collar, with coarse hair showing at the throat. No glasses, no monocle, no armour, no weapon, no jewellery, no text. Grounded, believable creature like a real living person photographed in a studio, fine natural skin and hair texture. Plain mid-grey studio background, soft even daylight from the front left. Cinematic realism, sharp focus.",
-     "negative_prompt": "",
-     "resolution": 1024
     }
    },
    "lat": {
     "class_type": "EmptySD3LatentImage",
     "inputs": {
-     "width": 1024,
-     "height": 1312,
-     "batch_size": 2
+     "width": 1344,
+     "height": 1344,
+     "batch_size": 1
     }
    },
    "samp": {
@@ -1750,7 +1084,7 @@
       0
      ],
      "add_noise": true,
-     "noise_seed": 85030,
+     "noise_seed": 102001,
      "cfg": 1.0,
      "positive": [
       "enc",
@@ -1794,300 +1128,14 @@
       "dec",
       0
      ],
-     "filename_prefix": "artemis_studio/af004/f1-3"
+     "filename_prefix": "artemis_studio/af004/b6-front-1"
     }
    }
   }
  },
- "f1-7": {
+ "b6-tq-1": {
   "seeds": [
-   85070
-  ],
-  "models": [
-   "qwen3vl_8b_int8_convrot.safetensors",
-   "qwen_image_2.1_int8_convrot.safetensors",
-   "qwen_image_2.1_vae_bf16.safetensors"
-  ],
-  "inputs": [],
-  "outputs": [
-   {
-    "sha256": "4191b9db7d0f2bee569b438d8876a91fa09cf88bd4c802ce330fb58c21c42259",
-    "pixels": "445ee7d9f5d2c19c186abc413822024918cb9a134db959d18299b6d933aa17e7"
-   },
-   {
-    "sha256": "970d80b2117065d22e6bac75b14a77207dcd995e85e1df07b6af228e15663a70",
-    "pixels": "fe6cd95c3aa3cc601d0de8507e7016ebf243c8e2a8d62271ab6ae27a4aa23015"
-   }
-  ],
-  "comfyui": "0.43.0",
-  "pytorch": "2.14.1+cu130",
-  "workflow": {
-   "unet": {
-    "class_type": "UNETLoader",
-    "inputs": {
-     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
-     "weight_dtype": "default"
-    }
-   },
-   "clip": {
-    "class_type": "CLIPLoader",
-    "inputs": {
-     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
-     "type": "qwen_image",
-     "device": "default"
-    }
-   },
-   "vae": {
-    "class_type": "VAELoader",
-    "inputs": {
-     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
-    }
-   },
-   "enc": {
-    "class_type": "TextEncodeQwenImage21",
-    "inputs": {
-     "clip": [
-      "clip",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ],
-     "prompt": "Photographic head-and-shoulders portrait of a centaur, a clever middle-aged male technical genius aged about forty-two, seen from the chest up. His face is strongly horse-like but still a person's face with human eyes and expression: a long broad nose bridge, wide soft muzzle-like upper lip and short fine hair on the cheeks. It is not a horse's head. His head is turned slightly toward the left edge of the picture, his eyes look into the camera, eye-level camera, 85mm lens, head, horns and both shoulders in frame with space above the head. A long face with a wide brow, a long chin, broad flaring nostrils and a long, loose, heavy lower lip. Bright golden-yellow eyes. Two small, tight, dark curled horns like a young ram's grow from the sides of his forehead and curl back close to his head. A homemade hat of crumpled silver kitchen tinfoil, a simple creased cap, is wedged firmly between the two horns. A dark chocolate-brown mane with a few grey hairs. Dusky brown skin blending into short fine dark brown hair on the cheeks, jaw and neck. Long expressive horse ears. A small pale star-shaped patch of hair on the forehead below the hat. A broad, thick neck, slightly rounded shoulders, not muscular. Expression: quick-witted, vain and a little suspicious, one eyebrow slightly raised, a small knowing half smile that just shows a few big flat square teeth. He wears a plain light blue cotton shirt with an open collar, with coarse hair showing at the throat. No glasses, no monocle, no armour, no weapon, no jewellery, no text. Grounded, believable creature like a real living person photographed in a studio, fine natural skin and hair texture. Plain mid-grey studio background, soft even daylight from the front left. Cinematic realism, sharp focus.",
-     "negative_prompt": "",
-     "resolution": 1024
-    }
-   },
-   "lat": {
-    "class_type": "EmptySD3LatentImage",
-    "inputs": {
-     "width": 1024,
-     "height": 1312,
-     "batch_size": 2
-    }
-   },
-   "samp": {
-    "class_type": "KSamplerSelect",
-    "inputs": {
-     "sampler_name": "euler"
-    }
-   },
-   "sig": {
-    "class_type": "BasicScheduler",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "scheduler": "simple",
-     "steps": 25,
-     "denoise": 1.0
-    }
-   },
-   "out": {
-    "class_type": "SamplerCustom",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "add_noise": true,
-     "noise_seed": 85070,
-     "cfg": 1.0,
-     "positive": [
-      "enc",
-      0
-     ],
-     "negative": [
-      "enc",
-      1
-     ],
-     "sampler": [
-      "samp",
-      0
-     ],
-     "sigmas": [
-      "sig",
-      0
-     ],
-     "latent_image": [
-      "lat",
-      0
-     ]
-    }
-   },
-   "dec": {
-    "class_type": "VAEDecode",
-    "inputs": {
-     "samples": [
-      "out",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ]
-    }
-   },
-   "save": {
-    "class_type": "SaveImage",
-    "inputs": {
-     "images": [
-      "dec",
-      0
-     ],
-     "filename_prefix": "artemis_studio/af004/f1-7"
-    }
-   }
-  }
- },
- "f2-7": {
-  "seeds": [
-   86070
-  ],
-  "models": [
-   "qwen3vl_8b_int8_convrot.safetensors",
-   "qwen_image_2.1_int8_convrot.safetensors",
-   "qwen_image_2.1_vae_bf16.safetensors"
-  ],
-  "inputs": [],
-  "outputs": [
-   {
-    "sha256": "e5dbeae97d7c85b88d8e7b5075bf8125cf477d6856bf0a20317baa6dddf2edbb",
-    "pixels": "2bcce36b9c54f57f1b00b92aa14f169f82ae6858250dd9c3b4bf78a53629c22a"
-   },
-   {
-    "sha256": "d82b0875cb62b00747d95a0b14f6fb10f521a7d315b26baeee4e92a3b86c73cd",
-    "pixels": "2b16d7487fc78a73fe7386e829dedd33e74bc28b52150fc4fb692627f1e9868d"
-   }
-  ],
-  "comfyui": "0.43.0",
-  "pytorch": "2.14.1+cu130",
-  "workflow": {
-   "unet": {
-    "class_type": "UNETLoader",
-    "inputs": {
-     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
-     "weight_dtype": "default"
-    }
-   },
-   "clip": {
-    "class_type": "CLIPLoader",
-    "inputs": {
-     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
-     "type": "qwen_image",
-     "device": "default"
-    }
-   },
-   "vae": {
-    "class_type": "VAELoader",
-    "inputs": {
-     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
-    }
-   },
-   "enc": {
-    "class_type": "TextEncodeQwenImage21",
-    "inputs": {
-     "clip": [
-      "clip",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ],
-     "prompt": "Photographic head-and-shoulders portrait of one man aged about forty-two, a brilliant, eccentric engineer from a fantasy people. He has a dark chocolate-brown look. His head is turned slightly toward the left edge of the picture, his eyes look into the camera, eye-level camera, 85mm lens, head and both shoulders in frame with space above the head. He has a real, believable human face with natural proportions, only unusually long: a wide high brow, a long straight nose with a broad flat bridge and wide open nostrils, long flat cheeks, a long upper lip, a full heavy lower lip and a long chin. The length is very strong: a long heavy lower face that pushes slightly forward, very wide nostrils, and very short fine dark brown hair on the cheeks and jaw, but the mouth, eyes and nose are still those of a man. Golden-yellow eyes. His only ears are two upright pointed horse ears covered in short dark brown hair, set high on the sides of the head behind the horns. Thick mane covers the sides of his head completely where human ears would be. Two small dark ridged horns grow from the top corners of his forehead at the hairline and each curls once, close to the head, like a young ram's. Between the horns sits a small homemade cap of crumpled silver kitchen foil. A dark brown mane with a few grey hairs, falling down the back of his neck. Dusky brown skin. A narrow pale streak in the forelock. A broad thick neck, soft sloping shoulders, an indoor worker's build, not muscular, not a fashion model. Expression: clever, vain and slightly suspicious, one eyebrow raised a little, lips slightly parted in a small smug half smile that shows the edges of big flat square front teeth. He wears a plain light blue cotton shirt with an open collar, coarse body hair at the throat. No glasses, no jewellery, no text. Natural skin with pores, fine lines and small imperfections. Plain mid-grey studio background, soft even daylight from the front left. Grounded cinematic realism, documentary portrait photograph, sharp focus.",
-     "negative_prompt": "",
-     "resolution": 1024
-    }
-   },
-   "lat": {
-    "class_type": "EmptySD3LatentImage",
-    "inputs": {
-     "width": 1024,
-     "height": 1312,
-     "batch_size": 2
-    }
-   },
-   "samp": {
-    "class_type": "KSamplerSelect",
-    "inputs": {
-     "sampler_name": "euler"
-    }
-   },
-   "sig": {
-    "class_type": "BasicScheduler",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "scheduler": "simple",
-     "steps": 25,
-     "denoise": 1.0
-    }
-   },
-   "out": {
-    "class_type": "SamplerCustom",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "add_noise": true,
-     "noise_seed": 86070,
-     "cfg": 1.0,
-     "positive": [
-      "enc",
-      0
-     ],
-     "negative": [
-      "enc",
-      1
-     ],
-     "sampler": [
-      "samp",
-      0
-     ],
-     "sigmas": [
-      "sig",
-      0
-     ],
-     "latent_image": [
-      "lat",
-      0
-     ]
-    }
-   },
-   "dec": {
-    "class_type": "VAEDecode",
-    "inputs": {
-     "samples": [
-      "out",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ]
-    }
-   },
-   "save": {
-    "class_type": "SaveImage",
-    "inputs": {
-     "images": [
-      "dec",
-      0
-     ],
-     "filename_prefix": "artemis_studio/af004/f2-7"
-    }
-   }
-  }
- },
- "f3-6-2": {
-  "seeds": [
-   87062
+   102011
   ],
   "models": [
    "qwen3vl_8b_int8_convrot.safetensors",
@@ -2095,12 +1143,13 @@
    "qwen_image_2.1_vae_bf16.safetensors"
   ],
   "inputs": [
-   "a88210445f4047e24a1b6fa6428706ea98b707cbffdd6e0385af984127cc2b3b"
+   "5a1994828094b5620b2220ed87005379d091f20537e11ad29a91101f5f6f8b81",
+   "b1605def58ef8a02754283766a2de0d325823e14f3238fd9f222ee18b1bc54d5"
   ],
   "outputs": [
    {
-    "sha256": "4b31c52646a66db65d2186a2befcacb604ea903dd7e1598e939223e44327af94",
-    "pixels": "9d3c6d60e6e0489f9c1db41721235be63fb3e69ecb6f0e5aeaa8e6c20110ce68"
+    "sha256": "32645c548924df9f0f5137ba08e7037e31dbb8deddd8c4d948bec1174bbf6e32",
+    "pixels": "44533401399c4577272ef0a4a07b310ecd765c790cd85daffa58e8c605e623c5"
    }
   ],
   "comfyui": "0.43.0",
@@ -2130,7 +1179,13 @@
    "img1": {
     "class_type": "LoadImage",
     "inputs": {
-     "image": "artemis_studio/a88210445f4047e24a1b6fa6.png"
+     "image": "artemis_studio/5a1994828094b5620b2220ed.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b1605def58ef8a0275428376.png"
     }
    },
    "enc": {
@@ -2144,13 +1199,25 @@
       "vae",
       0
      ],
-     "prompt": "The picture shows one centaur man. Make a new photograph of a completely different centaur man of the same people: a different person, a stranger to him, with different skin, hair, brow, eye shape, nose and mouth. Keep the same picture setup: head and shoulders, the same angle, plain grey background, soft light, crumpled silver foil cap between two small dark curled horns, light blue open-collared shirt. Keep the same balance of man and horse: a real person's face, but clearly long like a horse's, with a wide brow, a long broad flat nose bridge, wide open nostrils, a long upper lip, a heavy loose lower lip and a long chin. Bright golden-yellow eyes. He has exactly two ears, both horse ears, at the sides of his head in the same place as in the picture, covered in short hair matching his mane. No human ears anywhere. The new man: Medium brown skin, almost black around the nostrils and lips; a thick glossy black mane; strong flat cheeks; the longest and heaviest nose and jaw of all, the most horse-like, but still a man. He is about forty-two, with an ordinary, slightly soft indoor build and sloping shoulders. Expression: clever, vain, a little suspicious, one eyebrow raised, a small smug smile that shows the edges of big flat square teeth. Real skin with pores and fine lines, documentary portrait photograph, sharp focus. Not a horse's head, not a cartoon, no text.",
+     "prompt": "Edit the first photograph of the centaur, changing only his human upper body. His face becomes the face of the man of the second picture: thick dark eyebrows, strong nose with wide open nostrils, long face with a long chin, slightly full cheeks and a soft jaw, laughter lines, light stubble, golden yellow eyes, big flat square teeth, a sturdy neck, warm brown skin, with the same amused clever look. He is a little heavy: sturdy neck, rounded shoulders, a soft chest and a small round belly pushing out the front of the shirt. He wears the washed light blue denim shirt with deep folds, stitched seams, a small collar and the top buttons open, its chest pocket on his left side filled with pens and a small circuit board, sleeves rolled to the elbows, hanging loose over the place where the horse body begins. The dark bay horse body, four legs, hooves and long dark tail, his arms and pose, two curled ridged horns, the crumpled tinfoil hat between them, the two dark brown horse ears and the long thick dark hair falling over the sides of the head, his size and place in the picture stay exactly as in the first picture. Realistic photograph, soft light, plain grey background, sharp fine detail, natural skin with pores, no lettering.",
      "negative_prompt": "",
      "resolution": 0,
      "images.image_1": [
       "img1",
       0
+     ],
+     "images.image_2": [
+      "img2",
+      0
      ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1344,
+     "height": 1344,
+     "batch_size": 1
     }
    },
    "samp": {
@@ -2179,7 +1246,7 @@
       0
      ],
      "add_noise": true,
-     "noise_seed": 87062,
+     "noise_seed": 102011,
      "cfg": 1.0,
      "positive": [
       "enc",
@@ -2198,8 +1265,8 @@
       0
      ],
      "latent_image": [
-      "enc",
-      2
+      "lat",
+      0
      ]
     }
    },
@@ -2223,7 +1290,633 @@
       "dec",
       0
      ],
-     "filename_prefix": "artemis_studio/af004/f3-6-2"
+     "filename_prefix": "artemis_studio/af004/b6-tq-1"
+    }
+   }
+  }
+ },
+ "b7-back-1": {
+  "seeds": [
+   102831
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "a515c924074c03d3da7739272c36c93e8a77175333351e446100a21d79add98b"
+  ],
+  "outputs": [
+   {
+    "sha256": "82a776be786e974de3881c93eda9f961d69f3e1dd79a448447eb4c0a4b4a2c84",
+    "pixels": "d30976a27ed3a347ca6c490bb56a844a99206e7b02bcb4c110cade6da0c24d59"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/a515c924074c03d3da773927.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph of a centaur seen from behind, changing only his shirt and the build of his human upper body. He faces away from the camera; the back of his head is covered by long thick dark hair. He is a little heavy: sturdy neck, rounded shoulders, a broad soft back and waist. He wears a washed light blue denim shirt with deep folds and stitched seams, with a yoke seam across the back, sleeves rolled to the elbows, hanging loose over the place where the horse body begins. The dark bay horse body, four legs, hooves, long dark tail, his arms and pose, the two curled ridged horns, the crumpled tinfoil hat, the two dark brown horse ears, the long thick dark hair, the direction his head points, his size and place in the picture stay exactly as in the original. Realistic photograph, soft light, plain grey background, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1344,
+     "height": 1344,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102831,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af004/b7-back-1"
+    }
+   }
+  }
+ },
+ "b7-side-1": {
+  "seeds": [
+   102811
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "34aa358948711e18a893c848534b4e17d4ed3c884bf31cd934611232c27920be",
+   "f7191ab6ef276afb79cf8cf0c7aa8ac031174413c0ab6be7eece87039861401b"
+  ],
+  "outputs": [
+   {
+    "sha256": "eacf40718149e9f485bbc51240b813ee274a6efba63c008e658ffe4daaea697a",
+    "pixels": "981d64fac8c814c5713bff334dee5c0986611ab6f40927cea8a59ed8c8607561"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/f7191ab6ef276afb79cf8cf0.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/34aa358948711e18a893c848.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph of the centaur, changing only his human upper body. His head is the head of the second picture, seen in the same side view, looking to the left edge of the picture. He is a little heavy: sturdy neck, rounded shoulders, a soft chest and a small round belly. He wears a washed light blue denim shirt with deep folds and stitched seams, sleeves rolled to the elbows, hanging loose over the place where the horse body begins. The dark bay horse body, four legs, hooves, long dark tail, his arms and pose, the two curled ridged horns, the crumpled tinfoil hat, the two dark brown horse ears, the long thick dark hair, the direction his head points, his size and place in the picture stay exactly as in the first picture. Realistic photograph, soft light, plain grey background, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1344,
+     "height": 1344,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102811,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af004/b7-side-1"
+    }
+   }
+  }
+ },
+ "b7-side-2": {
+  "seeds": [
+   102812
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "34aa358948711e18a893c848534b4e17d4ed3c884bf31cd934611232c27920be",
+   "f7191ab6ef276afb79cf8cf0c7aa8ac031174413c0ab6be7eece87039861401b"
+  ],
+  "outputs": [
+   {
+    "sha256": "4e811ef563b9016e82aca78a768119b83883555125bfa19973d0331462f2f5c5",
+    "pixels": "f043b854984c86f4ad985551ad5946e6a70fffbff509befde9f46130807b3712"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/f7191ab6ef276afb79cf8cf0.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/34aa358948711e18a893c848.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph of the centaur, changing only his human upper body. His head is the head of the second picture, seen in the same side view, looking to the left edge of the picture. He is a little heavy: sturdy neck, rounded shoulders, a soft chest and a small round belly. He wears a washed light blue denim shirt with deep folds and stitched seams, sleeves rolled to the elbows, hanging loose over the place where the horse body begins. The dark bay horse body, four legs, hooves, long dark tail, his arms and pose, the two curled ridged horns, the crumpled tinfoil hat, the two dark brown horse ears, the long thick dark hair, the direction his head points, his size and place in the picture stay exactly as in the first picture. Realistic photograph, soft light, plain grey background, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1344,
+     "height": 1344,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102812,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af004/b7-side-2"
+    }
+   }
+  }
+ },
+ "b7-tqb-1": {
+  "seeds": [
+   102821
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "cdd5563a833052eccfa21130b89d3607ef70975df47c96070547099889ec0b9e"
+  ],
+  "outputs": [
+   {
+    "sha256": "61d7e12b2356a7e4be92929c4a07dfdd006916243b03fb1f4f284c95622a31fc",
+    "pixels": "286ab3f012020e7166a6cef9a8a8ce115f426ccd8d41899f1d3975107a67c337"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/cdd5563a833052eccfa21130.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph of a centaur seen from behind, changing only his shirt and the build of his human upper body. He faces away from the camera; the back of his head is covered by long thick dark hair. He is a little heavy: sturdy neck, rounded shoulders, a broad soft back and waist. He wears a washed light blue denim shirt with deep folds and stitched seams, with a yoke seam across the back, sleeves rolled to the elbows, hanging loose over the place where the horse body begins. The dark bay horse body, four legs, hooves, long dark tail, his arms and pose, the two curled ridged horns, the crumpled tinfoil hat, the two dark brown horse ears, the long thick dark hair, the direction his head points, his size and place in the picture stay exactly as in the original. Realistic photograph, soft light, plain grey background, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1344,
+     "height": 1344,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 102821,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af004/b7-tqb-1"
     }
    }
   }
@@ -2898,755 +2591,7 @@
    }
   }
  },
- "h1-a-1": {
-  "seeds": [
-   88901
-  ],
-  "models": [
-   "qwen3vl_8b_int8_convrot.safetensors",
-   "qwen_image_2.1_int8_convrot.safetensors",
-   "qwen_image_2.1_vae_bf16.safetensors"
-  ],
-  "inputs": [
-   "70a610ddbeb6720b4ba3fb0f74352c4f6f97e2be80325d4c771280afcc6b2629"
-  ],
-  "outputs": [
-   {
-    "sha256": "4072d417647929aa2df95d74063d955b3dd29aae4949052eb404c18ed2749b9f",
-    "pixels": "b5187531896118a1452c639b251392099a747b3626a008269e32c5ddae9611b9"
-   }
-  ],
-  "comfyui": "0.43.0",
-  "pytorch": "2.14.1+cu130",
-  "workflow": {
-   "unet": {
-    "class_type": "UNETLoader",
-    "inputs": {
-     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
-     "weight_dtype": "default"
-    }
-   },
-   "clip": {
-    "class_type": "CLIPLoader",
-    "inputs": {
-     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
-     "type": "qwen_image",
-     "device": "default"
-    }
-   },
-   "vae": {
-    "class_type": "VAELoader",
-    "inputs": {
-     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
-    }
-   },
-   "img1": {
-    "class_type": "LoadImage",
-    "inputs": {
-     "image": "artemis_studio/70a610ddbeb6720b4ba3fb0f.png"
-    }
-   },
-   "enc": {
-    "class_type": "TextEncodeQwenImage21",
-    "inputs": {
-     "clip": [
-      "clip",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ],
-     "prompt": "Edit this picture. Keep the man's face, eyes, eyebrows, forehead, nose, mouth, skin, long dark shaggy mane, blue shirt, grey background, light, head position and framing exactly the same. Change only three things. First, replace the two small round horns with a pair of real, heavy ram-like horns. Each horn rises up from the head, sweeps backwards and outwards, and then curls round so that the tip points forward again: one open full curl. They have thick bases as wide as three fingers, deep rough cross ridges and a matte, weathered grey-brown horn surface, not shiny. They grow out of the thick hair on the top of his head, one on each side, a little behind the hairline, with mane hair falling round their bases. They match in size and shape. Second, move his horse ears: remove both ears from the top of his head and give him one matching pair of horse ears low on the sides of his head, at the height of his eyes, exactly where a man's ears would be. They come out through the mane, point outwards and slightly up and back, long leaf-shaped horse ears with short dark brown hair. Nothing but hair and grey background is where the old ears were. Third, the crumpled silver kitchen foil cap sits on top of his head and fills the space between the two horns, touching the inner side of both horns. Exactly two horns, exactly two ears, no human ears.",
-     "negative_prompt": "",
-     "resolution": 0,
-     "images.image_1": [
-      "img1",
-      0
-     ]
-    }
-   },
-   "samp": {
-    "class_type": "KSamplerSelect",
-    "inputs": {
-     "sampler_name": "euler"
-    }
-   },
-   "sig": {
-    "class_type": "BasicScheduler",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "scheduler": "simple",
-     "steps": 25,
-     "denoise": 1.0
-    }
-   },
-   "out": {
-    "class_type": "SamplerCustom",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "add_noise": true,
-     "noise_seed": 88901,
-     "cfg": 1.0,
-     "positive": [
-      "enc",
-      0
-     ],
-     "negative": [
-      "enc",
-      1
-     ],
-     "sampler": [
-      "samp",
-      0
-     ],
-     "sigmas": [
-      "sig",
-      0
-     ],
-     "latent_image": [
-      "enc",
-      2
-     ]
-    }
-   },
-   "dec": {
-    "class_type": "VAEDecode",
-    "inputs": {
-     "samples": [
-      "out",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ]
-    }
-   },
-   "save": {
-    "class_type": "SaveImage",
-    "inputs": {
-     "images": [
-      "dec",
-      0
-     ],
-     "filename_prefix": "artemis_studio/af004/h1-a-1"
-    }
-   }
-  }
- },
- "h1-b-2": {
-  "seeds": [
-   88912
-  ],
-  "models": [
-   "qwen3vl_8b_int8_convrot.safetensors",
-   "qwen_image_2.1_int8_convrot.safetensors",
-   "qwen_image_2.1_vae_bf16.safetensors"
-  ],
-  "inputs": [
-   "70a610ddbeb6720b4ba3fb0f74352c4f6f97e2be80325d4c771280afcc6b2629"
-  ],
-  "outputs": [
-   {
-    "sha256": "a0cc8df986091740bed3dc75804089fea89733cd3ca64f77cca08ba1c4149063",
-    "pixels": "b9407a395ac5d47ef492ce024b493745b3fef9669a74828b330591d28b14d8d5"
-   }
-  ],
-  "comfyui": "0.43.0",
-  "pytorch": "2.14.1+cu130",
-  "workflow": {
-   "unet": {
-    "class_type": "UNETLoader",
-    "inputs": {
-     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
-     "weight_dtype": "default"
-    }
-   },
-   "clip": {
-    "class_type": "CLIPLoader",
-    "inputs": {
-     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
-     "type": "qwen_image",
-     "device": "default"
-    }
-   },
-   "vae": {
-    "class_type": "VAELoader",
-    "inputs": {
-     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
-    }
-   },
-   "img1": {
-    "class_type": "LoadImage",
-    "inputs": {
-     "image": "artemis_studio/70a610ddbeb6720b4ba3fb0f.png"
-    }
-   },
-   "enc": {
-    "class_type": "TextEncodeQwenImage21",
-    "inputs": {
-     "clip": [
-      "clip",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ],
-     "prompt": "Edit this picture. Keep the man's face, eyes, eyebrows, forehead, nose, mouth, skin, long dark shaggy mane, blue shirt, grey background, light, head position and framing exactly the same. Change only three things. First, replace the two small round horns with a pair of real, heavy ram-like horns. Each horn rises up from the head, sweeps backwards and outwards, then curls down and round beside the head into a strong spiral of one and a half turns, with the tip turned outwards, like the horns of a mature ram. They have thick bases as wide as three fingers, deep rough cross ridges and a matte, weathered grey-brown horn surface, not shiny. They grow out of the thick hair on the top of his head, one on each side, a little behind the hairline, with mane hair falling round their bases. They match in size and shape. Second, move his horse ears: remove both ears from the top of his head and give him one matching pair of horse ears low on the sides of his head, at the height of his eyes, exactly where a man's ears would be. They come out through the mane, point outwards and slightly up and back, long leaf-shaped horse ears with short dark brown hair. Nothing but hair and grey background is where the old ears were. Third, the crumpled silver kitchen foil cap sits on top of his head and fills the space between the two horns, touching the inner side of both horns. Exactly two horns, exactly two ears, no human ears.",
-     "negative_prompt": "",
-     "resolution": 0,
-     "images.image_1": [
-      "img1",
-      0
-     ]
-    }
-   },
-   "samp": {
-    "class_type": "KSamplerSelect",
-    "inputs": {
-     "sampler_name": "euler"
-    }
-   },
-   "sig": {
-    "class_type": "BasicScheduler",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "scheduler": "simple",
-     "steps": 25,
-     "denoise": 1.0
-    }
-   },
-   "out": {
-    "class_type": "SamplerCustom",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "add_noise": true,
-     "noise_seed": 88912,
-     "cfg": 1.0,
-     "positive": [
-      "enc",
-      0
-     ],
-     "negative": [
-      "enc",
-      1
-     ],
-     "sampler": [
-      "samp",
-      0
-     ],
-     "sigmas": [
-      "sig",
-      0
-     ],
-     "latent_image": [
-      "enc",
-      2
-     ]
-    }
-   },
-   "dec": {
-    "class_type": "VAEDecode",
-    "inputs": {
-     "samples": [
-      "out",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ]
-    }
-   },
-   "save": {
-    "class_type": "SaveImage",
-    "inputs": {
-     "images": [
-      "dec",
-      0
-     ],
-     "filename_prefix": "artemis_studio/af004/h1-b-2"
-    }
-   }
-  }
- },
- "k2-4": {
-  "seeds": [
-   88504
-  ],
-  "models": [
-   "qwen3vl_8b_int8_convrot.safetensors",
-   "qwen_image_2.1_int8_convrot.safetensors",
-   "qwen_image_2.1_vae_bf16.safetensors"
-  ],
-  "inputs": [
-   "02a410f38dfa073229fc767fc361a88c96b9cf8563338b6cbb3fab225938c0bc",
-   "58cc6394281a4ef61c71a819e80c09e48ed0114bc693d21bd386fcd3b40bf23e"
-  ],
-  "outputs": [
-   {
-    "sha256": "7bd175e72b565bf511ca92cf3bf0bb1e3d864d48c86cfd2673eef13b264a21d6",
-    "pixels": "e2fd1e85a1649a22ea8bca2cf75e6499d399ab3d7f10c3295469bfaa65148bd8"
-   }
-  ],
-  "comfyui": "0.43.0",
-  "pytorch": "2.14.1+cu130",
-  "workflow": {
-   "unet": {
-    "class_type": "UNETLoader",
-    "inputs": {
-     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
-     "weight_dtype": "default"
-    }
-   },
-   "clip": {
-    "class_type": "CLIPLoader",
-    "inputs": {
-     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
-     "type": "qwen_image",
-     "device": "default"
-    }
-   },
-   "vae": {
-    "class_type": "VAELoader",
-    "inputs": {
-     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
-    }
-   },
-   "img1": {
-    "class_type": "LoadImage",
-    "inputs": {
-     "image": "artemis_studio/02a410f38dfa073229fc767f.png"
-    }
-   },
-   "img2": {
-    "class_type": "LoadImage",
-    "inputs": {
-     "image": "artemis_studio/58cc6394281a4ef61c71a819.png"
-    }
-   },
-   "enc": {
-    "class_type": "TextEncodeQwenImage21",
-    "inputs": {
-     "clip": [
-      "clip",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ],
-     "prompt": "Edit the first picture. Change only two things and keep everything else exactly the same: the same face, golden eyes, nose, mouth, teeth, skin, expression, hair colour, two upright brown horse ears, blue shirt, background, light and framing. First: replace the two large horns with two small, slim, dark brown ridged horns like those in the second picture. Each grows from the top of the forehead at the hairline and curls round once in a small tight closed spiral, lying close against the head. The crumpled silver foil cap stays wedged between them. Behind them show plain grey background and dark mane. Second: remove the human ears completely. Where the human ear shows beside his cheek at the left side of the picture there is only thick dark brown shaggy mane hair hanging down over the side of his face. No skin and no earlobe shows there. His only ears are the two horse ears. Exactly two horns, exactly two ears.",
-     "negative_prompt": "",
-     "resolution": 0,
-     "images.image_1": [
-      "img1",
-      0
-     ],
-     "images.image_2": [
-      "img2",
-      0
-     ]
-    }
-   },
-   "samp": {
-    "class_type": "KSamplerSelect",
-    "inputs": {
-     "sampler_name": "euler"
-    }
-   },
-   "sig": {
-    "class_type": "BasicScheduler",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "scheduler": "simple",
-     "steps": 25,
-     "denoise": 1.0
-    }
-   },
-   "out": {
-    "class_type": "SamplerCustom",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "add_noise": true,
-     "noise_seed": 88504,
-     "cfg": 1.0,
-     "positive": [
-      "enc",
-      0
-     ],
-     "negative": [
-      "enc",
-      1
-     ],
-     "sampler": [
-      "samp",
-      0
-     ],
-     "sigmas": [
-      "sig",
-      0
-     ],
-     "latent_image": [
-      "enc",
-      2
-     ]
-    }
-   },
-   "dec": {
-    "class_type": "VAEDecode",
-    "inputs": {
-     "samples": [
-      "out",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ]
-    }
-   },
-   "save": {
-    "class_type": "SaveImage",
-    "inputs": {
-     "images": [
-      "dec",
-      0
-     ],
-     "filename_prefix": "artemis_studio/af004/k2-4"
-    }
-   }
-  }
- },
- "m1-2-1": {
-  "seeds": [
-   88021
-  ],
-  "models": [
-   "qwen3vl_8b_int8_convrot.safetensors",
-   "qwen_image_2.1_int8_convrot.safetensors",
-   "qwen_image_2.1_vae_bf16.safetensors"
-  ],
-  "inputs": [
-   "4b31c52646a66db65d2186a2befcacb604ea903dd7e1598e939223e44327af94",
-   "e5dbeae97d7c85b88d8e7b5075bf8125cf477d6856bf0a20317baa6dddf2edbb"
-  ],
-  "outputs": [
-   {
-    "sha256": "b159770df50c29ab8bbe9903d7223283d73c53908bed5bf2fb3f0b9462704797",
-    "pixels": "8db4ccc353ee94ebacfaeef93d32ec1fdeb2623b69fcf4c0d658b8606284fbc8"
-   }
-  ],
-  "comfyui": "0.43.0",
-  "pytorch": "2.14.1+cu130",
-  "workflow": {
-   "unet": {
-    "class_type": "UNETLoader",
-    "inputs": {
-     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
-     "weight_dtype": "default"
-    }
-   },
-   "clip": {
-    "class_type": "CLIPLoader",
-    "inputs": {
-     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
-     "type": "qwen_image",
-     "device": "default"
-    }
-   },
-   "vae": {
-    "class_type": "VAELoader",
-    "inputs": {
-     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
-    }
-   },
-   "img1": {
-    "class_type": "LoadImage",
-    "inputs": {
-     "image": "artemis_studio/e5dbeae97d7c85b88d8e7b50.png"
-    }
-   },
-   "img2": {
-    "class_type": "LoadImage",
-    "inputs": {
-     "image": "artemis_studio/4b31c52646a66db65d2186a2.png"
-    }
-   },
-   "enc": {
-    "class_type": "TextEncodeQwenImage21",
-    "inputs": {
-     "clip": [
-      "clip",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ],
-     "prompt": "The first picture shows a centaur man. Keep who he is: his warm medium-tan skin, dark brown shaggy mane, lined forehead, thick brown eyebrows, friendly sly look, head angle, light blue open-collared shirt, plain grey background and soft light. The second picture shows another centaur; use it only as a guide for how a centaur's long face is built, not for his skin colour or identity. Rebuild the first man's face as a real living centaur with much stronger horse features: the middle of his face is drawn out long and pushes gently forward into a short soft muzzle. A very long, broad, flat nose bridge runs down to large, wide-set, flaring horse nostrils with soft darker velvety skin around them. The long upper lip and heavy hanging lower lip are thick and soft like a horse's. Long flat cheeks with a strong rounded jawbone. Very short fine brown hair on the sides of the jaw and neck, bare skin on the brow and cheeks. His eyes are bright golden-yellow and set a little wider apart. He is clean-shaven: no beard, no moustache, so his long chin is plain to see. He has exactly two ears, both upright horse ears covered in short dark brown hair, high on the sides of his head; the mane covers the places where human ears would be, no human ears. Two small dark ridged horns grow from the top of his forehead and each curls round in one tight full curl like a young ram's horn. A crumpled silver foil cap is wedged between the horns. Expression: clever, vain, slightly suspicious, one eyebrow raised, lips parted in a small smug smile that shows big flat square tombstone-like front teeth. Broad thick neck. Halfway between man and horse, with human eyes, eyebrows and forehead. Lifelike, natural anatomy with real skin and hair texture, documentary portrait photograph, sharp focus, no text.",
-     "negative_prompt": "",
-     "resolution": 0,
-     "images.image_1": [
-      "img1",
-      0
-     ],
-     "images.image_2": [
-      "img2",
-      0
-     ]
-    }
-   },
-   "samp": {
-    "class_type": "KSamplerSelect",
-    "inputs": {
-     "sampler_name": "euler"
-    }
-   },
-   "sig": {
-    "class_type": "BasicScheduler",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "scheduler": "simple",
-     "steps": 25,
-     "denoise": 1.0
-    }
-   },
-   "out": {
-    "class_type": "SamplerCustom",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "add_noise": true,
-     "noise_seed": 88021,
-     "cfg": 1.0,
-     "positive": [
-      "enc",
-      0
-     ],
-     "negative": [
-      "enc",
-      1
-     ],
-     "sampler": [
-      "samp",
-      0
-     ],
-     "sigmas": [
-      "sig",
-      0
-     ],
-     "latent_image": [
-      "enc",
-      2
-     ]
-    }
-   },
-   "dec": {
-    "class_type": "VAEDecode",
-    "inputs": {
-     "samples": [
-      "out",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ]
-    }
-   },
-   "save": {
-    "class_type": "SaveImage",
-    "inputs": {
-     "images": [
-      "dec",
-      0
-     ],
-     "filename_prefix": "artemis_studio/af004/m1-2-1"
-    }
-   }
-  }
- },
- "m1-3-1": {
-  "seeds": [
-   88031
-  ],
-  "models": [
-   "qwen3vl_8b_int8_convrot.safetensors",
-   "qwen_image_2.1_int8_convrot.safetensors",
-   "qwen_image_2.1_vae_bf16.safetensors"
-  ],
-  "inputs": [
-   "970d80b2117065d22e6bac75b14a77207dcd995e85e1df07b6af228e15663a70",
-   "e5dbeae97d7c85b88d8e7b5075bf8125cf477d6856bf0a20317baa6dddf2edbb"
-  ],
-  "outputs": [
-   {
-    "sha256": "58cc6394281a4ef61c71a819e80c09e48ed0114bc693d21bd386fcd3b40bf23e",
-    "pixels": "79dc3a8f694f8d66eb70fe3b794a44da136ce490cd8acfd179da52a24bf500d4"
-   }
-  ],
-  "comfyui": "0.43.0",
-  "pytorch": "2.14.1+cu130",
-  "workflow": {
-   "unet": {
-    "class_type": "UNETLoader",
-    "inputs": {
-     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
-     "weight_dtype": "default"
-    }
-   },
-   "clip": {
-    "class_type": "CLIPLoader",
-    "inputs": {
-     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
-     "type": "qwen_image",
-     "device": "default"
-    }
-   },
-   "vae": {
-    "class_type": "VAELoader",
-    "inputs": {
-     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
-    }
-   },
-   "img1": {
-    "class_type": "LoadImage",
-    "inputs": {
-     "image": "artemis_studio/e5dbeae97d7c85b88d8e7b50.png"
-    }
-   },
-   "img2": {
-    "class_type": "LoadImage",
-    "inputs": {
-     "image": "artemis_studio/970d80b2117065d22e6bac75.png"
-    }
-   },
-   "enc": {
-    "class_type": "TextEncodeQwenImage21",
-    "inputs": {
-     "clip": [
-      "clip",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ],
-     "prompt": "The first picture shows a centaur man. Keep who he is: his warm medium-tan skin, dark brown shaggy mane, lined forehead, thick brown eyebrows, friendly sly look, head angle, light blue open-collared shirt, plain grey background and soft light. The second picture shows another centaur; use it only as a guide for how a centaur's long face is built, not for his skin colour or identity. Rebuild the first man's face as a real living centaur with much stronger horse features: a clear, strong muzzle, about half the length of a real horse's, flows smoothly out of a human brow and human eyes. A long, broad, flat nose bridge, large round flaring horse nostrils, a dark velvety nose and mouth, a wide soft horse mouth with a heavy drooping lower lip, a big round horse jawbone and long flat cheeks. Very short sleek brown hair over the muzzle, jaw and neck, bare tan skin on the forehead and around the eyes. His eyes are bright golden-yellow and set a little wider apart. He is clean-shaven: no beard, no moustache, so his long chin is plain to see. He has exactly two ears, both upright horse ears covered in short dark brown hair, high on the sides of his head; the mane covers the places where human ears would be, no human ears. Two small dark ridged horns grow from the top of his forehead and each curls round in one tight full curl like a young ram's horn. A crumpled silver foil cap is wedged between the horns. Expression: clever, vain, slightly suspicious, one eyebrow raised, lips parted in a small smug smile that shows big flat square tombstone-like front teeth. Broad thick neck. More horse than man in the lower face, but the forehead, eyebrows, eyes and expression are a person's. Not a complete horse's head. Lifelike, natural anatomy with real skin and hair texture, documentary portrait photograph, sharp focus, no text.",
-     "negative_prompt": "",
-     "resolution": 0,
-     "images.image_1": [
-      "img1",
-      0
-     ],
-     "images.image_2": [
-      "img2",
-      0
-     ]
-    }
-   },
-   "samp": {
-    "class_type": "KSamplerSelect",
-    "inputs": {
-     "sampler_name": "euler"
-    }
-   },
-   "sig": {
-    "class_type": "BasicScheduler",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "scheduler": "simple",
-     "steps": 25,
-     "denoise": 1.0
-    }
-   },
-   "out": {
-    "class_type": "SamplerCustom",
-    "inputs": {
-     "model": [
-      "unet",
-      0
-     ],
-     "add_noise": true,
-     "noise_seed": 88031,
-     "cfg": 1.0,
-     "positive": [
-      "enc",
-      0
-     ],
-     "negative": [
-      "enc",
-      1
-     ],
-     "sampler": [
-      "samp",
-      0
-     ],
-     "sigmas": [
-      "sig",
-      0
-     ],
-     "latent_image": [
-      "enc",
-      2
-     ]
-    }
-   },
-   "dec": {
-    "class_type": "VAEDecode",
-    "inputs": {
-     "samples": [
-      "out",
-      0
-     ],
-     "vae": [
-      "vae",
-      0
-     ]
-    }
-   },
-   "save": {
-    "class_type": "SaveImage",
-    "inputs": {
-     "images": [
-      "dec",
-      0
-     ],
-     "filename_prefix": "artemis_studio/af004/m1-3-1"
-    }
-   }
-  }
- },
- "up-body-front": {
+ "up2-body-back": {
   "seeds": [
    42
   ],
@@ -3655,12 +2600,12 @@
    "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
   ],
   "inputs": [
-   "8f07f2aaf8115ddd10b0d6b55b10ad28c227f2e4853065d0fdf5c84a1b805030"
+   "82a776be786e974de3881c93eda9f961d69f3e1dd79a448447eb4c0a4b4a2c84"
   ],
   "outputs": [
    {
-    "sha256": "4ce7a9eabed9b31e69e33dee48456a8eb897a9a49edcb554ee3a0c0a89df9201",
-    "pixels": "f73e2b93720666891c89c123fd3237b04c98ebaada66397e77edbaee31c10cf5"
+    "sha256": "1b9817808a7bb768e718b68db5d81beee8db66b9bb169eb073fce9c79bc9dd5e",
+    "pixels": "5bc01756a82196feaba462588446b618c32544e4e5395ca97d63712ad32ccf8f"
    }
   ],
   "comfyui": "0.43.0",
@@ -3669,7 +2614,7 @@
    "img": {
     "class_type": "LoadImage",
     "inputs": {
-     "image": "artemis_studio/8f07f2aaf8115ddd10b0d6b5.png"
+     "image": "artemis_studio/82a776be786e974de3881c93.png"
     }
    },
    "dit": {
@@ -3716,7 +2661,7 @@
       0
      ],
      "seed": 42,
-     "resolution": 2688,
+     "resolution": 2048,
      "max_resolution": 0,
      "batch_size": 1,
      "uniform_batch_size": false,
@@ -3736,12 +2681,12 @@
       "up",
       0
      ],
-     "filename_prefix": "artemis_studio/af004/up-body-front"
+     "filename_prefix": "artemis_studio/af004/up2-body-back"
     }
    }
   }
  },
- "up-body-side": {
+ "up2-body-front": {
   "seeds": [
    42
   ],
@@ -3750,12 +2695,12 @@
    "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
   ],
   "inputs": [
-   "f7191ab6ef276afb79cf8cf0c7aa8ac031174413c0ab6be7eece87039861401b"
+   "5b794e613865f71e4edaa4e0404df4f59f6c7771b62d22a0afbb381a2bf93ae4"
   ],
   "outputs": [
    {
-    "sha256": "bb5db865318ec610053718a1072eb11297fd634582112d21779517eb3b62ec80",
-    "pixels": "a00bf095627e4ddffbceae06db96aa5f2d3cc9ad50a05f5700e9c739dd8d67a2"
+    "sha256": "2ea44ad9232d5b3d06794a9be7d606073e1481f312e0084654f33f7819938f09",
+    "pixels": "e1fa37af0aa22606b2a042c49ccdd5f0d9ce7e86a12ef6b0212d3f2e67c60b6c"
    }
   ],
   "comfyui": "0.43.0",
@@ -3764,7 +2709,7 @@
    "img": {
     "class_type": "LoadImage",
     "inputs": {
-     "image": "artemis_studio/f7191ab6ef276afb79cf8cf0.png"
+     "image": "artemis_studio/5b794e613865f71e4edaa4e0.png"
     }
    },
    "dit": {
@@ -3811,7 +2756,7 @@
       0
      ],
      "seed": 42,
-     "resolution": 2688,
+     "resolution": 2048,
      "max_resolution": 0,
      "batch_size": 1,
      "uniform_batch_size": false,
@@ -3831,12 +2776,12 @@
       "up",
       0
      ],
-     "filename_prefix": "artemis_studio/af004/up-body-side"
+     "filename_prefix": "artemis_studio/af004/up2-body-front"
     }
    }
   }
  },
- "up-body-tq": {
+ "up2-body-side": {
   "seeds": [
    42
   ],
@@ -3845,12 +2790,12 @@
    "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
   ],
   "inputs": [
-   "d032eb99175bd511c67053cf184bce247f3116e7c530d8a66dc619a5fcd51b4e"
+   "a01a9de8c604ee08dd3e82aad1e632a7807be2d9747326d1bb6732c14c634e79"
   ],
   "outputs": [
    {
-    "sha256": "8c0bc3593ce2629a1bcd3d4f86648a72ce1d059980d8ef74b5ca1d745594db9e",
-    "pixels": "562729cdf808f62cdb4903e55ed819baf936138ca4fd36a409762812b2d0cf1b"
+    "sha256": "34b6a270327ba041483cd3221c5d296dd5879cc47e5767b10fa735a1c70017e3",
+    "pixels": "b0929411639ca25b1a1a7047936a63f79181e2ed9055a5e343eb6a484011c7b6"
    }
   ],
   "comfyui": "0.43.0",
@@ -3859,7 +2804,7 @@
    "img": {
     "class_type": "LoadImage",
     "inputs": {
-     "image": "artemis_studio/d032eb99175bd511c67053cf.png"
+     "image": "artemis_studio/a01a9de8c604ee08dd3e82aa.png"
     }
    },
    "dit": {
@@ -3906,7 +2851,7 @@
       0
      ],
      "seed": 42,
-     "resolution": 2688,
+     "resolution": 2048,
      "max_resolution": 0,
      "batch_size": 1,
      "uniform_batch_size": false,
@@ -3926,12 +2871,12 @@
       "up",
       0
      ],
-     "filename_prefix": "artemis_studio/af004/up-body-tq"
+     "filename_prefix": "artemis_studio/af004/up2-body-side"
     }
    }
   }
  },
- "up-body-tqb": {
+ "up2-body-tq": {
   "seeds": [
    42
   ],
@@ -3940,12 +2885,12 @@
    "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
   ],
   "inputs": [
-   "cdd5563a833052eccfa21130b89d3607ef70975df47c96070547099889ec0b9e"
+   "32645c548924df9f0f5137ba08e7037e31dbb8deddd8c4d948bec1174bbf6e32"
   ],
   "outputs": [
    {
-    "sha256": "ea69c948c0977a2289d41fcbd85213d2f1a4866234d5e18a5404f70f0f0df297",
-    "pixels": "1d91d28446c99009304848997b5c11b8df47f84ba9313018bb9d7c18ff8660d6"
+    "sha256": "fd95db75690fc03428f8b53d771880bc3e8b8165b8fccdcd7ba8057de7d33b51",
+    "pixels": "fb9f63383cbec3fddbb8092e5955310e1d7f76645474d90f04db2b3571bfbcb3"
    }
   ],
   "comfyui": "0.43.0",
@@ -3954,7 +2899,7 @@
    "img": {
     "class_type": "LoadImage",
     "inputs": {
-     "image": "artemis_studio/cdd5563a833052eccfa21130.png"
+     "image": "artemis_studio/32645c548924df9f0f5137ba.png"
     }
    },
    "dit": {
@@ -4001,7 +2946,7 @@
       0
      ],
      "seed": 42,
-     "resolution": 2688,
+     "resolution": 2048,
      "max_resolution": 0,
      "batch_size": 1,
      "uniform_batch_size": false,
@@ -4021,7 +2966,102 @@
       "up",
       0
      ],
-     "filename_prefix": "artemis_studio/af004/up-body-tqb"
+     "filename_prefix": "artemis_studio/af004/up2-body-tq"
+    }
+   }
+  }
+ },
+ "up2-body-tqb": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "61d7e12b2356a7e4be92929c4a07dfdd006916243b03fb1f4f284c95622a31fc"
+  ],
+  "outputs": [
+   {
+    "sha256": "4733eae506a1be002c0b8d996f1d4906259cb42e5b95e850fbae48c9b69db542",
+    "pixels": "617b2aa11eb74446d4ad9ce300462fa1328c8b3f88089672d7630b2cfdb5163f"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/61d7e12b2356a7e4be92929c.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af004/up2-body-tqb"
     }
    }
   }
@@ -4169,9 +3209,9 @@
    }
   }
  },
- "v3-front-2": {
+ "v4-back-1": {
   "seeds": [
-   89502
+   101941
   ],
   "models": [
    "qwen3vl_8b_int8_convrot.safetensors",
@@ -4179,12 +3219,13 @@
    "qwen_image_2.1_vae_bf16.safetensors"
   ],
   "inputs": [
-   "cc6acdc7d59db7ec1e5f1e2bdf74f04ff95e3df4ac10debe12f1948cdb9ceb40"
+   "2bd952a99a45f4bada96b52891801c086a8b23b72e9d2fa656a2383fc224afe9",
+   "b1605def58ef8a02754283766a2de0d325823e14f3238fd9f222ee18b1bc54d5"
   ],
   "outputs": [
    {
-    "sha256": "e11d8883143303a345e294e9a668f1413a19e9562ccc779fb662f03a00cba144",
-    "pixels": "365c823204d4c80766e68703fd88919a8024bdfe609fc7e4563af268f69e28a0"
+    "sha256": "b0de6c86da200708e5285d4cfa9421aab14c784fcf1bc09319d3b91c1b0b58c8",
+    "pixels": "ed6d9feca0ff26d8bd28f1629c0f8cdb87ec1ef4a29e6267771aee4d64feb289"
    }
   ],
   "comfyui": "0.43.0",
@@ -4214,7 +3255,13 @@
    "img1": {
     "class_type": "LoadImage",
     "inputs": {
-     "image": "artemis_studio/cc6acdc7d59db7ec1e5f1e2b.png"
+     "image": "artemis_studio/2bd952a99a45f4bada96b528.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b1605def58ef8a0275428376.png"
     }
    },
    "enc": {
@@ -4228,13 +3275,25 @@
       "vae",
       0
      ],
-     "prompt": "Turn the man so that he faces the camera exactly straight on, head upright and level, his face symmetrical, both horse ears and both horns visible, looking into the camera. Calm, clever, slightly smug expression, lips closed. He is exactly the same centaur man of about forty-two: the same long face, wide lined brow, thick brown eyebrows, golden-yellow eyes, the same long straight nose with broad open nostrils, long upper lip, full lips, big flat square teeth and long broad chin, the same warm brown skin, clean-shaven, the same shaggy dark brown mane, the same matching pair of long dark brown horse ears low on the sides of his head at eye height, sticking out sideways through the mane below the horns, the same two thick ridged grey-brown ram-like horns that rise from the top of his head, sweep back and out and make one full curl with the tips pointing outward, the same small messy hat of crumpled silver kitchen foil squeezed between the two horns, with scrunched points at each side, the fronts of the horns completely bare with no foil on them, the same broad neck and light blue open-collared cotton shirt. Exactly two horns and exactly two ears, no human ears. Same head size and framing, same soft lighting, the same smooth plain mid-grey studio background. Clean sharp realistic photograph, natural skin texture, no grain.",
+     "prompt": "Edit the first photograph, seen from behind, changing only the man's shirt and build: he has a sturdy neck and rounded shoulders and wears the washed light blue denim shirt with deep folds of the second picture, with a yoke seam and deep folds across the back. The two curled ridged horns, the crumpled tinfoil hat between them, the two dark brown horse ears and the long thick dark hair falling over the sides of the head, the head position, direction and size in the picture stay exactly as in the first picture. Realistic photograph, soft light, plain grey background, sharp fine detail, natural skin with pores, no lettering.",
      "negative_prompt": "",
      "resolution": 0,
      "images.image_1": [
       "img1",
       0
+     ],
+     "images.image_2": [
+      "img2",
+      0
      ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
     }
    },
    "samp": {
@@ -4263,7 +3322,7 @@
       0
      ],
      "add_noise": true,
-     "noise_seed": 89502,
+     "noise_seed": 101941,
      "cfg": 1.0,
      "positive": [
       "enc",
@@ -4282,8 +3341,8 @@
       0
      ],
      "latent_image": [
-      "enc",
-      2
+      "lat",
+      0
      ]
     }
    },
@@ -4307,14 +3366,14 @@
       "dec",
       0
      ],
-     "filename_prefix": "artemis_studio/af004/v3-front-2"
+     "filename_prefix": "artemis_studio/af004/v4-back-1"
     }
    }
   }
  },
- "v3-side-l-1": {
+ "v4-left-1": {
   "seeds": [
-   89521
+   101921
   ],
   "models": [
    "qwen3vl_8b_int8_convrot.safetensors",
@@ -4322,12 +3381,13 @@
    "qwen_image_2.1_vae_bf16.safetensors"
   ],
   "inputs": [
-   "cc6acdc7d59db7ec1e5f1e2bdf74f04ff95e3df4ac10debe12f1948cdb9ceb40"
+   "b1605def58ef8a02754283766a2de0d325823e14f3238fd9f222ee18b1bc54d5",
+   "fdc2d0f2c3d176019cdfac643849e9ef59a5b589597d948afb45a3762baaf051"
   ],
   "outputs": [
    {
-    "sha256": "354ae83ba88f1021d8df5cceac5d5c59efcd6a16e7862815fb4e0be43e8cd5ce",
-    "pixels": "d1a6a586be429a268ea697a4aaab6047b6004fb4ba5f2c49ae3171b01f1bb40b"
+    "sha256": "34aa358948711e18a893c848534b4e17d4ed3c884bf31cd934611232c27920be",
+    "pixels": "67e21360e016edc2ffd25ca3d0a9497b75fb6519edd48852dfc9e5c2b1512ca6"
    }
   ],
   "comfyui": "0.43.0",
@@ -4357,7 +3417,13 @@
    "img1": {
     "class_type": "LoadImage",
     "inputs": {
-     "image": "artemis_studio/cc6acdc7d59db7ec1e5f1e2b.png"
+     "image": "artemis_studio/fdc2d0f2c3d176019cdfac64.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b1605def58ef8a0275428376.png"
     }
    },
    "enc": {
@@ -4371,13 +3437,25 @@
       "vae",
       0
      ],
-     "prompt": "Turn the man into an exact side profile, his face pointing to the left side of the picture. Calm, clever, slightly smug expression, lips closed. A strict ninety-degree profile: only the near eye, near eyebrow, near horn and near horse ear are seen clearly, nothing of the far eye or far lashes. Level chin. In outline the face is long, the nose long and straight with a broad nostril, a long upper lip, a full lower lip and a long chin. No muzzle. He is exactly the same centaur man of about forty-two: the same long face, wide lined brow, thick brown eyebrows, golden-yellow eyes, the same long straight nose with broad open nostrils, long upper lip, full lips, big flat square teeth and long broad chin, the same warm brown skin, clean-shaven, the same shaggy dark brown mane, the same matching pair of long dark brown horse ears low on the sides of his head at eye height, sticking out sideways through the mane below the horns, the same two thick ridged grey-brown ram-like horns that rise from the top of his head, sweep back and out and make one full curl with the tips pointing outward, the same small messy hat of crumpled silver kitchen foil squeezed between the two horns, with scrunched points at each side, the fronts of the horns completely bare with no foil on them, the same broad neck and light blue open-collared cotton shirt. Exactly two horns and exactly two ears, no human ears. Same head size and framing, same soft lighting, the same smooth plain mid-grey studio background. Clean sharp realistic photograph, natural skin texture, no grain.",
+     "prompt": "Edit the first photograph, changing only the man's face, neck and shirt. He becomes the man of the second picture: thick dark eyebrows, strong nose with wide open nostrils, long face with a long chin, slightly full cheeks and a soft jaw, laughter lines, light stubble, golden yellow eyes, big flat square teeth, a sturdy neck, warm brown skin, with the same amused clever look, seen from exactly the angle of the first picture. He wears the washed light blue denim shirt with deep folds, stitched seams, a small collar and the top buttons open. The two curled ridged horns, the crumpled tinfoil hat between them, the two dark brown horse ears and the long thick dark hair falling over the sides of the head, the head position, direction and size in the picture stay exactly as in the first picture. Realistic photograph, soft light, plain grey background, sharp fine detail, natural skin with pores, no lettering.",
      "negative_prompt": "",
      "resolution": 0,
      "images.image_1": [
       "img1",
       0
+     ],
+     "images.image_2": [
+      "img2",
+      0
      ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
     }
    },
    "samp": {
@@ -4406,7 +3484,7 @@
       0
      ],
      "add_noise": true,
-     "noise_seed": 89521,
+     "noise_seed": 101921,
      "cfg": 1.0,
      "positive": [
       "enc",
@@ -4425,8 +3503,8 @@
       0
      ],
      "latent_image": [
-      "enc",
-      2
+      "lat",
+      0
      ]
     }
    },
@@ -4450,14 +3528,14 @@
       "dec",
       0
      ],
-     "filename_prefix": "artemis_studio/af004/v3-side-l-1"
+     "filename_prefix": "artemis_studio/af004/v4-left-1"
     }
    }
   }
  },
- "x3-annoyed": {
+ "v4-tql-1": {
   "seeds": [
-   89605
+   101911
   ],
   "models": [
    "qwen3vl_8b_int8_convrot.safetensors",
@@ -4465,12 +3543,13 @@
    "qwen_image_2.1_vae_bf16.safetensors"
   ],
   "inputs": [
-   "cc6acdc7d59db7ec1e5f1e2bdf74f04ff95e3df4ac10debe12f1948cdb9ceb40"
+   "b1605def58ef8a02754283766a2de0d325823e14f3238fd9f222ee18b1bc54d5",
+   "c4a20b9fb37e6d3ace947bc99afd8efdf73b3a132b580d794b69a73457ae1ee9"
   ],
   "outputs": [
    {
-    "sha256": "274e92fb0423218fff2212c7eab869fd15cfdb48041aba997259379c7c512d78",
-    "pixels": "e4233039b4e33a6350dc0d780a2c02016ef339cccf9eef94f96bce8df4ccf340"
+    "sha256": "22755a88c20d4271fa658a2f36fdbe95057ff6be69271eaf2276d9771af88abc",
+    "pixels": "764eb3b9a146c8a2d98d0fc56a189a0fe622661b5cd5bc4bfadfaf772a1a83ce"
    }
   ],
   "comfyui": "0.43.0",
@@ -4500,7 +3579,13 @@
    "img1": {
     "class_type": "LoadImage",
     "inputs": {
-     "image": "artemis_studio/cc6acdc7d59db7ec1e5f1e2b.png"
+     "image": "artemis_studio/c4a20b9fb37e6d3ace947bc9.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b1605def58ef8a0275428376.png"
     }
    },
    "enc": {
@@ -4514,13 +3599,25 @@
       "vae",
       0
      ],
-     "prompt": "Change only the facial expression of the centaur man in the picture: annoyed and snorting, eyebrows lowered, nostrils flared wide, teeth gritted and showing, ears flattened back. Change nothing else: the same head position, long face shape, nose size, chin, skin colour, mane, big curled horns, ears at the sides of the head, foil hat, golden eyes, shirt, framing, lighting and plain grey background. Exactly two horns and two horse ears, no human ears. Clean sharp realistic photograph, natural skin texture, no grain.",
+     "prompt": "Edit the first photograph, changing only the man's face, neck and shirt. He becomes the man of the second picture: thick dark eyebrows, strong nose with wide open nostrils, long face with a long chin, slightly full cheeks and a soft jaw, laughter lines, light stubble, golden yellow eyes, big flat square teeth, a sturdy neck, warm brown skin, with the same amused clever look, seen from exactly the angle of the first picture. He wears the washed light blue denim shirt with deep folds, stitched seams, a small collar and the top buttons open, its chest pocket on his left side filled with pens and a small circuit board. The two curled ridged horns, the crumpled tinfoil hat between them, the two dark brown horse ears and the long thick dark hair falling over the sides of the head, the head position, direction and size in the picture stay exactly as in the first picture. Realistic photograph, soft light, plain grey background, sharp fine detail, natural skin with pores, no lettering.",
      "negative_prompt": "",
      "resolution": 0,
      "images.image_1": [
       "img1",
       0
+     ],
+     "images.image_2": [
+      "img2",
+      0
      ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
     }
    },
    "samp": {
@@ -4549,7 +3646,7 @@
       0
      ],
      "add_noise": true,
-     "noise_seed": 89605,
+     "noise_seed": 101911,
      "cfg": 1.0,
      "positive": [
       "enc",
@@ -4568,8 +3665,8 @@
       0
      ],
      "latent_image": [
-      "enc",
-      2
+      "lat",
+      0
      ]
     }
    },
@@ -4593,14 +3690,14 @@
       "dec",
       0
      ],
-     "filename_prefix": "artemis_studio/af004/x3-annoyed"
+     "filename_prefix": "artemis_studio/af004/v4-tql-1"
     }
    }
   }
  },
- "x3-pout": {
+ "v5-front-1": {
   "seeds": [
-   89602
+   102801
   ],
   "models": [
    "qwen3vl_8b_int8_convrot.safetensors",
@@ -4608,12 +3705,12 @@
    "qwen_image_2.1_vae_bf16.safetensors"
   ],
   "inputs": [
-   "cc6acdc7d59db7ec1e5f1e2bdf74f04ff95e3df4ac10debe12f1948cdb9ceb40"
+   "b1605def58ef8a02754283766a2de0d325823e14f3238fd9f222ee18b1bc54d5"
   ],
   "outputs": [
    {
-    "sha256": "94d2550dec3abfad64acf59235831274ae536b784e2e011bf428c2d0c3cd6cae",
-    "pixels": "3e91e046419b235fc4b8c5b4f7e58b07119383c8a0230cbfcfb4dff5f68dd3f4"
+    "sha256": "6f0ea2e083d371331eb741cc17fdc3a0149eb74c4b4a9498a03ac53eb1bb8c93",
+    "pixels": "24bbeaafa72d6d828736bfc84573621fda938e47978fb33ed814ff8e593404cc"
    }
   ],
   "comfyui": "0.43.0",
@@ -4643,7 +3740,7 @@
    "img1": {
     "class_type": "LoadImage",
     "inputs": {
-     "image": "artemis_studio/cc6acdc7d59db7ec1e5f1e2b.png"
+     "image": "artemis_studio/b1605def58ef8a0275428376.png"
     }
    },
    "enc": {
@@ -4657,13 +3754,21 @@
       "vae",
       0
      ],
-     "prompt": "Change only the facial expression of the centaur man in the picture: sulking, his long heavy lower lip pushed far out and hanging down towards his chin, eyebrows drawn together, offended eyes. Change nothing else: the same head position, long face shape, nose size, chin, skin colour, mane, big curled horns, ears at the sides of the head, foil hat, golden eyes, shirt, framing, lighting and plain grey background. Exactly two horns and two horse ears, no human ears. Clean sharp realistic photograph, natural skin texture, no grain.",
+     "prompt": "Turn the camera around this man: head and shoulders seen exactly from the front, head upright and level, face pointing straight at the camera, both eyes at the same height, both horns and both ears equally visible. Exactly the same man: same long face, thick dark eyebrows, strong nose, golden yellow eyes, big flat teeth, laughter lines, light stubble, skin, the same amused clever look, the same horns, tinfoil hat, horse ears, long dark hair and denim shirt with the filled pocket. Realistic photograph, soft light, plain grey background, sharp fine detail, no lettering.",
      "negative_prompt": "",
      "resolution": 0,
      "images.image_1": [
       "img1",
       0
      ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
     }
    },
    "samp": {
@@ -4692,7 +3797,7 @@
       0
      ],
      "add_noise": true,
-     "noise_seed": 89602,
+     "noise_seed": 102801,
      "cfg": 1.0,
      "positive": [
       "enc",
@@ -4711,8 +3816,8 @@
       0
      ],
      "latent_image": [
-      "enc",
-      2
+      "lat",
+      0
      ]
     }
    },
@@ -4736,14 +3841,14 @@
       "dec",
       0
      ],
-     "filename_prefix": "artemis_studio/af004/x3-pout"
+     "filename_prefix": "artemis_studio/af004/v5-front-1"
     }
    }
   }
  },
- "x3-smug": {
+ "v5-tqb-1": {
   "seeds": [
-   89600
+   102841
   ],
   "models": [
    "qwen3vl_8b_int8_convrot.safetensors",
@@ -4751,12 +3856,12 @@
    "qwen_image_2.1_vae_bf16.safetensors"
   ],
   "inputs": [
-   "cc6acdc7d59db7ec1e5f1e2bdf74f04ff95e3df4ac10debe12f1948cdb9ceb40"
+   "b0de6c86da200708e5285d4cfa9421aab14c784fcf1bc09319d3b91c1b0b58c8"
   ],
   "outputs": [
    {
-    "sha256": "e9ed5df9436a97c697289f962b8acd16c4e6b85bb2d8c87fb4cf2f5fc2b94be0",
-    "pixels": "ebfe935a394da723988473d56b342182c6be0f94f123690aed4bd0c2d50b3f68"
+    "sha256": "d14f6821ef402f4d122e01a112b4727e87b6259707b7a18362e529f2f1854672",
+    "pixels": "eb6dcba26e5e766f946cc9fb3ee98edd9f80b625c3c39d0dc6a1b868d278eb14"
    }
   ],
   "comfyui": "0.43.0",
@@ -4786,7 +3891,7 @@
    "img1": {
     "class_type": "LoadImage",
     "inputs": {
-     "image": "artemis_studio/cc6acdc7d59db7ec1e5f1e2b.png"
+     "image": "artemis_studio/b0de6c86da200708e5285d4c.png"
     }
    },
    "enc": {
@@ -4800,13 +3905,21 @@
       "vae",
       0
      ],
-     "prompt": "Change only the facial expression of the centaur man in the picture: very pleased with himself, a wide smug grin showing big flat square teeth, one eyebrow raised, eyes half closed. Change nothing else: the same head position, long face shape, nose size, chin, skin colour, mane, big curled horns, ears at the sides of the head, foil hat, golden eyes, shirt, framing, lighting and plain grey background. Exactly two horns and two horse ears, no human ears. Clean sharp realistic photograph, natural skin texture, no grain.",
+     "prompt": "Turn the camera around this man, now seen from behind and a little from his left: the back of his head with long thick dark hair, one horn, one horse ear and the tinfoil hat clearly visible, his face turned away from the camera. Same light blue denim shirt with a yoke seam, same light and background. Realistic photograph, soft light, plain grey background, sharp fine detail, no lettering.",
      "negative_prompt": "",
      "resolution": 0,
      "images.image_1": [
       "img1",
       0
      ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
     }
    },
    "samp": {
@@ -4835,7 +3948,7 @@
       0
      ],
      "add_noise": true,
-     "noise_seed": 89600,
+     "noise_seed": 102841,
      "cfg": 1.0,
      "positive": [
       "enc",
@@ -4854,8 +3967,8 @@
       0
      ],
      "latent_image": [
-      "enc",
-      2
+      "lat",
+      0
      ]
     }
    },
@@ -4879,14 +3992,14 @@
       "dec",
       0
      ],
-     "filename_prefix": "artemis_studio/af004/x3-smug"
+     "filename_prefix": "artemis_studio/af004/v5-tqb-1"
     }
    }
   }
  },
- "x3-surprised": {
+ "x4-annoyed": {
   "seeds": [
-   89603
+   101965
   ],
   "models": [
    "qwen3vl_8b_int8_convrot.safetensors",
@@ -4894,12 +4007,12 @@
    "qwen_image_2.1_vae_bf16.safetensors"
   ],
   "inputs": [
-   "cc6acdc7d59db7ec1e5f1e2bdf74f04ff95e3df4ac10debe12f1948cdb9ceb40"
+   "b1605def58ef8a02754283766a2de0d325823e14f3238fd9f222ee18b1bc54d5"
   ],
   "outputs": [
    {
-    "sha256": "e2ce1cc32dc907ed58febae5c58c0c2394d64a1a40d45d86dcabf537fa65ff6c",
-    "pixels": "edaf7ff2a40cd0e8db7b9cab09f23fc63f6916953714508efdf3c331cd66354c"
+    "sha256": "408939940e83825c9a5a2973f8f88e5584bb7eb0ee9c8bfa3932d1c6bb45b743",
+    "pixels": "6617ae986d947c3d64b9b7c7b25f79869d29af2b9e788b3c6b5c9e015099a363"
    }
   ],
   "comfyui": "0.43.0",
@@ -4929,7 +4042,7 @@
    "img1": {
     "class_type": "LoadImage",
     "inputs": {
-     "image": "artemis_studio/cc6acdc7d59db7ec1e5f1e2b.png"
+     "image": "artemis_studio/b1605def58ef8a0275428376.png"
     }
    },
    "enc": {
@@ -4943,13 +4056,21 @@
       "vae",
       0
      ],
-     "prompt": "Change only the facial expression of the centaur man in the picture: real surprise, both eyebrows high, golden eyes wide, lips parted a little, ears pricked up. Change nothing else: the same head position, long face shape, nose size, chin, skin colour, mane, big curled horns, ears at the sides of the head, foil hat, golden eyes, shirt, framing, lighting and plain grey background. Exactly two horns and two horse ears, no human ears. Clean sharp realistic photograph, natural skin texture, no grain.",
+     "prompt": "Edit this photograph, changing only the man's facial expression: he looks annoyed: brows drawn down, nostrils flared, big teeth clenched. He is exactly the same man with the same face shape, eyebrows, nose, golden eyes, skin, build and shirt with the filled pocket. The two curled ridged horns, the crumpled tinfoil hat between them, the two dark brown horse ears and the long thick dark hair falling over the sides of the head, the head position and size in the picture stay exactly the same. Realistic photograph, soft light, plain grey background, sharp fine detail, natural skin with pores, no lettering.",
      "negative_prompt": "",
      "resolution": 0,
      "images.image_1": [
       "img1",
       0
      ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
     }
    },
    "samp": {
@@ -4978,7 +4099,7 @@
       0
      ],
      "add_noise": true,
-     "noise_seed": 89603,
+     "noise_seed": 101965,
      "cfg": 1.0,
      "positive": [
       "enc",
@@ -4997,8 +4118,8 @@
       0
      ],
      "latent_image": [
-      "enc",
-      2
+      "lat",
+      0
      ]
     }
    },
@@ -5022,14 +4143,14 @@
       "dec",
       0
      ],
-     "filename_prefix": "artemis_studio/af004/x3-surprised"
+     "filename_prefix": "artemis_studio/af004/x4-annoyed"
     }
    }
   }
  },
- "x3-suspicious": {
+ "x4-smug": {
   "seeds": [
-   89601
+   101960
   ],
   "models": [
    "qwen3vl_8b_int8_convrot.safetensors",
@@ -5037,12 +4158,12 @@
    "qwen_image_2.1_vae_bf16.safetensors"
   ],
   "inputs": [
-   "cc6acdc7d59db7ec1e5f1e2bdf74f04ff95e3df4ac10debe12f1948cdb9ceb40"
+   "b1605def58ef8a02754283766a2de0d325823e14f3238fd9f222ee18b1bc54d5"
   ],
   "outputs": [
    {
-    "sha256": "2f249617e74aa7f2eeb95c6eb26e6b352ca408ec74e70e48521763a1540d954d",
-    "pixels": "c51ed1f1f114f417b5d5e5293b79a156f8ddbc19aacb7b42d5c32ea5ade6a745"
+    "sha256": "3a3a42bec4bfc1bc7aba31541c726cadebc0d74117f74ddb88f3926d68d6bb55",
+    "pixels": "aee9c5c6aa7c080c1b8fde0466f41a2bf18f61d3b3f9ca6fc09a0e48d8be941d"
    }
   ],
   "comfyui": "0.43.0",
@@ -5072,7 +4193,7 @@
    "img1": {
     "class_type": "LoadImage",
     "inputs": {
-     "image": "artemis_studio/cc6acdc7d59db7ec1e5f1e2b.png"
+     "image": "artemis_studio/b1605def58ef8a0275428376.png"
     }
    },
    "enc": {
@@ -5086,13 +4207,21 @@
       "vae",
       0
      ],
-     "prompt": "Change only the facial expression of the centaur man in the picture: paranoid suspicion, eyes narrowed and glancing to the side, one eyebrow raised, lips closed and pushed forward. Change nothing else: the same head position, long face shape, nose size, chin, skin colour, mane, big curled horns, ears at the sides of the head, foil hat, golden eyes, shirt, framing, lighting and plain grey background. Exactly two horns and two horse ears, no human ears. Clean sharp realistic photograph, natural skin texture, no grain.",
+     "prompt": "Edit this photograph, changing only the man's facial expression: he looks very smug: eyebrows raised, half-closed eyes, wide self-satisfied closed-mouth smile. He is exactly the same man with the same face shape, eyebrows, nose, golden eyes, skin, build and shirt with the filled pocket. The two curled ridged horns, the crumpled tinfoil hat between them, the two dark brown horse ears and the long thick dark hair falling over the sides of the head, the head position and size in the picture stay exactly the same. Realistic photograph, soft light, plain grey background, sharp fine detail, natural skin with pores, no lettering.",
      "negative_prompt": "",
      "resolution": 0,
      "images.image_1": [
       "img1",
       0
      ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
     }
    },
    "samp": {
@@ -5121,7 +4250,7 @@
       0
      ],
      "add_noise": true,
-     "noise_seed": 89601,
+     "noise_seed": 101960,
      "cfg": 1.0,
      "positive": [
       "enc",
@@ -5140,8 +4269,8 @@
       0
      ],
      "latent_image": [
-      "enc",
-      2
+      "lat",
+      0
      ]
     }
    },
@@ -5165,14 +4294,14 @@
       "dec",
       0
      ],
-     "filename_prefix": "artemis_studio/af004/x3-suspicious"
+     "filename_prefix": "artemis_studio/af004/x4-smug"
     }
    }
   }
  },
- "x3-thinking": {
+ "x4-sulking": {
   "seeds": [
-   89606
+   101962
   ],
   "models": [
    "qwen3vl_8b_int8_convrot.safetensors",
@@ -5180,12 +4309,12 @@
    "qwen_image_2.1_vae_bf16.safetensors"
   ],
   "inputs": [
-   "cc6acdc7d59db7ec1e5f1e2bdf74f04ff95e3df4ac10debe12f1948cdb9ceb40"
+   "b1605def58ef8a02754283766a2de0d325823e14f3238fd9f222ee18b1bc54d5"
   ],
   "outputs": [
    {
-    "sha256": "fa0a642e6ac0bbd8c4df50c2c3e26d2f462efbcd7784e9b2f1b1519a4f52c7c3",
-    "pixels": "e3066bb320cef05cdbace609fb3f01361783a0875223197a6ac534d891143218"
+    "sha256": "692fce33a5772e95e85827bb985cf36f17dae5d0f87678b539d7a714565948fd",
+    "pixels": "421918aed0e5f5a22a210edf35a6b07a1052214c211a6d19a872ff4a1ab65b1c"
    }
   ],
   "comfyui": "0.43.0",
@@ -5215,7 +4344,7 @@
    "img1": {
     "class_type": "LoadImage",
     "inputs": {
-     "image": "artemis_studio/cc6acdc7d59db7ec1e5f1e2b.png"
+     "image": "artemis_studio/b1605def58ef8a0275428376.png"
     }
    },
    "enc": {
@@ -5229,13 +4358,21 @@
       "vae",
       0
      ],
-     "prompt": "Change only the facial expression of the centaur man in the picture: deep in thought, eyes looking up to one side, brow slightly creased, lips pursed. Change nothing else: the same head position, long face shape, nose size, chin, skin colour, mane, big curled horns, ears at the sides of the head, foil hat, golden eyes, shirt, framing, lighting and plain grey background. Exactly two horns and two horse ears, no human ears. Clean sharp realistic photograph, natural skin texture, no grain.",
+     "prompt": "Edit this photograph, changing only the man's facial expression: he looks sulking: brows down, lower lip pushed out, corners of the mouth down. He is exactly the same man with the same face shape, eyebrows, nose, golden eyes, skin, build and shirt with the filled pocket. The two curled ridged horns, the crumpled tinfoil hat between them, the two dark brown horse ears and the long thick dark hair falling over the sides of the head, the head position and size in the picture stay exactly the same. Realistic photograph, soft light, plain grey background, sharp fine detail, natural skin with pores, no lettering.",
      "negative_prompt": "",
      "resolution": 0,
      "images.image_1": [
       "img1",
       0
      ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
     }
    },
    "samp": {
@@ -5264,7 +4401,7 @@
       0
      ],
      "add_noise": true,
-     "noise_seed": 89606,
+     "noise_seed": 101962,
      "cfg": 1.0,
      "positive": [
       "enc",
@@ -5283,8 +4420,8 @@
       0
      ],
      "latent_image": [
-      "enc",
-      2
+      "lat",
+      0
      ]
     }
    },
@@ -5308,14 +4445,14 @@
       "dec",
       0
      ],
-     "filename_prefix": "artemis_studio/af004/x3-thinking"
+     "filename_prefix": "artemis_studio/af004/x4-sulking"
     }
    }
   }
  },
- "x3-worried": {
+ "x4-surprised": {
   "seeds": [
-   89604
+   101963
   ],
   "models": [
    "qwen3vl_8b_int8_convrot.safetensors",
@@ -5323,12 +4460,12 @@
    "qwen_image_2.1_vae_bf16.safetensors"
   ],
   "inputs": [
-   "cc6acdc7d59db7ec1e5f1e2bdf74f04ff95e3df4ac10debe12f1948cdb9ceb40"
+   "b1605def58ef8a02754283766a2de0d325823e14f3238fd9f222ee18b1bc54d5"
   ],
   "outputs": [
    {
-    "sha256": "e92989c4f72b8bbceb88892812a002b3b843d0b4559001dbdf67a8bffc2a093a",
-    "pixels": "b1790cec68b65426607e892c0d526f4a9dd8648fa336c4b64b57763f0015f7f5"
+    "sha256": "1f8381138dbe8df9a5d7de1c94b7499bace0d24ee14cfac96bb4a5df1eaedbcd",
+    "pixels": "64d28c1bbfd7e53910aa6be3514082c843aa2068993dec29f1258f8c84b55504"
    }
   ],
   "comfyui": "0.43.0",
@@ -5358,7 +4495,7 @@
    "img1": {
     "class_type": "LoadImage",
     "inputs": {
-     "image": "artemis_studio/cc6acdc7d59db7ec1e5f1e2b.png"
+     "image": "artemis_studio/b1605def58ef8a0275428376.png"
     }
    },
    "enc": {
@@ -5372,13 +4509,21 @@
       "vae",
       0
      ],
-     "prompt": "Change only the facial expression of the centaur man in the picture: worry, the inner ends of the eyebrows raised, forehead creased, lips closed and tense, ears turned slightly back. Change nothing else: the same head position, long face shape, nose size, chin, skin colour, mane, big curled horns, ears at the sides of the head, foil hat, golden eyes, shirt, framing, lighting and plain grey background. Exactly two horns and two horse ears, no human ears. Clean sharp realistic photograph, natural skin texture, no grain.",
+     "prompt": "Edit this photograph, changing only the man's facial expression: he looks surprised: eyes wide, eyebrows high, mouth open. He is exactly the same man with the same face shape, eyebrows, nose, golden eyes, skin, build and shirt with the filled pocket. The two curled ridged horns, the crumpled tinfoil hat between them, the two dark brown horse ears and the long thick dark hair falling over the sides of the head, the head position and size in the picture stay exactly the same. Realistic photograph, soft light, plain grey background, sharp fine detail, natural skin with pores, no lettering.",
      "negative_prompt": "",
      "resolution": 0,
      "images.image_1": [
       "img1",
       0
      ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
     }
    },
    "samp": {
@@ -5407,7 +4552,7 @@
       0
      ],
      "add_noise": true,
-     "noise_seed": 89604,
+     "noise_seed": 101963,
      "cfg": 1.0,
      "positive": [
       "enc",
@@ -5426,8 +4571,8 @@
       0
      ],
      "latent_image": [
-      "enc",
-      2
+      "lat",
+      0
      ]
     }
    },
@@ -5451,7 +4596,460 @@
       "dec",
       0
      ],
-     "filename_prefix": "artemis_studio/af004/x3-worried"
+     "filename_prefix": "artemis_studio/af004/x4-surprised"
+    }
+   }
+  }
+ },
+ "x4-suspicious": {
+  "seeds": [
+   101961
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "b1605def58ef8a02754283766a2de0d325823e14f3238fd9f222ee18b1bc54d5"
+  ],
+  "outputs": [
+   {
+    "sha256": "8dcae71481e82185c266a60935ec99ddd72c4cbec2b2df8b2fffc797e1637db4",
+    "pixels": "80e3499c98299f98a7d0a7c83674e70d84669bd9551d7b37337ca57382bc57df"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b1605def58ef8a0275428376.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph, changing only the man's facial expression: he looks suspicious: one eye narrowed, one eyebrow raised, lips pressed. He is exactly the same man with the same face shape, eyebrows, nose, golden eyes, skin, build and shirt with the filled pocket. The two curled ridged horns, the crumpled tinfoil hat between them, the two dark brown horse ears and the long thick dark hair falling over the sides of the head, the head position and size in the picture stay exactly the same. Realistic photograph, soft light, plain grey background, sharp fine detail, natural skin with pores, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101961,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af004/x4-suspicious"
+    }
+   }
+  }
+ },
+ "x4-thinking": {
+  "seeds": [
+   101966
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "b1605def58ef8a02754283766a2de0d325823e14f3238fd9f222ee18b1bc54d5"
+  ],
+  "outputs": [
+   {
+    "sha256": "2211a43f9d439b405e67b51eff6c182ddcb6343ec479155c0c4642c05522be01",
+    "pixels": "9bbac9ed6460003eb6969df15a00cc54170b1ab5db41cd348a466570d799a42b"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b1605def58ef8a0275428376.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph, changing only the man's facial expression: he looks thinking: eyes looking up to one side, one eyebrow raised, lips closed and pushed to one side. He is exactly the same man with the same face shape, eyebrows, nose, golden eyes, skin, build and shirt with the filled pocket. The two curled ridged horns, the crumpled tinfoil hat between them, the two dark brown horse ears and the long thick dark hair falling over the sides of the head, the head position and size in the picture stay exactly the same. Realistic photograph, soft light, plain grey background, sharp fine detail, natural skin with pores, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101966,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af004/x4-thinking"
+    }
+   }
+  }
+ },
+ "x4-worried": {
+  "seeds": [
+   101964
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "b1605def58ef8a02754283766a2de0d325823e14f3238fd9f222ee18b1bc54d5"
+  ],
+  "outputs": [
+   {
+    "sha256": "ce79c24566c582edf6da855a39faf17c59a3e9c7f323557069c087ff5241884a",
+    "pixels": "a8395e8549a8338b1d69c3fb43ed133b1b80aadf74f50ea469fa0eeaa62717b9"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b1605def58ef8a0275428376.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph, changing only the man's facial expression: he looks worried: inner ends of the eyebrows raised, forehead creased, mouth closed. He is exactly the same man with the same face shape, eyebrows, nose, golden eyes, skin, build and shirt with the filled pocket. The two curled ridged horns, the crumpled tinfoil hat between them, the two dark brown horse ears and the long thick dark hair falling over the sides of the head, the head position and size in the picture stay exactly the same. Realistic photograph, soft light, plain grey background, sharp fine detail, natural skin with pores, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101964,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af004/x4-worried"
     }
    }
   }

@@ -27,9 +27,9 @@ Her equipment from every side: [helmet](characters/AF-002-holly-short/references
 [From the book to the picture](characters/AF-003-domovoi-butler/README.md): the descriptions that went into making him, with short quotes and what we chose ourselves · [Everything the books say about Butler](characters/AF-003-domovoi-butler/description.md)
 
 ## Foaly
-[![Foaly reference sheet](characters/AF-004-foaly/references/debut/foaly-debut-reference-sheet-v1-preview.jpg)](characters/AF-004-foaly/references/debut/foaly-debut-reference-sheet-v1.png)
+[![Foaly reference sheet](characters/AF-004-foaly/references/debut/foaly-debut-reference-sheet-v2-preview.jpg)](characters/AF-004-foaly/references/debut/foaly-debut-reference-sheet-v2.png)
 
-His [newest face](characters/AF-004-foaly/references/debut/foaly-debut-v4-face.png) replaces the one on this sheet; a new sheet will follow.
+His height is not final. The books do not give it, so 130 cm / 51 inches may still change.
 
 [From the book to the picture](characters/AF-004-foaly/README.md): the descriptions that went into making him, with short quotes and what we chose ourselves · [Everything the books say about Foaly](characters/AF-004-foaly/description.md)
 
@@ -57,7 +57,7 @@ His [newest face](characters/AF-004-foaly/references/debut/foaly-debut-v4-face.p
 ## Side by side
 [![Height comparison sheet](characters/line-ups/references/height-comparison-sheet-v3-preview.jpg)](characters/line-ups/references/height-comparison-sheet-v3.png)
 
-Foaly has his newest face here; his own sheet above will be updated to match. Holly's height is from the books. Artemis's at twelve is our estimate. The others are our choice, guided by the books where they say something.
+Foaly's height is not final. Holly's height is from the books. Artemis's at twelve is our estimate. The others are our choice, guided by the books where they say something.
 
 ## Make them yourself
 [The recipe guide](recipes/README.md) has the prompts, seeds, settings and starting pictures, and a tool that checks your result against ours. It also says plainly which steps still need handwork.

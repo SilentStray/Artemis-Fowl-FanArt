@@ -1,52 +1,28 @@
 {
  "AF-004": {
   "files": {
-   "references/locked-face-v1-K2.png": "recipes/kit/70a610ddbeb6720b4ba3fb0f.png",
-   "references/locked-face-v3.png": "characters/AF-004-foaly/references/debut/foaly-debut-v3-face.png",
-   "trial/h3-join1.png": "recipes/kit/523652f3918210a64e1c147e.png",
-   "trial/hook-6.png": "recipes/kit/bb4268608183d333d5cd6c7a.png",
-   "trial/nose-t2.png": "recipes/kit/02a410f38dfa073229fc767f.png"
+   "references/locked-face-v3.png": "recipes/kit/cc6acdc7d59db7ec1e5f1e2b.png"
   },
   "scripts": [
    [
-    "nose.py",
-    "612",
-    "618",
-    "128",
-    "96"
+    "foalyslim.py"
    ],
    [
-    "k2join.py",
-    "trial/k2-join1.png"
+    "foalyfinal.py"
    ],
    [
-    "k2join.py",
-    "sheets/foaly-k2-final-v1.png"
+    "foalypatch.py"
    ],
    [
-    "h2join.py",
-    "trial/h2-join1.png"
+    "foalypocket.py"
    ],
    [
-    "h3join.py",
-    "trial/h3-join1.png"
-   ],
-   [
-    "hookjoin.py"
-   ],
-   [
-    "openjoin.py"
-   ],
-   [
-    "ffix.py"
-   ],
-   [
-    "fsheet_final.py"
+    "foalymirror.py"
    ]
   ],
   "approved": [
-   "characters/AF-004-foaly/references/debut/foaly-debut-v3-face.png",
-   "characters/AF-004-foaly/references/debut/foaly-debut-v1-face-sheet.png"
+   "recipes/kit/b1605def58ef8a0275428376.png",
+   "recipes/kit/a01a9de8c604ee08dd3e82aa.png"
   ]
  }
 }

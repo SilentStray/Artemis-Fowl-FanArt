@@ -24,16 +24,17 @@ DATA["butler"]=dict(world="human",name="Domovoi Butler",sub="book 1, about forty
  details=[("Shirt and tie",b,(480,508,240,332)),("Watch",b,(1960,950,220,270)),("Boots",b,(1860,1420,330,455))],
  palette=[("Suit","plain black",b,(480,900,60,100)),("Shirt","white",a,(270,760,20,40)),("Leather","holster brown",w,(740,600,60,100)),("Skin","warm tan",a,(280,330,80,40))],
  choices=["Exact height","Slavic and Central Asian family mix: the books only say Eurasian","Look of the weapons: named, hardly described","White shirt, black tie, boots and watch design"])
-a=F+"face-sheet.png"; b=F+"body-sheet.png"
-DATA["foaly"]=dict(world="fairy",name="Foaly",sub="book 1",height="about 130 cm / 51 inches to top of head (our choice)",meta=[("Species","Centaur"),("Works for","LEP"),("Role","Technical genius"),("Base","Operations booth")],
- portrait=("characters/AF-004-foaly/references/debut/foaly-debut-v3-face.png",None),body=(b,(20,220,5270,1760)),ruler=(75,230,1610,11.53,130,20,200),labels=[("Front",12.8),("3/4 front",30),("Side",52.6),("3/4 back",75.1),("Back",91.9)],heads=H6(a,(0,1,3,4,5,2)),
- expr=[T(l,low(a,k)) for k,l in enumerate(("Smug","Suspicious","Sulking","Surprised","Worried","Annoyed","Thinking"))],
+fj="local-assets/AF-004/debut/concepts-1/"; FJ=lambda n:fj+"jobs/"+n+"/01.png"; fl=fj+"references/locked-face-v4.png"; fv=(40,40,944,1160); fx=(170,60,800,1000)
+DATA["foaly"]=dict(v="v2",world="fairy",name="Foaly",sub="book 1",height="about 130 cm / 51 inches to top of head (our choice)",meta=[("Species","Centaur"),("Works for","LEP"),("Role","Technical genius"),("Base","Operations booth")],
+ portrait=(fl,(0,30,1010,1262)),pos="50% 30%",body=("local-assets/reference-sheets/build/foaly-strip.png",None),ruler=(0,170,2770,20.0,130,20,240),labels=[("Front",11.2),("3/4 front",28.1),("Side",50.3),("3/4 back",72.9),("Back",89.0)],
+ heads=[("Front",FJ("v5-front-1"),fv),("3/4 left",FJ("v4-tql-1"),fv),("Left",FJ("v4-left-1"),fv),("Right",fj+"trial/v5-right-mirror.png",fv),("Back",FJ("v4-back-1"),fv),("3/4 back",fj+"trial/v5-tqb-1-noear.png",fv)],
+ expr=[(k.capitalize(),FJ("x4-"+k),fx) for k in("smug","suspicious","sulking","surprised","worried","annoyed","thinking")],
  canon=[("Horns","curled horns","Book 1, chapter 6"),("Hat","tinfoil hat","Book 1, chapter 3"),("Eyes","golden eyes","Book 1, chapter 6"),("Brow","wide brow","Book 1, chapter 8"),("Chin","long chin","Book 7, chapter 8"),("Nose","broad nostrils","Book 6, chapter 14"),("Neck","broad neck","Book 7, chapter 9")],
  quotes=[("tombstone teeth","Book 1, chapter 6"),("long face","Book 6, epilogue"),("light blue shirt","Borrowed from book 7, chapter 7")],
- itemtitle="Close studies",items=[("Tinfoil hat",a,(204,240,240,240)),("Horn and ear",a,(1830,235,330,300)),("Eyes",a,(219,385,210,190)),("Teeth",a,(195,1215,210,210)),("Mane, back",a,(2890,330,380,360))],
- details=[("Shirt",b,(300,520,330,400)),("Tail",b,(2990,1200,400,560)),("Hooves",b,(2050,1500,420,330))],
- palette=[("Coat","dark bay",b,(2600,1050,200,80)),("Mane and tail","very dark brown",b,(4830,520,60,60)),("Shirt","light blue",b,(400,780,100,50)),("Horns","ridged grey-brown",F.replace("v1-","v3-")+"face.png",(300,110,50,50))],
- choices=["Height, coat, skin and mane colour","Horse ears, no human ones: the books do not describe them","How horse-like his face is","Size and shape of the horns: only said to be curled"])
+ itemtitle="Close studies",items=[("Tinfoil hat",fl,(440,100,290,280)),("Horn and ear",FJ("v4-left-1"),(500,90,450,440)),("Eyes",fl,(470,310,280,270)),("Teeth",fl,(500,520,200,195)),("Mane, back",FJ("v4-back-1"),(240,240,540,530))],
+ details=[("Shirt, pocket",FJ("up2-body-tq"),(590,420,500,646)),("Tail",FJ("up2-body-side"),(1440,760,420,570)),("Hooves",FJ("up2-body-tq"),(520,1600,480,370))],
+ palette=[("Coat","dark bay",FJ("up2-body-side"),(980,1000,200,80)),("Mane and tail","very dark brown",FJ("v4-back-1"),(450,450,60,60)),("Shirt","light blue",fl,(200,1000,100,50)),("Horns","ridged grey-brown",fl,(300,120,60,50))],
+ choices=["Height, coat, skin and mane colour","Horse ears, no human ones: the books do not describe them","How horse-like his face is, and his small belly","Size and shape of the horns: only said to be curled"])
 
 h="characters/AF-002-holly-short/references/debut/holly-debut-"; b="local-assets/reference-sheets/build/holly-strip.png"
 hc="local-assets/AF-002/debut/concepts-1/"; hf=hc+"references/locked-face-v5.png"; hv=lambda n:(hc+f"jobs/{n}/01.png",(185,0,660,812))
