@@ -1,0 +1,4796 @@
+{
+ "m1-8": {
+  "seeds": [
+   88080
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [],
+  "outputs": [
+   {
+    "sha256": "8a25744aed0ac10591bcd58069c501b594d1ffdf15d26a4959188a3b89760986",
+    "pixels": "6908e337501ce17a67f40557f95b6af81b5aabb0fa17e62eaa70ab70710c2970"
+   },
+   {
+    "sha256": "8090dce0f74624cedd77f293debbdb8693761e3fc14c1be615c8b207cbaa1d42",
+    "pixels": "2eaadb5ac464808bb9e084e068758ba24ff3b5ac58371b7212d76f1843cf121a"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Photographic head-and-shoulders portrait of a dwarf burglar, a small, squat, thickly muscled male who looks about fifty, seen from the chest up. Dark chestnut hair and beard. The hair and the huge beard are wild, coarse and wiry and spread out around his head like a halo, single strands reaching out in different directions as if each one is feeling the air. Small, dark, close-set eyes like shiny black pebbles, shaggy eyebrows, thick corkscrew-curled eyelashes. A very wide mouth, open in a sly grin that shows two crowded rows of big square flat teeth like tombstones, far too many of them. Large round ears shaped like conch shells with thick tufts of hair growing out of them. A craggy, deeply creased face. Tan leathery skin. A short upturned nose with wide nostrils.  He wears a worn brown leather jerkin over a rough collarless shirt, both dusty with dry earth. Expression: cunning, cheerful and shameless. Head turned slightly toward the left edge of the picture, eyes into the camera, eye level, 85mm lens, all of the hair in frame. No helmet, no armour, no weapon, no braids, no text. A believable living person photographed for real: pores, wrinkles, grime. Plain dark grey background. One soft key light from the upper left with natural falloff. Cinematic realism, sharp focus.",
+     "negative_prompt": "",
+     "resolution": 1024
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 2
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 88080,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/m1-8"
+    }
+   }
+  }
+ },
+ "m2-8-1": {
+  "seeds": [
+   88205
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "8a25744aed0ac10591bcd58069c501b594d1ffdf15d26a4959188a3b89760986"
+  ],
+  "outputs": [
+   {
+    "sha256": "c8e34e3ee7cf560f57803e0b63d0a8026371f2268e8368385d53ab8b0d66655b",
+    "pixels": "cc8c2e54aa469bbdba5ff0d95ddf8d6d3c96dd9bd70f336c59356cfde1ac114a"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/8a25744aed0ac10591bcd580.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Change only these things in this portrait and keep everything else, the face, hair, beard, skin, clothes, light and framing, the same. 1. Teeth: his grin is much wider, almost from ear to ear, and shows huge, thick, flat, square yellowish-white teeth like little gravestones, each twice as big as a normal tooth and crowded together. 2. Eyes: smaller, set closer together, the iris almost black and shiny like wet black pebbles, with thick curly eyelashes. 3. Ears: big, round, cupped, natural skin ears with long thick tufts of hair growing out of them; no shells. 4. Beard and hair: coarse and wiry, single strands stretching out into the air in all directions. Realistic photograph.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 88205,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/m2-8-1"
+    }
+   }
+  }
+ },
+ "mh-hair-5": {
+  "seeds": [
+   99405
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "c8e34e3ee7cf560f57803e0b63d0a8026371f2268e8368385d53ab8b0d66655b"
+  ],
+  "outputs": [
+   {
+    "sha256": "1535b8d920647feb34b03bffdd59b01a068db2046cbdc077546f05c47b039a93",
+    "pixels": "e454540c42ef44cb0e51f7f21a84f0b60084d611c064b578a189e9152945afde"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/c8e34e3ee7cf560f57803e0b.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph: give the man a new hairstyle: very long hair in thin sharp spikes swept up and back, dark brown at the roots and paler greyish brown at the tips, soft and springy, with loose fine hairs between the spikes. The hair grows from behind the ears, so both large shell-shaped ears stand completely free in front of it, and a dense tuft of coarse black hair about as long as a finger grows out of the hole in the middle of each ear. Room above the head so all of the hair is in the picture. His face, grin, big square teeth, dark eyes, bushy beard and leather jerkin stay exactly the same. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99405,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mh-hair-5"
+    }
+   }
+  }
+ },
+ "mh-hair-6": {
+  "seeds": [
+   99406
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "c8e34e3ee7cf560f57803e0b63d0a8026371f2268e8368385d53ab8b0d66655b"
+  ],
+  "outputs": [
+   {
+    "sha256": "b67ca5b32cb4c08eeed8844e8cec29cb0e6c7c464a80b95c7414b64276765d47",
+    "pixels": "e906704a7d219ef1c03fb209e3addd14774761c5b3c402d5dec66a196fa653ba"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/c8e34e3ee7cf560f57803e0b.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph: give the man a new hairstyle: very long, heavy, shaggy spikes of coarse hair as thick as a finger, raised at the crown and falling backwards past the shoulders, pointed at the ends, clearly soft hair. The hair grows from behind the ears, so both large shell-shaped ears stand completely free in front of it, and a dense tuft of coarse black hair about as long as a finger grows out of the hole in the middle of each ear. Room above the head so all of the hair is in the picture. His face, grin, big square teeth, dark eyes, bushy beard and leather jerkin stay exactly the same. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99406,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mh-hair-6"
+    }
+   }
+  }
+ },
+ "mj-body-2": {
+  "seeds": [
+   99512
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "60aa463e52bcf9e99d50cb85bb1bfe8e38dffba85906bf909805cd2f6116ea11",
+   "d28a641028345f71dbeee44e77fa83cb507bfa3c2c46096e8ecd7d0ed00496f4"
+  ],
+  "outputs": [
+   {
+    "sha256": "3cc4b6738d829ab532d62ecc7bd7a2ff3d21f717fb0d4354242c6d2ee7819497",
+    "pixels": "d2cf7ea412596de6e63197f62b3e3113fbb48d3d76a74d8ad6e27653b809ecda"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/60aa463e52bcf9e99d50cb85.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/d28a641028345f71dbeee44e.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph, changing only the man's hair, beard and ears: he now has the hair of the man in the second picture, long, thick, tangled, wavy blackish brown hair that stands out wildly around the head and hangs down to the shoulders, with loose strands over the forehead, and the long shaggy black beard. Both large ears stay visible, and a thick bush of coarse black hair fills the bowl of each ear and pokes well out of it, wiry and curly. His face, grin, big square teeth, very short broad body, big belly, thick hairy arms, brown leather jerkin, linen shirt, leather trousers, shiny steel-toed boots, pose and size in the picture stay exactly the same. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1152,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99512,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mj-body-2"
+    }
+   }
+  }
+ },
+ "mj-ear-2": {
+  "seeds": [
+   99502
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "d28a641028345f71dbeee44e77fa83cb507bfa3c2c46096e8ecd7d0ed00496f4"
+  ],
+  "outputs": [
+   {
+    "sha256": "32196486b0f3403001a2ed83fdd405daad475e88198bc40266cc2233a8036785",
+    "pixels": "5b91aaa28d8e31af5c37a47d24d7b6218a50626022b9ffb3c1df37ea44016177"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/d28a641028345f71dbeee44e.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph, changing only the two ears: the hair beside them lies behind the ears, so both large shell-shaped ears are completely visible with bare skin on the rim and lobe, and a thick bush of coarse black hair fills the bowl of each ear and pokes well out of it, wiry and curly. The long wild tangled hair on his head keeps its shape, size and colour. His face, grin, big square teeth, eyes, beard and leather jerkin stay exactly the same. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99502,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mj-ear-2"
+    }
+   }
+  }
+ },
+ "mk-body-2-1": {
+  "seeds": [
+   100331
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "3cc4b6738d829ab532d62ecc7bd7a2ff3d21f717fb0d4354242c6d2ee7819497"
+  ],
+  "outputs": [
+   {
+    "sha256": "f8ba6b03377852edf644ddd49486a799ad56b51a47c1903ad24915cddfc8f5d2",
+    "pixels": "0b4bdcd4d30554348b83b3ecffd7f7d21c9810574b3c73156382435a3177f24a"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/3cc4b6738d829ab532d62ecc.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph, changing only the man's legs, hands, eyebrows and ear hair: he stands with very bowed legs like an old horse rider: thighs, knees and shins form a rounded O shape, with the background clearly visible through the oval gap between the knees, the boots set apart and pointing slightly outward. Also his hands are broad and rough with short, thick, stubby fingers, big knobbly knuckles, creased weathered skin and worn blunt nails, and coarse black hair grows thickly over the backs of the hands and along the top of every finger. He has very big, wild, shaggy black eyebrows, long wiry hairs that curl upward and outward and hang a little over the eyes, almost meeting above the nose, and a big thick bunch of long, coarse, curly black hair bursts out of the opening of each large shell-shaped ear, sticking well out past the rim, and short wiry black hairs grow along the rims of the ears. His height, face, grin, teeth, wild hair, beard, big belly, brown leather jerkin, linen shirt, brown leather trousers, shiny steel-toed boots, the camera angle and his size in the picture stay exactly the same. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1152,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 100331,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mk-body-2-1"
+    }
+   }
+  }
+ },
+ "mk-ear-2-2": {
+  "seeds": [
+   100522
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "736696e8858aa53d8328e560e51b11bec2125d61f06d78a855fa5379840c2a65"
+  ],
+  "outputs": [
+   {
+    "sha256": "b782d913cafa555d64522b5b5be0ade86df8ee008d646f8b020928f09f496c11",
+    "pixels": "2fd917ffd4d30567ac562368b9962643b06071f0af85fd411be60855bfabecae"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/736696e8858aa53d8328e560.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph, changing only the man's ears: long, thick, curly bunches of coarse black hair spill out of the opening of each ear, over the lobe and past the rim, as thick as a small second beard on each side, with single wiry hairs sticking out in all directions. Both ears are large, shell-shaped and completely visible, with bare skin on the rims. His shaggy eyebrows, face, grin, big square teeth, eyes, long wild hair, beard, leather jerkin, the camera angle and his size in the picture stay exactly the same. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 100522,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mk-ear-2-2"
+    }
+   }
+  }
+ },
+ "mk-head-2": {
+  "seeds": [
+   100302
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "32196486b0f3403001a2ed83fdd405daad475e88198bc40266cc2233a8036785"
+  ],
+  "outputs": [
+   {
+    "sha256": "736696e8858aa53d8328e560e51b11bec2125d61f06d78a855fa5379840c2a65",
+    "pixels": "aa135b3516b815a9a1ff06a374c52e08cc8905885341ac48e9252202c2d2b1f1"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/32196486b0f3403001a2ed83.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph, changing only the man's eyebrows and the hair in his ears: he now has very big, wild, shaggy black eyebrows, long wiry hairs that curl upward and outward and hang a little over the eyes, almost meeting above the nose, and a big thick bunch of long, coarse, curly black hair bursts out of the opening of each large shell-shaped ear, sticking well out past the rim, and short wiry black hairs grow along the rims of the ears. His face, grin, big square teeth, dark eyes, skin, long wild hair, beard, leather jerkin, the camera angle and his size in the picture stay exactly the same. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 100302,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mk-head-2"
+    }
+   }
+  }
+ },
+ "ms-body-3": {
+  "seeds": [
+   99213
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "c8e34e3ee7cf560f57803e0b63d0a8026371f2268e8368385d53ab8b0d66655b"
+  ],
+  "outputs": [
+   {
+    "sha256": "60aa463e52bcf9e99d50cb85bb1bfe8e38dffba85906bf909805cd2f6116ea11",
+    "pixels": "11aee20d73551948ccf42f86bdbfc826c46f5b33c99d68260f7964095a3904d0"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/c8e34e3ee7cf560f57803e0b.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Whole body photograph of the same dwarf, head to boots, facing the camera: very short and very broad, about three feet tall with a big head, stocky trunk, large belly, thick muscular arms and bowed thick legs, large hairy hands with stubby fingers. Same face, wild hair, bushy black beard and big square teeth. He wears a worn brown leather jerkin over a rough linen shirt, loose leather tunnelling trousers and scuffed steel-toed boots. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1152,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99213,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/ms-body-3"
+    }
+   }
+  }
+ },
+ "mw-hair-h": {
+  "seeds": [
+   99544
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "c8e34e3ee7cf560f57803e0b63d0a8026371f2268e8368385d53ab8b0d66655b",
+   "d0caa7b0f386047c06e7502a9563110d09da7d9e89dbe5db129f91083596b8a9"
+  ],
+  "outputs": [
+   {
+    "sha256": "d28a641028345f71dbeee44e77fa83cb507bfa3c2c46096e8ecd7d0ed00496f4",
+    "pixels": "b54457fc0716fb9e1b37d3c602ab32721812180ae2218119c71eaa91c87b91df"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/c8e34e3ee7cf560f57803e0b.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/d0caa7b0f386047c06e7502a.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph: give the man long hair with the size, colour and fullness of the hair in the second picture, but as a wild, unkempt, tangled mane of coarse wiry hair, bristling outwards in many thin uneven quill-like wisps, some bent, some crossing, some fallen over, with loose flyaway hairs everywhere, like hair that has been dug through soil for years. The hair stays very dark blackish brown, thick and full, with the same overall size and outline around the head and the same length down to the shoulders. Both large ears stay free in front of the hair. His face, grin, big square teeth, dark eyes, black bushy beard and leather jerkin stay exactly the same. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99544,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mw-hair-h"
+    }
+   }
+  }
+ },
+ "mx-hair-b": {
+  "seeds": [
+   99518
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "1535b8d920647feb34b03bffdd59b01a068db2046cbdc077546f05c47b039a93",
+   "b67ca5b32cb4c08eeed8844e8cec29cb0e6c7c464a80b95c7414b64276765d47",
+   "c8e34e3ee7cf560f57803e0b63d0a8026371f2268e8368385d53ab8b0d66655b"
+  ],
+  "outputs": [
+   {
+    "sha256": "d0caa7b0f386047c06e7502a9563110d09da7d9e89dbe5db129f91083596b8a9",
+    "pixels": "68a8b9a219a5987044e5a668d6a918114cdc7676be8f77c9f1ddbbea3e41ef12"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/c8e34e3ee7cf560f57803e0b.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b67ca5b32cb4c08eeed8844e.png"
+    }
+   },
+   "img3": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/1535b8d920647feb34b03bff.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph: give the man a new hairstyle that combines the hair of the second and third pictures: mostly the hair of the second picture, with the even all-round spread of the third picture. The spikes are long and shaggy, of medium thickness, spread evenly in a fan around the whole head, and heavier spikes fall behind the ears to the shoulders. The colour is one even, very dark blackish brown from root to tip, and the hair is thick, dense and full, with no scalp showing. Both large shell-shaped ears stand free in front of the hair, and a dense tuft of coarse black hair about as long as a finger grows out of the hole in the middle of each ear. His face, grin, big square teeth, dark eyes, black bushy beard and leather jerkin stay exactly the same. Room above the head so all of the hair is in the picture. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ],
+     "images.image_3": [
+      "img3",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99518,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mx-hair-b"
+    }
+   }
+  }
+ },
+ "mz-body-back-1": {
+  "seeds": [
+   101031
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "9ecb8d085ebb072039afe3866be95443ad71e18130ba10164e60ddb3f2145973",
+   "b782d913cafa555d64522b5b5be0ade86df8ee008d646f8b020928f09f496c11"
+  ],
+  "outputs": [
+   {
+    "sha256": "4bd8b9a740584ab59858872488708fb8e0bb0153c66a8d4583d63ca29cf232a9",
+    "pixels": "a379c55675a1433a8f4716e0402656894bdbd610f22896bb11a7d389683c89ad"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/9ecb8d085ebb072039afe386.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b782d913cafa555d64522b5b.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around the man in the first picture: his whole body from hair to boots, seen exactly from behind, standing straight, arms relaxed at the sides. The seat of his brown leather trousers is one large closed square flap of thick leather, reaching from the waistband down over the whole seat and from hip to hip, with a stitched double edge down both sides and along the bottom, fastened shut along its top edge by five big round brass buttons just under the belt. The jerkin ends just above the belt so the buttons can be seen.. Exactly the same very short, broad, stocky man: big round belly, short thick strongly bowed legs with a wide rounded gap between the knees, thick hairy arms, broad weathered hairy hands with short stubby fingers and knobbly knuckles, brown leather jerkin, linen shirt with rolled sleeves, worn brown leather trousers, heavy boots with shiny steel toes, large hairy shell-shaped ears, long wild tangled black hair and long shaggy black beard. The second picture shows his face, eyebrows and ears. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1152,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101031,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mz-body-back-1"
+    }
+   }
+  }
+ },
+ "mz-body-front-1": {
+  "seeds": [
+   101001
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "9ecb8d085ebb072039afe3866be95443ad71e18130ba10164e60ddb3f2145973",
+   "b782d913cafa555d64522b5b5be0ade86df8ee008d646f8b020928f09f496c11"
+  ],
+  "outputs": [
+   {
+    "sha256": "0c0bf766eae16d0f215c062a458aed467e6f8ac81e81be032b43ee489885a89c",
+    "pixels": "03cb087c678c76677f667e1fef47ac89905d9492a6f412f05a42de2d90ec4844"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/9ecb8d085ebb072039afe386.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b782d913cafa555d64522b5b.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around the man in the first picture: his whole body from hair to boots, seen exactly from the front, standing straight, feet a little apart, arms relaxed at the sides. Exactly the same very short, broad, stocky man: big round belly, short thick strongly bowed legs with a wide rounded gap between the knees, thick hairy arms, broad weathered hairy hands with short stubby fingers and knobbly knuckles, brown leather jerkin, linen shirt with rolled sleeves, worn brown leather trousers, heavy boots with shiny steel toes, large hairy shell-shaped ears, long wild tangled black hair and long shaggy black beard. The second picture shows his face, eyebrows and ears. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1152,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101001,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mz-body-front-1"
+    }
+   }
+  }
+ },
+ "mz-body-left-1": {
+  "seeds": [
+   101011
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "9ecb8d085ebb072039afe3866be95443ad71e18130ba10164e60ddb3f2145973",
+   "b782d913cafa555d64522b5b5be0ade86df8ee008d646f8b020928f09f496c11"
+  ],
+  "outputs": [
+   {
+    "sha256": "3b9084854d0da2534242e9b9ed07f61d3e0fc9fb817af96db812d7be9754c0b4",
+    "pixels": "606c31981600a7947c5535c7c88e44f5a6318741ac8ad907ce86d273274fc146"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/9ecb8d085ebb072039afe386.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b782d913cafa555d64522b5b.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around the man in the first picture: his whole body from hair to boots, in exact side profile, body, feet and face all pointing to the left edge of the picture, standing straight, arm relaxed at the side. Exactly the same very short, broad, stocky man: big round belly, short thick strongly bowed legs with a wide rounded gap between the knees, thick hairy arms, broad weathered hairy hands with short stubby fingers and knobbly knuckles, brown leather jerkin, linen shirt with rolled sleeves, worn brown leather trousers, heavy boots with shiny steel toes, large hairy shell-shaped ears, long wild tangled black hair and long shaggy black beard. The second picture shows his face, eyebrows and ears. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1152,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101011,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mz-body-left-1"
+    }
+   }
+  }
+ },
+ "mz-body-right-1": {
+  "seeds": [
+   101021
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "9ecb8d085ebb072039afe3866be95443ad71e18130ba10164e60ddb3f2145973",
+   "b782d913cafa555d64522b5b5be0ade86df8ee008d646f8b020928f09f496c11"
+  ],
+  "outputs": [
+   {
+    "sha256": "87d2feb2f714fe2bd40e8963c41713e576037a6750f9e7b692c11c65266a1713",
+    "pixels": "eecd043e64d4321585632e93b954fc71917c9498a59f42888143094abf99f6b9"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/9ecb8d085ebb072039afe386.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b782d913cafa555d64522b5b.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around the man in the first picture: his whole body from hair to boots, in exact side profile, body, feet and face all pointing to the right edge of the picture, standing straight, arm relaxed at the side. Exactly the same very short, broad, stocky man: big round belly, short thick strongly bowed legs with a wide rounded gap between the knees, thick hairy arms, broad weathered hairy hands with short stubby fingers and knobbly knuckles, brown leather jerkin, linen shirt with rolled sleeves, worn brown leather trousers, heavy boots with shiny steel toes, large hairy shell-shaped ears, long wild tangled black hair and long shaggy black beard. The second picture shows his face, eyebrows and ears. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1152,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101021,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mz-body-right-1"
+    }
+   }
+  }
+ },
+ "mz-body-tqback-1": {
+  "seeds": [
+   101041
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "9ecb8d085ebb072039afe3866be95443ad71e18130ba10164e60ddb3f2145973",
+   "b782d913cafa555d64522b5b5be0ade86df8ee008d646f8b020928f09f496c11"
+  ],
+  "outputs": [
+   {
+    "sha256": "b248938b284df92420355a0b25d1f5c31ec95c9e456fb51e35fefc7135382e3d",
+    "pixels": "2ea713ed89ad7572ea9899065f03cf064b096114d05ac62463a98a570b2624be"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/9ecb8d085ebb072039afe386.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b782d913cafa555d64522b5b.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around the man in the first picture: his whole body from hair to boots, seen from behind and to one side, in three-quarter back view, standing straight. The seat of his brown leather trousers is one large closed square flap of thick leather, reaching from the waistband down over the whole seat and from hip to hip, with a stitched double edge down both sides and along the bottom, fastened shut along its top edge by five big round brass buttons just under the belt. The jerkin ends just above the belt so the buttons can be seen.. Exactly the same very short, broad, stocky man: big round belly, short thick strongly bowed legs with a wide rounded gap between the knees, thick hairy arms, broad weathered hairy hands with short stubby fingers and knobbly knuckles, brown leather jerkin, linen shirt with rolled sleeves, worn brown leather trousers, heavy boots with shiny steel toes, large hairy shell-shaped ears, long wild tangled black hair and long shaggy black beard. The second picture shows his face, eyebrows and ears. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1152,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101041,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mz-body-tqback-1"
+    }
+   }
+  }
+ },
+ "mz-expr-annoyed": {
+  "seeds": [
+   101204
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "b782d913cafa555d64522b5b5be0ade86df8ee008d646f8b020928f09f496c11"
+  ],
+  "outputs": [
+   {
+    "sha256": "304d254ec706c05c6cf9acff305fda19b4ef90bbae35a59fc9c7268a26ccd230",
+    "pixels": "db061e556bfd0a0f18ee5156a8689620c09f3400baa98816fda48e90bbe0505b"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b782d913cafa555d64522b5b.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph: the same man annoyed, eyebrows drawn down, mouth pressed shut. The camera angle and pose stay the same. Exactly the same man: same face and nose, dark eyes, very thick shaggy black eyebrows with long untidy hairs, big square yellowish teeth, large shell-shaped ears with coarse black hair growing out of them and a frizzy tuft below, long tangled black hair standing out wildly around the head, long shaggy black beard, brown leather jerkin over a linen shirt. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101204,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mz-expr-annoyed"
+    }
+   }
+  }
+ },
+ "mz-expr-calm": {
+  "seeds": [
+   101201
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "b782d913cafa555d64522b5b5be0ade86df8ee008d646f8b020928f09f496c11"
+  ],
+  "outputs": [
+   {
+    "sha256": "ecd5424055682463c3dcf9868ed40cc0fa49c248b2fffd2cda7c034e8368cfeb",
+    "pixels": "817c434ee854d14af2baa4bb51dc389c2e9ac2a182326cce26e8333dcd9367bf"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b782d913cafa555d64522b5b.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph: the same man with a calm, relaxed face, mouth closed. The camera angle and pose stay the same. Exactly the same man: same face and nose, dark eyes, very thick shaggy black eyebrows with long untidy hairs, big square yellowish teeth, large shell-shaped ears with coarse black hair growing out of them and a frizzy tuft below, long tangled black hair standing out wildly around the head, long shaggy black beard, brown leather jerkin over a linen shirt. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101201,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mz-expr-calm"
+    }
+   }
+  }
+ },
+ "mz-expr-laugh": {
+  "seeds": [
+   101202
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "b782d913cafa555d64522b5b5be0ade86df8ee008d646f8b020928f09f496c11"
+  ],
+  "outputs": [
+   {
+    "sha256": "f336c54893bdd80705f6f57a06dbed905a034990cc58345646b6d378600747c4",
+    "pixels": "4e4321ea83aa33d19b4681914d93ab077d6a861677d3d19d955fa8a445517b8d"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b782d913cafa555d64522b5b.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph: the same man laughing out loud, eyes squeezed with fun. The camera angle and pose stay the same. Exactly the same man: same face and nose, dark eyes, very thick shaggy black eyebrows with long untidy hairs, big square yellowish teeth, large shell-shaped ears with coarse black hair growing out of them and a frizzy tuft below, long tangled black hair standing out wildly around the head, long shaggy black beard, brown leather jerkin over a linen shirt. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101202,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mz-expr-laugh"
+    }
+   }
+  }
+ },
+ "mz-expr-sly": {
+  "seeds": [
+   101200
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "b782d913cafa555d64522b5b5be0ade86df8ee008d646f8b020928f09f496c11"
+  ],
+  "outputs": [
+   {
+    "sha256": "6475175747326e5b4a956ef3bb40207bee8d607d6ff901222947a5926c2427db",
+    "pixels": "a0e7624eaa4ae8b6cd213c27d3ae74e8b308ef30996fe1a24ed925520a2638d3"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b782d913cafa555d64522b5b.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph: the same man with a sly, crafty half smile, one eyebrow raised. The camera angle and pose stay the same. Exactly the same man: same face and nose, dark eyes, very thick shaggy black eyebrows with long untidy hairs, big square yellowish teeth, large shell-shaped ears with coarse black hair growing out of them and a frizzy tuft below, long tangled black hair standing out wildly around the head, long shaggy black beard, brown leather jerkin over a linen shirt. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101200,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mz-expr-sly"
+    }
+   }
+  }
+ },
+ "mz-expr-surprised": {
+  "seeds": [
+   101203
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "b782d913cafa555d64522b5b5be0ade86df8ee008d646f8b020928f09f496c11"
+  ],
+  "outputs": [
+   {
+    "sha256": "6e4a38fe8adea3a7360d43a2eb1b25321efddb6ae3572371c1fef38c208aaa7c",
+    "pixels": "f69fe482e9a6f90a39eff7f57b23d134f3638d3342cb43f7f064e72823f9d82b"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b782d913cafa555d64522b5b.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph: the same man surprised, eyebrows high, eyes wide open, mouth open. The camera angle and pose stay the same. Exactly the same man: same face and nose, dark eyes, very thick shaggy black eyebrows with long untidy hairs, big square yellowish teeth, large shell-shaped ears with coarse black hair growing out of them and a frizzy tuft below, long tangled black hair standing out wildly around the head, long shaggy black beard, brown leather jerkin over a linen shirt. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101203,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mz-expr-surprised"
+    }
+   }
+  }
+ },
+ "mz-expr-worried": {
+  "seeds": [
+   101205
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "b782d913cafa555d64522b5b5be0ade86df8ee008d646f8b020928f09f496c11"
+  ],
+  "outputs": [
+   {
+    "sha256": "ce489c85d58ea79d81d34231a8351a0de5cff93e0668f4e9713837673dff1dae",
+    "pixels": "fe50ddf61ebf1212b84d21b27baa296cc0c55b7accad4e27f85c1071ecb97ad7"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b782d913cafa555d64522b5b.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph: the same man frightened and worried: the inner ends of his eyebrows pushed high up and together, long wrinkles across the forehead, eyes wide and anxious looking to one side, mouth closed small with the corners pulled down. The camera angle and pose stay the same. Exactly the same man: same face and nose, dark eyes, very thick shaggy black eyebrows with long untidy hairs, big square yellowish teeth, large shell-shaped ears with coarse black hair growing out of them and a frizzy tuft below, long tangled black hair standing out wildly around the head, long shaggy black beard, brown leather jerkin over a linen shirt. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101205,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mz-expr-worried"
+    }
+   }
+  }
+ },
+ "mz-head-back-2": {
+  "seeds": [
+   101132
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "b782d913cafa555d64522b5b5be0ade86df8ee008d646f8b020928f09f496c11"
+  ],
+  "outputs": [
+   {
+    "sha256": "4b1e393a3770a3ce8a3cadcdee23e6105fc4439e247ba7363f021a28b97aff3f",
+    "pixels": "4ae44f450fa0ab13a9961f994e0f0d8c09d02a0a5010f1b2fe6db01c6b98d27d"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b782d913cafa555d64522b5b.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around this man: head and shoulders, seen exactly from behind. Exactly the same man: same face and nose, dark eyes, very thick shaggy black eyebrows with long untidy hairs, big square yellowish teeth, large shell-shaped ears with coarse black hair growing out of them and a frizzy tuft below, long tangled black hair standing out wildly around the head, long shaggy black beard, brown leather jerkin over a linen shirt. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101132,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mz-head-back-2"
+    }
+   }
+  }
+ },
+ "mz-head-front-1": {
+  "seeds": [
+   101101
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "b782d913cafa555d64522b5b5be0ade86df8ee008d646f8b020928f09f496c11"
+  ],
+  "outputs": [
+   {
+    "sha256": "b33819f48010dc25a8ac5986770daea73b99807b7c52306c4db8680b72d7b684",
+    "pixels": "8367232c50ca5dff862501ecfe6cc6ccf1d34d888413ab8a2cd6fc8b7449e5ac"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b782d913cafa555d64522b5b.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around this man: head and shoulders, seen exactly from the front, head level, looking straight into the camera. Exactly the same man: same face and nose, dark eyes, very thick shaggy black eyebrows with long untidy hairs, big square yellowish teeth, large shell-shaped ears with coarse black hair growing out of them and a frizzy tuft below, long tangled black hair standing out wildly around the head, long shaggy black beard, brown leather jerkin over a linen shirt. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101101,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mz-head-front-1"
+    }
+   }
+  }
+ },
+ "mz-head-front-2": {
+  "seeds": [
+   101102
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "b782d913cafa555d64522b5b5be0ade86df8ee008d646f8b020928f09f496c11"
+  ],
+  "outputs": [
+   {
+    "sha256": "857d384444eb048e1313a73e9d18b3b004214b542c774b1fcac75ad1c6dd2009",
+    "pixels": "b285ed790c27c80b7b4df76fb2d1786ecbfe33ec5b251e853db695e94869d5b0"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b782d913cafa555d64522b5b.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around this man: head and shoulders, seen exactly from the front, head level, looking straight into the camera. Exactly the same man: same face and nose, dark eyes, very thick shaggy black eyebrows with long untidy hairs, big square yellowish teeth, large shell-shaped ears with coarse black hair growing out of them and a frizzy tuft below, long tangled black hair standing out wildly around the head, long shaggy black beard, brown leather jerkin over a linen shirt. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101102,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mz-head-front-2"
+    }
+   }
+  }
+ },
+ "mz-head-left-1": {
+  "seeds": [
+   101111
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "b782d913cafa555d64522b5b5be0ade86df8ee008d646f8b020928f09f496c11"
+  ],
+  "outputs": [
+   {
+    "sha256": "e3db77155fd13736ca275bef8668d73a3b68e6e2d7ea4b47137831aa6f0bad4a",
+    "pixels": "ab9be7a06a4c903365bcc3bdd82a87d5f21e2a3a6fa07c28dad48272bad73841"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b782d913cafa555d64522b5b.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around this man: head and shoulders, in exact side profile, nose pointing to the left edge of the picture. Exactly the same man: same face and nose, dark eyes, very thick shaggy black eyebrows with long untidy hairs, big square yellowish teeth, large shell-shaped ears with coarse black hair growing out of them and a frizzy tuft below, long tangled black hair standing out wildly around the head, long shaggy black beard, brown leather jerkin over a linen shirt. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101111,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mz-head-left-1"
+    }
+   }
+  }
+ },
+ "mz-head-right-1": {
+  "seeds": [
+   101121
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "b782d913cafa555d64522b5b5be0ade86df8ee008d646f8b020928f09f496c11"
+  ],
+  "outputs": [
+   {
+    "sha256": "b30b288e091bbc0634237648d1e0c6d58d50821215ba2153dce093b198cddcb5",
+    "pixels": "77d9817cc39278df95acb1fa173822ccf275a2e9f766f7b59e6f07b59b9fd888"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/b782d913cafa555d64522b5b.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around this man: head and shoulders, in exact side profile, nose pointing to the right edge of the picture. Exactly the same man: same face and nose, dark eyes, very thick shaggy black eyebrows with long untidy hairs, big square yellowish teeth, large shell-shaped ears with coarse black hair growing out of them and a frizzy tuft below, long tangled black hair standing out wildly around the head, long shaggy black beard, brown leather jerkin over a linen shirt. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 101121,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/mz-head-right-1"
+    }
+   }
+  }
+ },
+ "up-body-back": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "4bd8b9a740584ab59858872488708fb8e0bb0153c66a8d4583d63ca29cf232a9"
+  ],
+  "outputs": [
+   {
+    "sha256": "3c8b730e3d8971a69be5166f1e62f3916a17981678bc41b0b3e0b71c9468439d",
+    "pixels": "c51abfc8bbe7674484f209e79d40b540af744e149de8b370a88269bc875fdda2"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/4bd8b9a740584ab598588724.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/up-body-back"
+    }
+   }
+  }
+ },
+ "up-body-front": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "0c0bf766eae16d0f215c062a458aed467e6f8ac81e81be032b43ee489885a89c"
+  ],
+  "outputs": [
+   {
+    "sha256": "28258c4c18ad5c53791614b014e44431c2c64fb9d3dbd10f215577acc6a923a1",
+    "pixels": "fec767bf64e64bbb78789473e7c8052047685e01295e6037de8c06ceb3b69f30"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/0c0bf766eae16d0f215c062a.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/up-body-front"
+    }
+   }
+  }
+ },
+ "up-body-left": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "3b9084854d0da2534242e9b9ed07f61d3e0fc9fb817af96db812d7be9754c0b4"
+  ],
+  "outputs": [
+   {
+    "sha256": "5b9e3a40168b2286beae2871b076be707762584c0b8963114fb8081153e155bc",
+    "pixels": "8f12f6808888e16f6bab3512b64939f55de3a172795d1408ee14cba4febda5b3"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/3b9084854d0da2534242e9b9.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/up-body-left"
+    }
+   }
+  }
+ },
+ "up-body-right": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "87d2feb2f714fe2bd40e8963c41713e576037a6750f9e7b692c11c65266a1713"
+  ],
+  "outputs": [
+   {
+    "sha256": "b5e05141326dfaea721cbc51a7e6b869d66ba0ab43ea93e69e2a901369c2c3af",
+    "pixels": "b5ad4110469b185412e435065f8b9dc40de252b6f8dd3b4cd8b3f82ccc09bcb3"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/87d2feb2f714fe2bd40e8963.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/up-body-right"
+    }
+   }
+  }
+ },
+ "up-body-tq": {
+  "seeds": [
+   42
+  ],
+  "models": [
+   "ema_vae_fp16.safetensors",
+   "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors"
+  ],
+  "inputs": [
+   "9ecb8d085ebb072039afe3866be95443ad71e18130ba10164e60ddb3f2145973"
+  ],
+  "outputs": [
+   {
+    "sha256": "70a5a812b4006a351af150e494c6f8a421981ec0c891e7b3d111bcea5b9a51d6",
+    "pixels": "be530d9a27345f29c5cdd85eef63e5b62a4e36d3f54b753b5d090c7c8e86f169"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "img": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/9ecb8d085ebb072039afe386.png"
+    }
+   },
+   "dit": {
+    "class_type": "SeedVR2LoadDiTModel",
+    "inputs": {
+     "model": "seedvr2_ema_7b_sharp_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+     "device": "cuda:0",
+     "blocks_to_swap": 36,
+     "swap_io_components": true,
+     "offload_device": "cpu",
+     "cache_model": false,
+     "attention_mode": "sageattn_2"
+    }
+   },
+   "vae": {
+    "class_type": "SeedVR2LoadVAEModel",
+    "inputs": {
+     "model": "ema_vae_fp16.safetensors",
+     "device": "cuda:0",
+     "encode_tiled": true,
+     "encode_tile_size": 1024,
+     "encode_tile_overlap": 128,
+     "decode_tiled": true,
+     "decode_tile_size": 1024,
+     "decode_tile_overlap": 128,
+     "tile_debug": "false",
+     "offload_device": "cpu",
+     "cache_model": false
+    }
+   },
+   "up": {
+    "class_type": "SeedVR2VideoUpscaler",
+    "inputs": {
+     "image": [
+      "img",
+      0
+     ],
+     "dit": [
+      "dit",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "seed": 42,
+     "resolution": 2048,
+     "max_resolution": 0,
+     "batch_size": 1,
+     "uniform_batch_size": false,
+     "color_correction": "lab",
+     "temporal_overlap": 0,
+     "prepend_frames": 0,
+     "input_noise_scale": 0.0,
+     "latent_noise_scale": 0.0,
+     "offload_device": "cpu",
+     "enable_debug": false
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "up",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af005/up-body-tq"
+    }
+   }
+  }
+ }
+}

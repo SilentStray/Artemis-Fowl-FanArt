@@ -1,0 +1,3555 @@
+{
+ "r10-b-2": {
+  "seeds": [
+   97712
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "0499954fca8c86219c18eaa4fd0ecf0e5ccbd102c702178d1e7569279bedca9c",
+   "3191c0ee87f48a1e8229a7dcdbe5ff49d6fb7b73dfd4c7b36e7a5ef4571a2d5c"
+  ],
+  "outputs": [
+   {
+    "sha256": "226cdae7c4a7409b3d4db664668bb66bab562084fa7744b41405b97c40afc47e",
+    "pixels": "9ade3d2b23e31b8380c664f5f4258e822a8a0a42881dccd2f9fb769909d0b815"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/3191c0ee87f48a1e8229a7dc.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/0499954fca8c86219c18eaa4.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Redesign the open officer's coat of the man in the first picture so it belongs to the same modern uniform as the second picture: still a hip-long olive green coat with real lapels edged in dull gold, gold acorns on the lapel and three thin gold sleeve stripes, now with matte black shoulder panels, crisp technical seams, fine engraved-looking tracks stitched along the front edges, and a narrow standing collar. Under the coat he wears the same kind of police flight suit as in the second picture, cut for his heavy build: dull olive green cloth with the fine diamond net pattern, front zip, high collar, matte black side panels, dark copper coil lines set along the black panels, ribbed black knee pads, black belt with a square buckle, black ankle straps and sturdy laced black boots. Same man with exactly the same face, short grey hair, pointed ears, cigar with a wisp of green smoke, same stocky heavy build with the same round belly, same pose, same steel wristwatch, same dark grey studio background and light. All green is the same plain dull matte olive green, all black parts are matte. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1536,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 97712,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/r10-b-2"
+    }
+   }
+  }
+ },
+ "r10-c-1": {
+  "seeds": [
+   97721
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "0499954fca8c86219c18eaa4fd0ecf0e5ccbd102c702178d1e7569279bedca9c",
+   "3191c0ee87f48a1e8229a7dcdbe5ff49d6fb7b73dfd4c7b36e7a5ef4571a2d5c",
+   "52d693e74f5b0b8cd9f686c06927174247d1fb6086a61ee62916b36903dfb7e7"
+  ],
+  "outputs": [
+   {
+    "sha256": "51d0acd0c8c3eedcb8c272a4e65d1f9d1b11a36f2b9a75fc2d99cd8141ce49bd",
+    "pixels": "8a000a251aec33154a389910aad8b95e0b76651ba5880e1a2d8974ece4957b02"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/3191c0ee87f48a1e8229a7dc.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/0499954fca8c86219c18eaa4.png"
+    }
+   },
+   "img3": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/52d693e74f5b0b8cd9f686c0.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "The man in the first picture now wears his field uniform without a coat: the same kind of police flight suit as in the second picture, cut for his heavy build: dull olive green cloth with the fine diamond net pattern, front zip, high collar, matte black side panels, dark copper coil lines set along the black panels, ribbed black knee pads, black belt with a square buckle, black ankle straps and sturdy laced black boots, with long sleeves with copper coil lines, matte black shoulder panels, and a small gold triple acorn on the chest. He holds the closed olive green helmet from the third picture under his left arm against his side. Same man with exactly the same face, short grey hair, pointed ears, cigar with a wisp of green smoke, same stocky heavy build with the same round belly, same pose, same steel wristwatch, same dark grey studio background and light. All green is the same plain dull matte olive green, all black parts are matte. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ],
+     "images.image_3": [
+      "img3",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1536,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 97721,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/r10-c-1"
+    }
+   }
+  }
+ },
+ "r11-b-2": {
+  "seeds": [
+   97802
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "226cdae7c4a7409b3d4db664668bb66bab562084fa7744b41405b97c40afc47e"
+  ],
+  "outputs": [
+   {
+    "sha256": "2e6d77d8d868f6b4629af43ba9cfb0520b79aa38c7e5bfe9748aaaf46a2589b4",
+    "pixels": "46abb4f2471a4678e643fab410719b3f4360062e76f8c1b76b1b0f1d706068e6"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/226cdae7c4a7409b3d4db664.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph. His middle curves out a little more, a small round belly above the belt, as on a strong, solid older officer who has put on a little weight; the suit follows it smoothly. The trouser legs of the suit are cut a little looser and straighter, thicker cloth with a few natural folds at the hips, knees and above the ankle straps, keeping the same net pattern, black side panels, copper coil lines and knee pads. The open officer's coat stays as it is, with a clean dull gold edge all along both lapels and three gold stripes on each sleeve. Everything else stays exactly the same: face, ears, short grey hair, cigar with thin green smoke, collar, shoulders, arms, hands, wristwatch, belt, boots, pose, light, colours and background. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1536,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 97802,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/r11-b-2"
+    }
+   }
+  }
+ },
+ "r11-c-1": {
+  "seeds": [
+   97811
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "51d0acd0c8c3eedcb8c272a4e65d1f9d1b11a36f2b9a75fc2d99cd8141ce49bd"
+  ],
+  "outputs": [
+   {
+    "sha256": "1b78209b4e8813e693946f4f8bc4c72da98bcf20d4809b0fa53abeb59d5f5217",
+    "pixels": "3e816c77f09b8063fbccd64cdea01e8dd2146af851c8bfbffcb4aa2144c3719e"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/51d0acd0c8c3eedcb8c272a4.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph. His middle curves out a little more, a small round belly above the belt, as on a strong, solid older officer who has put on a little weight; the suit follows it smoothly. The trouser legs of the suit are cut a little looser and straighter, thicker cloth with a few natural folds at the hips, knees and above the ankle straps, keeping the same net pattern, black side panels, copper coil lines and knee pads. He keeps holding the olive green helmet under his arm. Everything else stays exactly the same: face, ears, short grey hair, cigar with thin green smoke, collar, shoulders, arms, hands, wristwatch, belt, boots, pose, light, colours and background. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1536,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 97811,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/r11-c-1"
+    }
+   }
+  }
+ },
+ "r7-j4": {
+  "seeds": [
+   99404
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "868821f9a383cbeb9f1a3cfc1cd9a82b65f4258c03a17ae5ab6db64d7997e0fd",
+   "bfb2d04050f77e042295e70096e775b2a6bc663394901ab2afff54b1a25e47df",
+   "fed5d71c4e7d7ceb0cc543f8e4656db9c479b5e95f437a9c73b6f40bc20e1251"
+  ],
+  "outputs": [
+   {
+    "sha256": "310194d9a842dfcdee619d033c394008b36466959d91bc4a31627dfc5365b5b8",
+    "pixels": "6503ee72a0ec1663632257ee020ff4035415ea0b402ef36fe60adf766d77785e"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/868821f9a383cbeb9f1a3cfc.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/bfb2d04050f77e042295e700.png"
+    }
+   },
+   "img3": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/fed5d71c4e7d7ceb0cc543f8.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Full-length photograph of the elf in the first picture, Commander Julius Root: exactly his lined, wise older face, grey buzz cut, square jaw, one pair of pointed ears, brown eyes, tan skin with a slight red undertone, brown fungus cigar in the corner of his mouth with a thin curl of green smoke. Compact old soldier: broad chest and shoulders, thick neck, large strong hands and a small soft rounded belly that shows gently at his belt. Outside he wears the officer's tunic of the second picture: the same dull green cloth, tailored cut, hip length, black belt with flat steel buckle at the waist and gold cuff stripes, but its front is changed: it is worn unbuttoned and hanging open, the belt sits on the jumpsuit underneath instead, and it has slim modern lapels with a thin gold edge. On each lapel sits one small flat gold pin of three acorns side by side. Under the tunic he wears a sleek dull green jumpsuit with a zipped stand-up collar and black panels down the outside of the legs, and the segmented dark green chest armour of the third picture, which shows in the opening of the tunic. Black boots. Four narrow gold stripes around each cuff. On his left wrist a steel watch with a clear round moon on its dial. Feet apart, thumbs in his belt. Whole figure from hair to boot soles in frame with space above and below, 70mm lens. Plain mid-grey studio floor and background, one soft key light from the upper left, soft contact shadow. Realistic costume photograph for a feature film, well-cut real fabric, sharp focus, no text.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ],
+     "images.image_3": [
+      "img3",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1536,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99404,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/r7-j4"
+    }
+   }
+  }
+ },
+ "r9-j4-1": {
+  "seeds": [
+   99531
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "310194d9a842dfcdee619d033c394008b36466959d91bc4a31627dfc5365b5b8"
+  ],
+  "outputs": [
+   {
+    "sha256": "3191c0ee87f48a1e8229a7dcdbe5ff49d6fb7b73dfd4c7b36e7a5ef4571a2d5c",
+    "pixels": "fdc9280e232d581dfb342b1de20f84492d5fb81df736356abd0a036d36ee3ebb"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/310194d9a842dfcdee619d03.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit this photograph. Give him a slight firm belly: his middle curves out gently and ends at the belt, still a strong, solid older officer. The green jumpsuit and its flexible dark green armour plates follow the curve smoothly. Keep the open tunic with gold-edged lapels and gold acorn pins, the three gold stripes on each cuff and the belt with the steel buckle. The dial of his steel wristwatch shows one clear round pale moon on dark blue. His broad shoulders, chest, arms, legs, height, head size and neck stay the same. Everything else stays exactly the same: his face, ears, buzz cut, cigar with thin green smoke, pose, light and background. Realistic photograph, real fabric with natural folds, no text.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1536,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99531,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/r9-j4-1"
+    }
+   }
+  }
+ },
+ "rs-body-back-2": {
+  "seeds": [
+   99043
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "88727c03e74728674970b8613c0de3058d4afa06fd7fe26f15d126cd8b267183",
+   "a6157f8f90a61fd66037ff3aa3036f922d27beadba258fd531388ee3f7e1d84c"
+  ],
+  "outputs": [
+   {
+    "sha256": "7abf962a77d8bc90e2e7ad8a9e027a6dc6a7778b1d6bdfbfc6707cda922f26dd",
+    "pixels": "d1babbbb2745ffeaa8e91e0cd65f9408855d4115fadf7e8eaad11c563b851407"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/88727c03e74728674970b861.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/a6157f8f90a61fd66037ff3a.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around the man in the first picture: the same stocky older officer, whole body from head to boots, seen exactly from behind, back of the head and back of the body to the camera, standing straight, both arms relaxed at the sides. Same heavy build with the round belly, same short grey hair and pointed ears, same open hip-long olive green officer's coat with black shoulder panels, dull gold edging and three gold sleeve stripes, over the same olive green suit with black side panels, copper coil lines, ribbed knee pads, black belt, ankle straps and black laced boots. The second picture shows his face. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1536,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99043,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/rs-body-back-2"
+    }
+   }
+  }
+ },
+ "rs-body-front-4": {
+  "seeds": [
+   99182
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "88727c03e74728674970b8613c0de3058d4afa06fd7fe26f15d126cd8b267183",
+   "a6157f8f90a61fd66037ff3aa3036f922d27beadba258fd531388ee3f7e1d84c"
+  ],
+  "outputs": [
+   {
+    "sha256": "9d2d2c6f81b360ad7e3156621722ba2205dabc574ae2f20587cd3da5444ae4df",
+    "pixels": "599cddef9c4e050c7efd2d980dca136fbaa96213d729dd4e0bf8e6b2eca18d88"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/88727c03e74728674970b861.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/a6157f8f90a61fd66037ff3a.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around the man in the first picture: the same stocky older officer, whole body from head to boots, seen exactly from the front, chest and hips square to the camera, face looking straight into the lens, arms hanging relaxed at his sides, feet side by side, both pointed ears equally visible, a round silver watch on his left wrist. Same heavy build with the round belly, same short grey hair and pointed ears, same open hip-long olive green officer's coat with black shoulder panels, dull gold edging and three gold sleeve stripes, over the same olive green suit with black side panels, copper coil lines, ribbed knee pads, black belt, ankle straps and black laced boots. The second picture shows his face. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1536,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99182,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/rs-body-front-4"
+    }
+   }
+  }
+ },
+ "rs-body-left-2": {
+  "seeds": [
+   99041
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "88727c03e74728674970b8613c0de3058d4afa06fd7fe26f15d126cd8b267183",
+   "a6157f8f90a61fd66037ff3aa3036f922d27beadba258fd531388ee3f7e1d84c"
+  ],
+  "outputs": [
+   {
+    "sha256": "7fdb2f86785e355a64b90d651a609bd29c3431dbd6b9e4c27691aedff2cbb1e8",
+    "pixels": "90f62387a405bfcb427426d33e72309457191ac7f507c2ba439661192b4f463a"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/88727c03e74728674970b861.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/a6157f8f90a61fd66037ff3a.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around the man in the first picture: the same stocky older officer, whole body from head to boots, seen in exact side profile, body, feet and face all pointing to the left edge of the picture, standing straight, arm relaxed at the side. Same heavy build with the round belly, same short grey hair and pointed ears, same open hip-long olive green officer's coat with black shoulder panels, dull gold edging and three gold sleeve stripes, over the same olive green suit with black side panels, copper coil lines, ribbed knee pads, black belt, ankle straps and black laced boots. The fungus cigar with a thin wisp of green smoke is in his mouth. The second picture shows his face. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1536,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99041,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/rs-body-left-2"
+    }
+   }
+  }
+ },
+ "rs-body-right-4": {
+  "seeds": [
+   99180
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "88727c03e74728674970b8613c0de3058d4afa06fd7fe26f15d126cd8b267183",
+   "a6157f8f90a61fd66037ff3aa3036f922d27beadba258fd531388ee3f7e1d84c"
+  ],
+  "outputs": [
+   {
+    "sha256": "0ac19d0269185d1bb7df81dc3f23a9bd0f37afff63c2b59a026fb760eb18eb44",
+    "pixels": "fed9b9f4541d38abeebd9cb044571e4d01ec358e2afe5c816b5685999971c407"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/88727c03e74728674970b861.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/a6157f8f90a61fd66037ff3a.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around the man in the first picture: the same stocky older officer, whole body from head to boots, seen exactly from his right side in full profile, facing the right edge of the picture, right arm hanging relaxed, the sleeve cuff ending at his bare right wrist and bare hand. Same heavy build with the round belly, same short grey hair and pointed ears, same open hip-long olive green officer's coat with black shoulder panels, dull gold edging and three gold sleeve stripes, over the same olive green suit with black side panels, copper coil lines, ribbed knee pads, black belt, ankle straps and black laced boots. The second picture shows his face. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1536,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99180,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/rs-body-right-4"
+    }
+   }
+  }
+ },
+ "rs-body-tqback-4": {
+  "seeds": [
+   99181
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "88727c03e74728674970b8613c0de3058d4afa06fd7fe26f15d126cd8b267183",
+   "a6157f8f90a61fd66037ff3aa3036f922d27beadba258fd531388ee3f7e1d84c"
+  ],
+  "outputs": [
+   {
+    "sha256": "05a79374ebdda79a432b4e015d0a8eb8aad687f6a5ffc38f1ec0aaee89cddf09",
+    "pixels": "a20d3c2166471bcc8dacb0de0773ea55f0dc7fdc71d916c19fbbf128ba90ce80"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/88727c03e74728674970b861.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/a6157f8f90a61fd66037ff3a.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around the man in the first picture: the same stocky older officer, whole body from head to boots, seen from behind and slightly from his left, the back of the coat one smooth unbroken panel of olive green cloth from the collar to the hem with a single centre seam and a short vent. Same heavy build with the round belly, same short grey hair and pointed ears, same open hip-long olive green officer's coat with black shoulder panels, dull gold edging and three gold sleeve stripes, over the same olive green suit with black side panels, copper coil lines, ribbed knee pads, black belt, ankle straps and black laced boots. The second picture shows his face. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 896,
+     "height": 1536,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99181,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/rs-body-tqback-4"
+    }
+   }
+  }
+ },
+ "rs-head-angry-3": {
+  "seeds": [
+   99180
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "a6157f8f90a61fd66037ff3aa3036f922d27beadba258fd531388ee3f7e1d84c",
+   "e7e160e926b034c7b2b64ba7c18364436081aa20af468449d7aaa48fb5d0d450"
+  ],
+  "outputs": [
+   {
+    "sha256": "c1d043a55d61402b53d8c317ffee9578c4a0014c72f09a50d6718280e8b1f31a",
+    "pixels": "734a1b95fd1a23ae59c4d13abdd4ea13d014be901eda2dcc78d66c6496ae5fed"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/a6157f8f90a61fd66037ff3a.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/e7e160e926b034c7b2b64ba7.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph: the same man is furious. His whole face is flushed deep beetroot red, eyebrows drawn down hard, teeth clenched on the cigar, green smoke puffing. He wears the officer's uniform of the second picture: olive green coat with wide lapels, black shoulder panels and dull gold edging, over the olive green suit with its closed stand-up collar. The camera angle, hair and ears stay exactly the same. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99180,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/rs-head-angry-3"
+    }
+   }
+  }
+ },
+ "rs-head-back-3": {
+  "seeds": [
+   99172
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "a6157f8f90a61fd66037ff3aa3036f922d27beadba258fd531388ee3f7e1d84c",
+   "e7e160e926b034c7b2b64ba7c18364436081aa20af468449d7aaa48fb5d0d450"
+  ],
+  "outputs": [
+   {
+    "sha256": "f874b63bf161c2d20a041a88246b88669415f8f6166f61ce75539da6102a6d9a",
+    "pixels": "6c70a16917c014431d5f03709508d6fcb08a206ada4f93337cf00dce13109ed7"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/a6157f8f90a61fd66037ff3a.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/e7e160e926b034c7b2b64ba7.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around the man in the first picture: head and shoulders, seen exactly from behind. Exactly the same face, skin, wrinkles, square jaw, short grey buzz cut and pointed ears. He wears the officer's uniform of the second picture: olive green coat with wide lapels, black shoulder panels and dull gold edging, over the olive green suit with its closed stand-up collar. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99172,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/rs-head-back-3"
+    }
+   }
+  }
+ },
+ "rs-head-front-4": {
+  "seeds": [
+   99190
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "a6157f8f90a61fd66037ff3aa3036f922d27beadba258fd531388ee3f7e1d84c",
+   "e7e160e926b034c7b2b64ba7c18364436081aa20af468449d7aaa48fb5d0d450"
+  ],
+  "outputs": [
+   {
+    "sha256": "80514469f72a592389e9694daac51d929fe569550fd5c59745c268b333f5349e",
+    "pixels": "ff640d7e3f4b9fb383737f88fbb0479a8d8434f13b50fef1605e4724a90e7ad0"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/a6157f8f90a61fd66037ff3a.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/e7e160e926b034c7b2b64ba7.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around the man in the first picture: head and shoulders, seen exactly from the front, looking straight into the lens. Exactly the same face, skin, wrinkles, square jaw, short grey buzz cut and pointed ears. He wears the officer's uniform of the second picture: olive green coat with wide lapels, black shoulder panels and dull gold edging, over the olive green suit with its closed stand-up collar. The cigar with a thin wisp of green smoke is in his mouth. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99190,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/rs-head-front-4"
+    }
+   }
+  }
+ },
+ "rs-head-left-4": {
+  "seeds": [
+   99191
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "a6157f8f90a61fd66037ff3aa3036f922d27beadba258fd531388ee3f7e1d84c",
+   "e7e160e926b034c7b2b64ba7c18364436081aa20af468449d7aaa48fb5d0d450"
+  ],
+  "outputs": [
+   {
+    "sha256": "4ebf0fc71135e47dc61ef74c5ef39c6b559756a1b82d235a8d0fe36df6dd89ec",
+    "pixels": "f568751629c655301f3d5dec6f7b9b7c2e5a0e1895dcbf1996a2d989a4a375ce"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/a6157f8f90a61fd66037ff3a.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/e7e160e926b034c7b2b64ba7.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around the man in the first picture: head and shoulders, seen exactly from his left side in full profile, facing the left edge of the picture. Exactly the same face, skin, wrinkles, square jaw, short grey buzz cut and pointed ears. He wears the officer's uniform of the second picture: olive green coat with wide lapels, black shoulder panels and dull gold edging, over the olive green suit with its closed stand-up collar. The cigar with a thin wisp of green smoke is in his mouth. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99191,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/rs-head-left-4"
+    }
+   }
+  }
+ },
+ "rs-head-shout-2": {
+  "seeds": [
+   99902
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "a6157f8f90a61fd66037ff3aa3036f922d27beadba258fd531388ee3f7e1d84c",
+   "e7e160e926b034c7b2b64ba7c18364436081aa20af468449d7aaa48fb5d0d450"
+  ],
+  "outputs": [
+   {
+    "sha256": "2da14c8768e85b875026e50d804f854d599f524ee7feb026b476d4bec0794b05",
+    "pixels": "17a0986e9d3849ba61ef760ae851669be01e40908574f5beb31c58d827a57e7f"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/a6157f8f90a61fd66037ff3a.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/e7e160e926b034c7b2b64ba7.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph: the same man is shouting in anger at his officers: thick dark eyebrows pulled hard down and together into a steep V, inner ends pressed low against the eyes, deep vertical furrows between them, wrinkled bridge of the nose, eyes narrowed in a furious glare, mouth wide open mid-shout with the teeth showing, an even light red flush over his whole face, the cigar held away in his raised right hand. He wears the officer's uniform of the second picture: olive green coat with wide lapels, black shoulder panels and dull gold edging, over the olive green suit with its closed stand-up collar. His facial features, wrinkles, short grey hair, pointed ears and camera angle stay exactly the same. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99902,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/rs-head-shout-2"
+    }
+   }
+  }
+ },
+ "rs-head-smile-3": {
+  "seeds": [
+   99181
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "a6157f8f90a61fd66037ff3aa3036f922d27beadba258fd531388ee3f7e1d84c",
+   "e7e160e926b034c7b2b64ba7c18364436081aa20af468449d7aaa48fb5d0d450"
+  ],
+  "outputs": [
+   {
+    "sha256": "f31701886b5a0f4da5e01e89cf110f79664dbc24b14f4948b442c6e045f5a87c",
+    "pixels": "316193c9a0bee99a9296de0473ed4ac4743aee89132e886dae02eb10d1f485ef"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/a6157f8f90a61fd66037ff3a.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/e7e160e926b034c7b2b64ba7.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph: the same man has a gruff, approving half smile, eyes a little softer. He wears the officer's uniform of the second picture: olive green coat with wide lapels, black shoulder panels and dull gold edging, over the olive green suit with its closed stand-up collar. The camera angle, hair and ears stay exactly the same. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99181,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/rs-head-smile-3"
+    }
+   }
+  }
+ },
+ "rs-head-surprised-3": {
+  "seeds": [
+   99192
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "a6157f8f90a61fd66037ff3aa3036f922d27beadba258fd531388ee3f7e1d84c",
+   "e7e160e926b034c7b2b64ba7c18364436081aa20af468449d7aaa48fb5d0d450"
+  ],
+  "outputs": [
+   {
+    "sha256": "17dbd378a734630b3e53d39b6d147bb66eae18a7758b1a68c275f3abfb98b15b",
+    "pixels": "8d9572746f2f5032a9165938032fba4e6fc456875863edde3ac221bdd1371dd4"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/a6157f8f90a61fd66037ff3a.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/e7e160e926b034c7b2b64ba7.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph: the same man is taken by surprise: both eyebrows shot up, eyes wide open, jaw dropped a little, the cigar hanging from his lower lip. He wears the officer's uniform of the second picture: olive green coat with wide lapels, black shoulder panels and dull gold edging, over the olive green suit with its closed stand-up collar. The face, skin, wrinkles, short grey hair, pointed ears and camera angle stay exactly the same. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99192,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/rs-head-surprised-3"
+    }
+   }
+  }
+ },
+ "rs-head-suspicious-3": {
+  "seeds": [
+   99191
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "a6157f8f90a61fd66037ff3aa3036f922d27beadba258fd531388ee3f7e1d84c",
+   "e7e160e926b034c7b2b64ba7c18364436081aa20af468449d7aaa48fb5d0d450"
+  ],
+  "outputs": [
+   {
+    "sha256": "2b8a25d24394b834952e28f8e7e98623a5a85222e54d4d7afa2e7bd30f991525",
+    "pixels": "c9268ea01201495fb6ddf9cb558936b3a31af936553f7862d766b0816668e45d"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/a6157f8f90a61fd66037ff3a.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/e7e160e926b034c7b2b64ba7.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph: the same man is suspicious: one eyebrow raised high, the other eye narrowed, lips pressed tight round the cigar. He wears the officer's uniform of the second picture: olive green coat with wide lapels, black shoulder panels and dull gold edging, over the olive green suit with its closed stand-up collar. The face, skin, wrinkles, short grey hair, pointed ears and camera angle stay exactly the same. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99191,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/rs-head-suspicious-3"
+    }
+   }
+  }
+ },
+ "rs-head-tired-3": {
+  "seeds": [
+   99194
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "a6157f8f90a61fd66037ff3aa3036f922d27beadba258fd531388ee3f7e1d84c",
+   "e7e160e926b034c7b2b64ba7c18364436081aa20af468449d7aaa48fb5d0d450"
+  ],
+  "outputs": [
+   {
+    "sha256": "65fe1a11a0d5b4914505684b84566aac0cd8a6f1f6c220f0d4e393fd9e2402ff",
+    "pixels": "d6d34232f121cda51e655469548e02edcace4415ac3f812d0857187fc317a0ff"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/a6157f8f90a61fd66037ff3a.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/e7e160e926b034c7b2b64ba7.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph: the same man is weary after a long night shift: eyelids half closed, deep bags under the eyes, letting out a long breath of green smoke. He wears the officer's uniform of the second picture: olive green coat with wide lapels, black shoulder panels and dull gold edging, over the olive green suit with its closed stand-up collar. The face, skin, wrinkles, short grey hair, pointed ears and camera angle stay exactly the same. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99194,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/rs-head-tired-3"
+    }
+   }
+  }
+ },
+ "rs-head-tqback-3": {
+  "seeds": [
+   99173
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "a6157f8f90a61fd66037ff3aa3036f922d27beadba258fd531388ee3f7e1d84c",
+   "e7e160e926b034c7b2b64ba7c18364436081aa20af468449d7aaa48fb5d0d450"
+  ],
+  "outputs": [
+   {
+    "sha256": "2460da3d37b3cfd45aff38b0ef4833ed775295564d8ab17a10e7a89435f08294",
+    "pixels": "8705c3d5a08a6ec3f654db0fde5c28efe04269f0594a4677e5161131d8923c35"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/a6157f8f90a61fd66037ff3a.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/e7e160e926b034c7b2b64ba7.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Turn the camera around the man in the first picture: head and shoulders, seen from behind and slightly from his right. Exactly the same face, skin, wrinkles, square jaw, short grey buzz cut and pointed ears. He wears the officer's uniform of the second picture: olive green coat with wide lapels, black shoulder panels and dull gold edging, over the olive green suit with its closed stand-up collar. The cigar with a thin wisp of green smoke is in his mouth. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99173,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/rs-head-tqback-3"
+    }
+   }
+  }
+ },
+ "rs-head-worried-3": {
+  "seeds": [
+   99193
+  ],
+  "models": [
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "inputs": [
+   "a6157f8f90a61fd66037ff3aa3036f922d27beadba258fd531388ee3f7e1d84c",
+   "e7e160e926b034c7b2b64ba7c18364436081aa20af468449d7aaa48fb5d0d450"
+  ],
+  "outputs": [
+   {
+    "sha256": "794009a400f1ead0d77d67fac24787c6664957f9def7417d132a9dd25fa434ae",
+    "pixels": "06f50054bca94f213ed7962ed0dd5a23b7a2cfc83053b9d879580da9f313cd8c"
+   }
+  ],
+  "comfyui": "0.43.0",
+  "pytorch": "2.14.1+cu130",
+  "workflow": {
+   "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+     "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+     "weight_dtype": "default"
+    }
+   },
+   "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+     "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+     "type": "qwen_image",
+     "device": "default"
+    }
+   },
+   "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+     "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+   },
+   "img1": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/a6157f8f90a61fd66037ff3a.png"
+    }
+   },
+   "img2": {
+    "class_type": "LoadImage",
+    "inputs": {
+     "image": "artemis_studio/e7e160e926b034c7b2b64ba7.png"
+    }
+   },
+   "enc": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+     "clip": [
+      "clip",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ],
+     "prompt": "Edit the first photograph: the same man is worried for his officers: inner eyebrows drawn up and together, eyes sad and heavy, mouth closed and turned down round the cigar. He wears the officer's uniform of the second picture: olive green coat with wide lapels, black shoulder panels and dull gold edging, over the olive green suit with its closed stand-up collar. The face, skin, wrinkles, short grey hair, pointed ears and camera angle stay exactly the same. Same plain dark grey studio background and soft light. Realistic photograph, sharp fine detail, no lettering.",
+     "negative_prompt": "",
+     "resolution": 0,
+     "images.image_1": [
+      "img1",
+      0
+     ],
+     "images.image_2": [
+      "img2",
+      0
+     ]
+    }
+   },
+   "lat": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+     "width": 1024,
+     "height": 1312,
+     "batch_size": 1
+    }
+   },
+   "samp": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+     "sampler_name": "euler"
+    }
+   },
+   "sig": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "scheduler": "simple",
+     "steps": 25,
+     "denoise": 1.0
+    }
+   },
+   "out": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+     "model": [
+      "unet",
+      0
+     ],
+     "add_noise": true,
+     "noise_seed": 99193,
+     "cfg": 1.0,
+     "positive": [
+      "enc",
+      0
+     ],
+     "negative": [
+      "enc",
+      1
+     ],
+     "sampler": [
+      "samp",
+      0
+     ],
+     "sigmas": [
+      "sig",
+      0
+     ],
+     "latent_image": [
+      "lat",
+      0
+     ]
+    }
+   },
+   "dec": {
+    "class_type": "VAEDecode",
+    "inputs": {
+     "samples": [
+      "out",
+      0
+     ],
+     "vae": [
+      "vae",
+      0
+     ]
+    }
+   },
+   "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+     "images": [
+      "dec",
+      0
+     ],
+     "filename_prefix": "artemis_studio/af006/rs-head-worried-3"
+    }
+   }
+  }
+ }
+}

@@ -6,6 +6,8 @@ Our Juliet is **the book 1 version**, a teenager. A few details that book 1 leav
 
 [![Juliet's reference sheet](references/debut/juliet-debut-reference-sheet-v1-preview.jpg)](references/debut/juliet-debut-reference-sheet-v1.png)
 
+**More pictures:** [face](references/debut/juliet-debut-v1-face.png)
+
 ## Descriptions we used
 | Feature | The book's words | Where | In our pictures |
 |---|---|---|---|

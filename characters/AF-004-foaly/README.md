@@ -6,7 +6,9 @@ Our Foaly is **the book 1 version**, with his curled horns and tinfoil hat. The 
 
 [![Foaly's reference sheet](references/debut/foaly-debut-reference-sheet-v1-preview.jpg)](references/debut/foaly-debut-reference-sheet-v1.png)
 
-**More pictures:** [face](references/debut/foaly-debut-v3-face.png) · [face sheet](references/debut/foaly-debut-v1-face-sheet.png) · [body sheet](references/debut/foaly-debut-v1-body-sheet.png)
+**His newest face:** [see it here](references/debut/foaly-debut-v4-face.png). It replaces the face on the sheet above. A new sheet will follow.
+
+**Pictures with his earlier face:** [face](references/debut/foaly-debut-v3-face.png) · [face sheet](references/debut/foaly-debut-v1-face-sheet.png) · [body sheet](references/debut/foaly-debut-v1-body-sheet.png)
 
 ## Descriptions we used
 | Feature | The book's words | Where | In our pictures |
@@ -32,6 +34,6 @@ Our Foaly is **the book 1 version**, with his curled horns and tinfoil hat. The 
 - **Age and beard:** he looks about forty to forty-five, clean-shaven.
 
 ## How the pictures were made
-The locked face's fingerprint, seeds and steps are in [face-manifest.json](face-manifest.json). Every prompt, seed and setting behind his face, body and sheets is in [the recipes](../../recipes/README.md), file `AF-004.json`.
+For his earlier face, the fingerprint, seeds and steps are in [face-manifest.json](face-manifest.json). Every prompt, seed and setting behind that face, his body and those sheets is in [the recipes](../../recipes/README.md), file `AF-004.json`. The recipe for his newest face is not there yet.
 
 The codes point to the place in the book: `AF-B1 9/2` is book 1, section 9 of the ebook file, paragraph 2. Other editions may number these differently.

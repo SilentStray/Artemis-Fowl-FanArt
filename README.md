@@ -29,6 +29,8 @@ Her equipment from every side: [helmet](characters/AF-002-holly-short/references
 ## Foaly
 [![Foaly reference sheet](characters/AF-004-foaly/references/debut/foaly-debut-reference-sheet-v1-preview.jpg)](characters/AF-004-foaly/references/debut/foaly-debut-reference-sheet-v1.png)
 
+His [newest face](characters/AF-004-foaly/references/debut/foaly-debut-v4-face.png) replaces the one on this sheet; a new sheet will follow.
+
 [From the book to the picture](characters/AF-004-foaly/README.md): the descriptions that went into making him, with short quotes and what we chose ourselves · [Everything the books say about Foaly](characters/AF-004-foaly/description.md)
 
 ## Commander Julius Root

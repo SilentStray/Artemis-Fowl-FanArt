@@ -6,6 +6,8 @@ Our Mulch is **the book 1 version**, the dwarf burglar in digging clothes. Detai
 
 [![Mulch's reference sheet](references/debut/mulch-debut-reference-sheet-v1-preview.jpg)](references/debut/mulch-debut-reference-sheet-v1.png)
 
+**More pictures:** [face](references/debut/mulch-debut-v1-face.png)
+
 ## Descriptions we used
 | Feature | The book's words | Where | In our pictures |
 |---|---|---|---|
@@ -29,6 +31,6 @@ Our Mulch is **the book 1 version**, the dwarf burglar in digging clothes. Detai
 - **Clothes:** book 1 mentions the jerkin, leather trousers and boots. Their cut and colour, and the linen shirt, are our design.
 
 ## How the pictures were made
-The prompts, seeds and settings for Mulch are not in [the recipes](../../recipes/README.md) yet. They will be added later.
+The prompts, seeds and settings are in [the recipe guide](../../recipes/README.md), file `AF-005.json`.
 
 The codes point to the place in the book: `AF-B1 9/2` is book 1, section 9 of the ebook file, paragraph 2. Other editions may number these differently.

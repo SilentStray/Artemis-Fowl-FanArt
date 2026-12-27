@@ -6,6 +6,8 @@ Our Root is **the book 1 version**, Commander of LEPrecon. A few details that bo
 
 [![Root's reference sheet](references/debut/root-debut-reference-sheet-v1-preview.jpg)](references/debut/root-debut-reference-sheet-v1.png)
 
+**More pictures:** [command uniform](references/debut/root-debut-v1-command-uniform.png) · [field uniform](references/debut/root-debut-v1-field-uniform.png)
+
 ## Descriptions we used
 | Feature | The book's words | Where | In our pictures |
 |---|---|---|---|
@@ -29,6 +31,6 @@ Our Root is **the book 1 version**, Commander of LEPrecon. A few details that bo
 - **Moonometer:** the books never say what it looks like.
 
 ## How the pictures were made
-The prompts, seeds and settings for Root are not in [the recipes](../../recipes/README.md) yet. They will be added later.
+The prompts, seeds and settings are in [the recipe guide](../../recipes/README.md), file `AF-006.json`.
 
 The codes point to the place in the book: `AF-B1 9/2` is book 1, section 9 of the ebook file, paragraph 2. Other editions may number these differently.
